@@ -22,6 +22,11 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# env vars
 .env.local
 
+# preliminary assets
 raw-assets/
+
+# wrangler
+.wrangler/

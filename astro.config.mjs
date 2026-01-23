@@ -9,7 +9,9 @@ import rawFonts from './lib/plugins/vite/rawFonts.js';
 // https://astro.build/config
 export default defineConfig({
   output: "static",
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    imageService: 'compile',
+  }),
   site: "https://scripturesofthechosen.tylermercer.net",
   integrations: [sitemap(), icon(), metaTags()],
   markdown: {
