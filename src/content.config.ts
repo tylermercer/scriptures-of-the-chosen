@@ -1,7 +1,7 @@
 import { z, defineCollection, reference } from "astro:content";
 
-if (!import.meta.env.GOOGLE_SHEET_APP_URL.startsWith('https')) {
-  throw new Error("GOOGLE_SHEET_APP_URL not set at build time")
+if (!import.meta.env.GOOGLE_SHEET_APP_URL?.startsWith('https')) {
+  console.warn("GOOGLE_SHEET_APP_URL not set at build time, using placeholder");
 }
 
 const seasons = defineCollection({
