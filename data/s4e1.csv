@@ -1,18 +1,18 @@
-Season,Episode,Time range,Verses,Type,Notes
 season,episode,timeRange,passage,type,notes
 s4,e1,01:47-03:05,Luke 1:39-45,Depicted,"Mary visits Elizabeth in the hill country; Elizabeth's baby leaps in her womb and she greets Mary with ""Blessed are you among women."""
-s4,e1,03:50-04:18,Luke 1:17,Quoted by a character,"Elizabeth recounts the angel's words to Zechariah about John turning the hearts of fathers to children and the disobedient to the wisdom of the just."
+s4,e1,03:50-04:18,Luke 1:17,Quoted by a character,Elizabeth recounts the angel's words to Zechariah about John turning the hearts of fathers to children and the disobedient to the wisdom of the just.
 s4,e1,03:50-04:18,Malachi 4:5-6,Provides context,"The prophecy that Elijah will turn the hearts of fathers to children, which the angel echoed about John the Baptist."
 s4,e1,10:55-11:08,Psalm 90:17,Quoted by a character,"Zebedee prays ""establish the work of our hands upon us"" as a blessing over the olive oil."
 s4,e1,23:00-23:25,Exodus 30:23-25,Quoted by a character,"Zebedee recites the formula for the holy anointing oil from the Book of Moses (myrrh, cinnamon, cassia, olive oil)."
-s4,e1,20:30-21:00,Isaiah 2:2,Quoted by a character,"Judas quotes Isaiah's prophecy about the mountain of the Lord's house being established and all nations flowing to it."
-s4,e1,27:00-28:30,Mark 6:14-29,Depicted,"Salome dances before Herod at his birthday banquet; Herodias schemes against John the Baptist."
+s4,e1,20:30-21:00,Isaiah 2:2,Quoted by a character,Judas quotes Isaiah's prophecy about the mountain of the Lord's house being established and all nations flowing to it.
+s4,e1,27:00-28:30,Mark 6:14-29,Depicted,Salome dances before Herod at his birthday banquet; Herodias schemes against John the Baptist.
 s4,e1,27:00-46:30,Matthew 14:3-12,Depicted,"John the Baptist is beheaded in prison by order of Herod Antipas at Herodias' instigation, after Salome's dance."
 s4,e1,28:00-28:25,Matthew 11:4-5,Quoted by a character,"John recites Jesus' answer to his disciples (""the blind see, the lame walk, lepers are cleansed, the poor have good news preached to them"") as guards prepare to take him."
-s4,e1,28:00-28:25,Luke 7:22,Provides context,"Luke's parallel to Matthew 11; the words John recites in his cell about Jesus' miracles."
+s4,e1,28:00-28:25,Luke 7:22,Provides context,Luke's parallel to Matthew 11; the words John recites in his cell about Jesus' miracles.
 s4,e1,28:25-28:45,Luke 1:17,Quoted by a character,"John quotes ""The hearts of the fathers are turned to the children, and the disobedient to the wisdom of the just. The way of the Lord is prepared"" in his cell before his execution."
-s4,e1,31:00-31:30,Esther 2:17,Provides context,"Thomas references Esther marrying a Gentile king to save Israel as a precedent for unconventional marriages."
-s4,e1,32:40-33:00,Ruth 3,Provides context,"Ramah jokes about Ruth sneaking in to where Boaz was sleeping when discussing unconventional betrothals."
+s4,e1,31:00-31:30,Esther 2:17,Provides context,Thomas references Esther marrying a Gentile king to save Israel as a precedent for unconventional marriages.
+s4,e1,32:40-33:00,Ruth 3,Provides context,Ramah jokes about Ruth sneaking in to where Boaz was sleeping when discussing unconventional betrothals.
 s4,e1,35:30-35:50,Matthew 6:9-13,Quoted by a character,"Joanna recites the Lord's Prayer (""Our father, who is in heaven, hallowed be thy name..."") during the banquet."
-s4,e1,40:20-41:00,Luke 1:57-66,Depicted,"Flashback to John's circumcision at eight days; the priest tries to name him Zechariah but Elizabeth insists his name will be John."
-s4,e1,48:25-52:40,Luke 1:67-79,Quoted by a character,"Zechariah's prophecy (the Benedictus) is interwoven as voiceover throughout the closing scenes after John's death."
+s4,e1,40:20-41:00,Luke 1:57-66,Depicted,Flashback to John's circumcision at eight days; the priest tries to name him Zechariah but Elizabeth insists his name will be John.
+s4,e1,48:25-52:40,Luke 1:67-79,Quoted by a character,Zechariah's prophecy (the Benedictus) is interwoven as voiceover throughout the closing scenes after John's death.
+s4,e1,,Matthew 14:3-12,Depicted,John the Baptist is beheaded.

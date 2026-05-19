@@ -1,17 +1,19 @@
-Season,Episode,Time range,Verses,Type,Notes
 season,episode,timeRange,passage,type,notes
+s1,e8,,Deuteronomy 24:1,Provides context,"Photina brings her husband a bill of divorce, referencing the Mosaic provision that only a husband can issue a bill of divorcement."
+s1,e8,,John 4:3-29,Depicted,Jesus speaks with a Samaritan woman at the well outside Sychar
+s1,e8,,John 4:31-34,Depicted,"Jesus' disciples offer Him food, but He is more concerned with His work"
+s1,e8,,Mark 2:15-17,Depicted,"Jesus eats with publicans and sinners at Matthew's house. The Pharisees question Him about this, and He challenges them."
 s1,e8,00:30-03:17,Genesis 33:18-20,Depicted,"Cold open dramatizes Jacob arriving in Canaan, buying land from the sons of Hamor for 100 qesitah, and beginning to build a well (Jacob's well, which becomes the setting for the woman at the well later in the episode)."
 s1,e8,01:38-03:17,Genesis 17:1,Provides context,"Jacob tells Yassib that his God is called ""El Shaddai"" (God Almighty), the name by which God revealed Himself to Abraham."
 s1,e8,02:32-02:35,Genesis 32:25,Quoted by a character,"Jacob references God breaking his hip, alluding to his wrestle with the angel at Peniel."
-s1,e8,,Deuteronomy 24:1,Provides context,"Photina brings her husband a bill of divorce, referencing the Mosaic provision that only a husband can issue a bill of divorcement."
-s1,e8,15:08-16:13,Genesis 16:13,Quoted by a character,"Zohara recalls the inscription ""Adonai El Roi"" — ""The Lord, the God who sees me"" — the name Hagar gave to the LORD in the wilderness."
 s1,e8,09:00-12:15,Mark 2:15-17,Depicted,"Jesus eats with publicans and sinners at Matthew's house. The Pharisees question Him about this, and He challenges them."
-s1,e8,11:25-11:32,Hosea 6:6,Quoted by a character,"Jesus quotes ""I desire mercy more than sacrifice"" from the Scroll of Hosea when confronting the Pharisees about eating with sinners."
 s1,e8,09:00-12:15,Matthew 9:9-13,Depicted,"Matthew's account of the same dinner at his house, including the ""mercy not sacrifice"" quotation and the ""I came not to call the righteous but sinners"" saying used in the scene."
+s1,e8,11:25-11:32,Hosea 6:6,Quoted by a character,"Jesus quotes ""I desire mercy more than sacrifice"" from the Scroll of Hosea when confronting the Pharisees about eating with sinners."
 s1,e8,15:08,Proverbs 31:10-31,Provides context,"Zohara mentions Nicodemus singing the Eshet Chayil (""A woman of valor"") to her at Shabbat dinner — the passage traditionally recited from Proverbs 31."
+s1,e8,15:08-16:13,Genesis 16:13,Quoted by a character,"Zohara recalls the inscription ""Adonai El Roi"" — ""The Lord, the God who sees me"" — the name Hagar gave to the LORD in the wilderness."
 s1,e8,22:50-23:30,Daniel 7:13-14,Quoted by a character,"Shmuel quotes the Son of Man prophecy from Daniel to Nicodemus, arguing that Jesus' use of the title ""Son of Man"" amounts to a claim of divinity."
+s1,e8,27:30-30:00,Luke 4:38-39,Provides context,"Luke's parallel account of Jesus healing Simon's mother-in-law, who then rises and ministers to them — paralleling Dasha bringing out drinks and food after being healed."
 s1,e8,27:30-30:00,Mark 1:29-31,Depicted,"Jesus heals Simon's mother-in-law (Dasha) of a fever at Simon's house. Mark's version places this immediately after the synagogue, with James, John, and Andrew present."
 s1,e8,27:30-30:00,Matthew 8:14-15,Provides context,Matthew's parallel account of Jesus healing Simon's mother-in-law of a fever.
-s1,e8,27:30-30:00,Luke 4:38-39,Provides context,"Luke's parallel account of Jesus healing Simon's mother-in-law, who then rises and ministers to them — paralleling Dasha bringing out drinks and food after being healed."
 s1,e8,38:00-50:00,John 4:3-30,Depicted,"Jesus travels through Samaria, sits at Jacob's well outside Sychar, and speaks with the Samaritan woman, revealing Himself as the Messiah."
 s1,e8,48:00-50:00,John 4:31-38,Depicted,"The disciples return with food and urge Jesus to eat, but He responds that His food is to do the will of Him who sent Him, and speaks of fields ripe for harvest."

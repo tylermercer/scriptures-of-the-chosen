@@ -1,20 +1,21 @@
 import { z, defineCollection, reference } from "astro:content";
-
-if (!import.meta.env.GOOGLE_SHEET_APP_URL?.startsWith('https')) {
-  console.warn("GOOGLE_SHEET_APP_URL not set at build time, using placeholder");
-}
+import { parse } from "csv-parse/sync";
+import fs from "node:fs";
+import path from "node:path";
 
 const seasons = defineCollection({
   type: 'content_layer',
   loader: async () => {
-    const response = await fetch(`${import.meta.env.GOOGLE_SHEET_APP_URL}?s=Seasons`);
-    const data = await response.json();
+    const csvData = fs.readFileSync(path.resolve("data/seasons.csv"), "utf-8");
+    const records = parse(csvData, {
+      columns: true,
+      skip_empty_lines: true,
+      relax_quotes: true,
+    });
 
-    return data.map((season: any) => ({
-      id: season.season,
-      ...season,
-      season: undefined,
-      title: `Season ${season.season.substring(1)}`,
+    return records.map((record: any) => ({
+      id: record.id,
+      title: record.title,
     }));
   },
   schema: z.object({
@@ -25,22 +26,39 @@ const seasons = defineCollection({
 const episodes = defineCollection({
   type: 'content_layer',
   loader: async () => {
-    const references = await fetch(`${import.meta.env.GOOGLE_SHEET_APP_URL}?s=References`)
-      .then(r => r.json())
-      .then(r => r.filter((e: any) => e.episode && e.season));
+    const episodesCsv = fs.readFileSync(path.resolve("data/episodes.csv"), "utf-8");
+    const episodeRecords = parse(episodesCsv, {
+      columns: true,
+      skip_empty_lines: true,
+    });
 
-    const episodes = await fetch(`${import.meta.env.GOOGLE_SHEET_APP_URL}?s=Episodes`)
-      .then(r => r.json())
-      .then(r => r
-        .filter((e: any) => e.season && e.episode)
-        .sort((e: any) => e.season + e.episode)
-      );
+    const allEpisodes = [];
 
-    return episodes.map((e: any) => ({
-      id: `${e.season}:${e.episode}`,
-      ...e,
-      references: references.filter((r: any) => r.season === e.season && r.episode === e.episode)
-    }));
+    for (const e of episodeRecords) {
+      const refFilePath = path.resolve(`data/${e.season}${e.episode}.csv`);
+      let references = [];
+      if (fs.existsSync(refFilePath)) {
+        const refCsv = fs.readFileSync(refFilePath, "utf-8");
+        references = parse(refCsv, {
+          columns: true,
+          skip_empty_lines: true,
+          relax_quotes: true,
+        });
+      }
+
+      allEpisodes.push({
+        id: `${e.season}:${e.episode}`,
+        ...e,
+        references: references.map((r: any) => ({
+          timeRange: r.timeRange || undefined,
+          notes: r.notes,
+          passage: r.passage,
+          type: r.type,
+        }))
+      });
+    }
+
+    return allEpisodes;
   },
   schema: z.object({
     title: z.string(),

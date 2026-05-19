@@ -1,4 +1,3 @@
-Season,Episode,Time range,Verses,Type,Notes
 season,episode,timeRange,passage,type,notes
 s1,e5,00:52-02:05,Luke 2:41-52,Depicted,"Cold-open flashback: Mary and Joseph find the boy Jesus in the temple at Jerusalem after the Passover feast. Jesus tells them, ""Didn't you know I must be in my Father's house?"""
 s1,e5,05:57-06:00,Isaiah 40:3,Quoted by a character,"John the Baptist references Caesar's heralds shouting ""Make straight the way for the king"" and later quotes the phrase again to Nicodemus, alluding to his own role as the forerunner."
@@ -9,3 +8,4 @@ s1,e5,12:00-12:02,Luke 5:8,Quoted by a character,"Simon tells Eden that he prote
 s1,e5,26:50-27:18,Proverbs 30:4,Quoted by a character,"John the Baptist taunts Nicodemus by reciting Agur's oracle (""Who has ascended into heaven and come back down? Who has gathered the wind in his fists?"") and challenges him to finish it, hinting that God has a Son."
 s1,e5,28:41-29:43,Jeremiah 33:10-11,Quoted by a character,"The wedding musicians sing of the voice of joy and gladness, the voice of the bridegroom and the bride, in the cities of Judah and the streets of Jerusalem."
 s1,e5,,John 2:1-11,Depicted,"The bulk of the episode depicts Jesus' first public miracle: at the wedding in Cana, at his mother's urging, Jesus turns water in six stone purification jars into wine of superior quality."
+s1,e5,,John 2:1-11,Depicted,"Jesus performs his first miracle by turning water into wine at a wedding, at the request of his mother Mary."
