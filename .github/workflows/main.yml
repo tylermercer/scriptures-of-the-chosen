@@ -28,7 +28,7 @@ jobs:
           token: ${{ github.token }}
 
       - name: Cache pnpm store
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.pnpm-store
           key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
@@ -36,7 +36,7 @@ jobs:
             ${{ runner.os }}-pnpm-
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v3
         with:
           version: 10
 
@@ -55,6 +55,8 @@ jobs:
         run: |
           pnpm install
           pnpm build
+          # Remove wrangler.json files to avoid "ASSETS is reserved" error in Wrangler Pages deploy
+          find dist -name "wrangler.json" -delete
           echo "result=built" >> $GITHUB_OUTPUT
 
 
