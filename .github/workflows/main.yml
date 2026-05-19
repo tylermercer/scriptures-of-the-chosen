@@ -1,8 +1,6 @@
 name: Build and Deploy to Cloudflare Pages
 
 on:
-  # schedule:
-  #   - cron: "0 15 * * *"
   push:
     branches:
       - main
@@ -51,12 +49,9 @@ jobs:
         env:
           COMMIT_HASH: ${{ github.sha }}
           GOOGLE_SHEET_APP_URL: ${{ secrets.GOOGLE_SHEET_APP_URL }}
-          # PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.PUBLIC_TURNSTILE_SITE_KEY }}
         run: |
           pnpm install
           pnpm build
-          # Remove wrangler.json files to avoid "ASSETS is reserved" error in Wrangler Pages deploy
-          find dist -name "wrangler.json" -delete
           echo "result=built" >> $GITHUB_OUTPUT
 
 
@@ -71,13 +66,13 @@ jobs:
           echo "branch=${branch}" >> $GITHUB_OUTPUT
           echo "branch_trunc=${branch_trunc}" >> $GITHUB_OUTPUT
 
-      - name: Deploy to Cloudflare Pages
-        id: deploy
-        if: steps.build_site.outputs.result == 'built'
-        run: npx wrangler pages deploy --branch=${{ steps.extract_vars.outputs.branch }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # - name: Deploy to Cloudflare Pages
+      #   id: deploy
+      #   if: steps.build_site.outputs.result == 'built'
+      #   run: npx wrangler deploy --branch=${{ steps.extract_vars.outputs.branch }}
+      #   env:
+      #     CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      #     CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Add preview URL to pull request
         if: github.event_name == 'pull_request' && steps.build_site.outputs.result == 'built'
