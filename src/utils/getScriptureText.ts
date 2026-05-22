@@ -17,7 +17,8 @@ const getChapterRange = (start: number, end: number) =>
 
 const fetchVerses = async (data: ReturnType<typeof extractRangeFromMatch>): Promise<Verse[]> => {
     return (await Promise.all(getChapterRange(data.start.chapter, data.end.chapter).map(async (chapter: number): Promise<Verse[]> => {
-        const response = await fetch(`https://bible.helloao.org/api/eng_kjv/${data.book}/${chapter}.json`)
+        const bookId = data.book.replace(/ /g, '_');
+        const response = await fetch(`https://bible.helloao.org/api/eng_kjv/${bookId}/${chapter}.json`)
             .then(r => r.json());
 
         const verses = response

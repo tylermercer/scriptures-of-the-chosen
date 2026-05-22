@@ -1,17 +1,18 @@
-Season,Episode,Time range,Verses,Type,Notes
 season,episode,timeRange,passage,type,notes
-s2,e6,00:00-03:30,1 Samuel 21:1-6,Depicted,"The cold open dramatizes David coming to Ahimelech the priest at Nob and receiving the hallowed shewbread for himself and his men. Jesus later cites this episode to the Pharisees in the synagogue."
-s2,e6,00:51-01:31,Leviticus 24:5-9,Provides context,"Ahimelech teaches his son Abiathar about the twelve cakes of the Bread of the Presence and the law that Aaron and his sons shall eat it in a holy place."
+s2,e6,,1 Samuel 17,Provides context,"Shmuel compares Wadi Qelt and Jerusalem to David and Goliath, alluding to David's defeat of the giant. The cold-open David also references ""that giant."""
+s2,e6,,Mark 3:1-5,Depicted,Jesus heals the man with the withered hand in a synagogue.
+s2,e6,00:00-03:30,1 Samuel 21:1-6,Depicted,The cold open dramatizes David coming to Ahimelech the priest at Nob and receiving the hallowed shewbread for himself and his men. Jesus later cites this episode to the Pharisees in the synagogue.
+s2,e6,00:51-01:31,Leviticus 24:5-9,Provides context,Ahimelech teaches his son Abiathar about the twelve cakes of the Bread of the Presence and the law that Aaron and his sons shall eat it in a holy place.
 s2,e6,10:32-10:40,Psalm 20:7,Quoted by a character,"Ramah and Thomas recite ""Some trust in chariots and some in horses, but we trust in the name Adonai our God"" while worrying about Mary."
 s2,e6,16:47-16:47,Mark 3:17,Provides context,"James and John joke about being called the ""Sons of Thunder."""
 s2,e6,18:07-18:11,Psalm 139:8,Quoted by a character,"Simon quotes ""If I make my bed deep in the depths, you are here"" as he and Matthew approach the seedy tavern in Jericho."
-s2,e6,27:01-27:11,Matthew 14:3-5,Provides context,"Andrew and Philip report that John the Baptizer has been taken into Herod's prison for life. The arrest is also recorded in Luke 3:19-20."
 s2,e6,27:01-27:11,Luke 3:19-20,Provides context,Luke's account of Herod shutting John the Baptist up in prison.
-s2,e6,37:28-39:55,Matthew 12:1-8,Depicted,"The disciples pluck grain on the Sabbath and the synagogue leaders confront Jesus. Jesus cites David eating the shewbread, the priests profaning the Sabbath, and ""I desire mercy and not sacrifice,"" then declares the Son of Man is Lord of the Sabbath."
-s2,e6,37:28-39:55,Mark 2:23-28,Depicted,"Mark's parallel account, including the line ""the Sabbath was made for man, not man for the Sabbath,"" which Jesus quotes in the scene."
-s2,e6,35:11-37:00,Matthew 12:9-14,Depicted,"Jesus heals the man with the withered hand (Elam) in the synagogue on Shabbat and asks ""which of you who has a sheep that falls into a pit on the Sabbath will not lift it out?"""
-s2,e6,35:11-37:00,Mark 3:1-5,Depicted,"Mark's parallel account of the healing of the man with the withered hand, with the ""do good or do harm, save life or kill"" question Jesus poses."
+s2,e6,27:01-27:11,Matthew 14:3-5,Provides context,Andrew and Philip report that John the Baptizer has been taken into Herod's prison for life. The arrest is also recorded in Luke 3:19-20.
 s2,e6,34:20-35:07,Deuteronomy 23:2-4,Quoted by a character,"The synagogue leader at Wadi Qelt reads the law forbidding those of forbidden union and Ammonites or Moabites from entering the assembly of the Lord, just before Jesus interrupts to heal Elam."
+s2,e6,35:11-37:00,Mark 3:1-5,Depicted,"Mark's parallel account of the healing of the man with the withered hand, with the ""do good or do harm, save life or kill"" question Jesus poses."
+s2,e6,35:11-37:00,Matthew 12:9-14,Depicted,"Jesus heals the man with the withered hand (Elam) in the synagogue on Shabbat and asks ""which of you who has a sheep that falls into a pit on the Sabbath will not lift it out?"""
+s2,e6,37:28-39:55,Mark 2:23-28,Depicted,"Mark's parallel account, including the line ""the Sabbath was made for man, not man for the Sabbath,"" which Jesus quotes in the scene."
+s2,e6,37:28-39:55,Matthew 12:1-8,Depicted,"The disciples pluck grain on the Sabbath and the synagogue leaders confront Jesus. Jesus cites David eating the shewbread, the priests profaning the Sabbath, and ""I desire mercy and not sacrifice,"" then declares the Son of Man is Lord of the Sabbath."
+s2,e6,38:51-39:55,Mark 2:23-28,Depicted,"Jesus' disciples pluck corn on the Sabbath. The pharisees criticize them, and Jesus challenges the Pharisees."
 s2,e6,39:30-39:36,Hosea 6:6,Quoted by a character,"Jesus quotes ""I desire mercy, not sacrifice"" to the synagogue leaders."
 s2,e6,39:40-39:55,Daniel 7:13-14,Provides context,"Jesus' ""Son of Man"" title invokes Daniel's vision of one like the Son of Man approaching the Ancient of Days. Yanni and Shmuel discuss this earlier in the episode and again at the end."
-s2,e6,,1 Samuel 17,Provides context,"Shmuel compares Wadi Qelt and Jerusalem to David and Goliath, alluding to David's defeat of the giant. The cold-open David also references ""that giant."""

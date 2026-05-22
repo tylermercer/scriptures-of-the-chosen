@@ -1,8 +1,9 @@
-Season,Episode,Time range,Verses,Type,Notes
 season,episode,timeRange,passage,type,notes
+s1,e7,,John 3:1-21,Depicted,"Nicodemus meets with Jesus by night. Jesus teaches him about being born again of water and the Spirit, references Moses lifting up the serpent, and gives the words known as John 3:16."
+s1,e7,,John 3:1-21,Depicted,Nicodemus meets with Jesus.
+s1,e7,,Mark 2:14,Depicted,Jesus calls Matthew (son of Alphaeus).
 s1,e7,00:00-03:30,Numbers 21:4-9,Depicted,"The cold open depicts Moses lifting up the bronze serpent in the wilderness to heal Israelites bitten by serpents. Joshua questions the pagan-looking symbol, and Moses explains it is an act of faith."
 s1,e7,02:03-02:09,Numbers 20:7-13,Provides context,"Joshua tells Moses, ""You remember what happened at Meribah,"" referencing the incident where Moses struck the rock instead of speaking to it."
-s1,e7,,John 3:1-21,Depicted,"Nicodemus meets with Jesus by night. Jesus teaches him about being born again of water and the Spirit, references Moses lifting up the serpent, and gives the words known as John 3:16."
 s1,e7,23:30-24:00,John 3:2,Quoted by a character,"Nicodemus tells Jesus, ""No one can do these signs you do without having God in him."""
 s1,e7,23:40-25:00,John 3:3-8,Quoted by a character,Jesus teaches Nicodemus that one must be born of water and the Spirit to enter the Kingdom of God and compares the Spirit to the wind.
 s1,e7,25:35-25:45,John 3:10,Quoted by a character,"Jesus responds, ""A teacher of Israel, and yet you do not understand these things."""
@@ -10,5 +11,5 @@ s1,e7,26:00-27:00,John 3:14-15,Quoted by a character,"Jesus references the bronz
 s1,e7,27:18-27:30,John 3:16,Quoted by a character,"Jesus tells Nicodemus, ""God loves the world in this way, that He gave His only Son, that whoever believes in Him shall not perish but have eternal life."""
 s1,e7,27:38-27:57,John 3:17-18,Quoted by a character,"Jesus says God did not send His Son to condemn the world but to save it, and that whoever does not believe stands condemned already."
 s1,e7,31:10-31:20,Psalm 2:12,Quoted by a character,"As Nicodemus departs, he bows to Jesus and quotes ""Kiss the Son, lest He be angry and you perish in the way... blessed are all who take refuge in Him."""
-s1,e7,32:00-35:00,Mark 2:14,Depicted,"Jesus passes by Matthew's tax booth and calls him: ""Follow me."" Matthew, the son of Alphaeus, leaves his booth and follows Jesus."
 s1,e7,32:00-35:00,Luke 5:27-28,Depicted,Luke's parallel account of the calling of Matthew (Levi) the tax collector.
+s1,e7,32:00-35:00,Mark 2:14,Depicted,"Jesus passes by Matthew's tax booth and calls him: ""Follow me."" Matthew, the son of Alphaeus, leaves his booth and follows Jesus."
