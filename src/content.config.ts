@@ -68,7 +68,7 @@ const episodes = defineCollection({
     episode: z.string(),
     watchUrl: z.url(),
     references: z.array(z.object({
-      timeRange: z.string().optional(),
+      timeRange: z.string(),
       notes: z.string(),
       passage: z.string(),
       type: z.string(),
