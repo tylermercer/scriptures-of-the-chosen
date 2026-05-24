@@ -3,8 +3,8 @@ import sitemap from "@astrojs/sitemap";
 import icon from 'astro-icon';
 import metaTags from "astro-meta-tags";
 import { defineConfig } from 'astro/config';
-import remarkEmdash from './lib/plugins/remark/emdash.js';
-import rawFonts from './lib/plugins/vite/rawFonts.js';
+import remarkEmdash from './src/plugins/remark/emdash.js';
+import rawFonts from './src/plugins/vite/rawFonts.js';
 
 // https://astro.build/config
 export default defineConfig({
@@ -23,15 +23,5 @@ export default defineConfig({
       hostname: 'sotc.localhost'
     },
     plugins: [rawFonts(['.woff'])],
-    ssr: {
-      external: [
-        'astro/container',
-        'crypto',
-        'fs',
-        'path',
-        'sharp',
-        'esbuild',
-      ].flatMap(id => [id, `node:${id}`]),
-    },
   }
 });
