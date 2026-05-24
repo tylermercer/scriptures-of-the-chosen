@@ -1,20 +1,20 @@
 season,episode,timeRange,passage,type,notes
-s2,e8,07:18-09:09,Psalm 139:15-16,Quoted by a character,"Mary Magdalene is memorizing this ""Song of David"" (Psalm 139), reciting verses about being made in secret and God seeing her unformed substance."
-s2,e8,12:57-13:01,Genesis 3:19,Quoted by a character,"Judas reflects, ""Man was formed from earth and eventually he returns to it,"" paraphrasing God's words to Adam."
-s2,e8,20:50-22:00,Matthew 5:27-28,Quoted by a character,"Matthew reads back to Jesus from the sermon draft: ""Anyone who looks at a woman with lust has already committed adultery."""
-s2,e8,21:08-21:18,Matthew 5:29,Quoted by a character,"Matthew reads back: ""If your right eye causes you to sin, gouge it out."""
-s2,e8,21:22-21:30,Matthew 5:40,Quoted by a character,"Matthew reads back: ""If anyone were to sue you and take your tunic, let him have your cloak as well."""
-s2,e8,21:27-21:31,Matthew 7:19,Quoted by a character,Matthew references the sermon line about trees that bear bad fruit being cut down and thrown into the fire.
-s2,e8,21:31-21:34,Matthew 7:13-14,Quoted by a character,"Matthew reads back: ""The gate is narrow and hard that leads to life."""
-s2,e8,21:34-21:37,Matthew 7:23,Quoted by a character,"Matthew reads back: ""Depart from me. I never knew you."""
-s2,e8,21:50-21:54,Matthew 5:44,Quoted by a character,"Matthew quotes from the sermon: ""Love your enemies and pray for those who persecute you."""
-s2,e8,22:31-23:35,Matthew 5:13,Quoted by a character,"Jesus and Matthew discuss the planned opening line, ""You are the salt of the earth,"" and what it means."
-s2,e8,34:00-34:10,Matthew 5:14,Quoted by a character,"Matthew suggests Jesus open with ""You are the light of the world. A city set on a hill cannot be hidden."""
-s2,e8,24:00-24:05,Matthew 7:12,Quoted by a character,"Matthew suggests opening with the Golden Rule: ""Whatever you wish that others would do to you, do also to them."""
-s2,e8,35:16-35:25,Matthew 6:25,Quoted by a character,"Jesus rehearses, ""Therefore do not be anxious about your life, what you'll eat, what you'll drink, about your body, what you will put on."""
-s2,e8,17:11-17:15,Daniel 7:13,Provides context,"Shammai notes Jesus self-identifies with the divine title ""Son of Man"" from the prophet Daniel."
-s2,e8,35:53-35:58,Isaiah 53:2,Provides context,"Jesus tells his mother, ""I know what the prophecy says about my appearance,"" alluding to Isaiah's prophecy that the Messiah would have no beauty that we should desire him."
-s2,e8,38:40-38:44,Isaiah 9:6,Provides context,"Mary, Jesus' mother, calls Him ""our Prince of Peace,"" referencing Isaiah's prophecy."
-s2,e8,31:33-33:30,Matthew 5:3-12,Quoted by a character,Jesus dictates the Beatitudes to Matthew as the opening of the Sermon on the Mount.
-s2,e8,21:39-21:48,Mark 1:6,Provides context,"The Pharisees describe John the Baptizer as a ""freak""; the show continues to reference the wilderness prophet whose disciples have joined Jesus."
-s2,e8,,Matthew 5:3-12,Quoted by a character,Jesus shares the Beatitudes with Matthew.
+s2,e8,07:18-09:09,Psalm 139:15-16,quoted,"Mary Magdalene is memorizing this ""Song of David"" (Psalm 139), reciting verses about being made in secret and God seeing her unformed substance."
+s2,e8,12:57-13:01,Genesis 3:19,quoted,"Judas reflects, ""Man was formed from earth and eventually he returns to it,"" paraphrasing God's words to Adam."
+s2,e8,20:50-22:00,Matthew 5:27-28,quoted,"Matthew reads back to Jesus from the sermon draft: ""Anyone who looks at a woman with lust has already committed adultery."""
+s2,e8,21:08-21:18,Matthew 5:29,quoted,"Matthew reads back: ""If your right eye causes you to sin, gouge it out."""
+s2,e8,21:22-21:30,Matthew 5:40,quoted,"Matthew reads back: ""If anyone were to sue you and take your tunic, let him have your cloak as well."""
+s2,e8,21:27-21:31,Matthew 7:19,quoted,Matthew references the sermon line about trees that bear bad fruit being cut down and thrown into the fire.
+s2,e8,21:31-21:34,Matthew 7:13-14,quoted,"Matthew reads back: ""The gate is narrow and hard that leads to life."""
+s2,e8,21:34-21:37,Matthew 7:23,quoted,"Matthew reads back: ""Depart from me. I never knew you."""
+s2,e8,21:50-21:54,Matthew 5:44,quoted,"Matthew quotes from the sermon: ""Love your enemies and pray for those who persecute you."""
+s2,e8,22:31-23:35,Matthew 5:13,quoted,"Jesus and Matthew discuss the planned opening line, ""You are the salt of the earth,"" and what it means."
+s2,e8,34:00-34:10,Matthew 5:14,quoted,"Matthew suggests Jesus open with ""You are the light of the world. A city set on a hill cannot be hidden."""
+s2,e8,24:00-24:05,Matthew 7:12,quoted,"Matthew suggests opening with the Golden Rule: ""Whatever you wish that others would do to you, do also to them."""
+s2,e8,35:16-35:25,Matthew 6:25,quoted,"Jesus rehearses, ""Therefore do not be anxious about your life, what you'll eat, what you'll drink, about your body, what you will put on."""
+s2,e8,17:11-17:15,Daniel 7:13,context,"Shammai notes Jesus self-identifies with the divine title ""Son of Man"" from the prophet Daniel."
+s2,e8,35:53-35:58,Isaiah 53:2,context,"Jesus tells his mother, ""I know what the prophecy says about my appearance,"" alluding to Isaiah's prophecy that the Messiah would have no beauty that we should desire him."
+s2,e8,38:40-38:44,Isaiah 9:6,context,"Mary, Jesus' mother, calls Him ""our Prince of Peace,"" referencing Isaiah's prophecy."
+s2,e8,31:33-33:30,Matthew 5:3-12,quoted,Jesus dictates the Beatitudes to Matthew as the opening of the Sermon on the Mount.
+s2,e8,21:39-21:48,Mark 1:6,context,"The Pharisees describe John the Baptizer as a ""freak""; the show continues to reference the wilderness prophet whose disciples have joined Jesus."
+s2,e8,,Matthew 5:3-12,quoted,Jesus shares the Beatitudes with Matthew.

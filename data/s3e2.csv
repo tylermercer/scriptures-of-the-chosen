@@ -1,19 +1,19 @@
 season,episode,timeRange,passage,type,notes
-s3,e2,,"Matthew 10:5-11, 14, 28",Depicted,"Jesus sends forth the Twelve, instructing them to go only to the lost sheep of Israel, preach that the kingdom of heaven is at hand, heal the sick, cast out demons, take no provisions, and shake the dust from their feet against any town that rejects them."
-s3,e2,,"Matthew 10:5-11, 14, 28",Depicted,Jesus sends forth the Twelve.
-s3,e2,,1 Samuel 25:39-42,Provides context,Thomas references David choosing Abigail as a precedent for arranging his own marriage.
-s3,e2,,Exodus 30:22-25,Provides context,"Ramah notes that holy anointing oil is laid out in the books of Moses — a recipe of olive oil with cinnamon, cassia, and other spices."
-s3,e2,,Job 1:26,Quoted by a character,Jesus quotes this passage while talking to Little James.
-s3,e2,,John 12:4-6,Provides context,Judas was the keeper of the money.
-s3,e2,,John 12:6,Provides context,Judas is appointed to manage the disciples' money. He later proves to be a thief who steals from the bag.
-s3,e2,,Judges 14:1-3,Provides context,Thomas references Samson choosing his own wife as a precedent for arranging his own marriage to Ramah.
-s3,e2,,Luke 8:3,Provides context,"Jesus says the women will help support the ministry financially, as Luke records of Joanna and others."
-s3,e2,,Luke 9:1-6,Provides context,Luke's parallel account of Jesus sending the Twelve to preach the kingdom of God and heal the sick.
-s3,e2,,Mark 6:7-13,Provides context,"Mark's parallel account of Jesus sending out the Twelve two by two, noting that they anointed the sick with oil — a detail the episode includes."
-s3,e2,,Psalm 139:14,Quoted by a character,"Little James references the song of David that he is fearfully and wonderfully made, but says it doesn't make his condition easier."
-s3,e2,,Psalm 3,Quoted by a character,The apostles recite this together at the end of the episode.
-s3,e2,07:00-07:45,Matthew 6:12,Quoted by a character,"Matthew references his rabbi's teaching that we must ask God to forgive our debts when we pray, leading him to acknowledge his debt to Alphaeus."
-s3,e2,07:45-08:30,Matthew 5:23-24,Quoted by a character,Matthew references Jesus' teaching from the Sermon on the Mount that one should leave a gift at the altar and be reconciled with a brother before offering it.
-s3,e2,1:03:30-1:07:10,Psalm 3,Quoted by a character,Simon recites this psalm of David (written when he fled from Absalom) over the apostles before they depart on their mission.
-s3,e2,57:43-58:00,Job 1:21,Quoted by a character,"Jesus quotes Job — ""The Lord gives, and the Lord takes away. Blessed be the name of the Lord"" — while talking to Little James about why he has not been healed."
-s3,e2,58:00-58:15,Isaiah 35:6,Provides context,"Jesus tells Little James that in heaven, as Isaiah promises, he will leap like a deer."
+s3,e2,,"Matthew 10:5-11, 14, 28",depicted,"Jesus sends forth the Twelve, instructing them to go only to the lost sheep of Israel, preach that the kingdom of heaven is at hand, heal the sick, cast out demons, take no provisions, and shake the dust from their feet against any town that rejects them."
+s3,e2,,"Matthew 10:5-11, 14, 28",depicted,Jesus sends forth the Twelve.
+s3,e2,,1 Samuel 25:39-42,context,Thomas references David choosing Abigail as a precedent for arranging his own marriage.
+s3,e2,,Exodus 30:22-25,context,"Ramah notes that holy anointing oil is laid out in the books of Moses — a recipe of olive oil with cinnamon, cassia, and other spices."
+s3,e2,,Job 1:26,quoted,Jesus quotes this passage while talking to Little James.
+s3,e2,,John 12:4-6,context,Judas was the keeper of the money.
+s3,e2,,John 12:6,context,Judas is appointed to manage the disciples' money. He later proves to be a thief who steals from the bag.
+s3,e2,,Judges 14:1-3,context,Thomas references Samson choosing his own wife as a precedent for arranging his own marriage to Ramah.
+s3,e2,,Luke 8:3,context,"Jesus says the women will help support the ministry financially, as Luke records of Joanna and others."
+s3,e2,,Luke 9:1-6,context,Luke's parallel account of Jesus sending the Twelve to preach the kingdom of God and heal the sick.
+s3,e2,,Mark 6:7-13,context,"Mark's parallel account of Jesus sending out the Twelve two by two, noting that they anointed the sick with oil — a detail the episode includes."
+s3,e2,,Psalm 139:14,quoted,"Little James references the song of David that he is fearfully and wonderfully made, but says it doesn't make his condition easier."
+s3,e2,,Psalm 3,quoted,The apostles recite this together at the end of the episode.
+s3,e2,07:00-07:45,Matthew 6:12,quoted,"Matthew references his rabbi's teaching that we must ask God to forgive our debts when we pray, leading him to acknowledge his debt to Alphaeus."
+s3,e2,07:45-08:30,Matthew 5:23-24,quoted,Matthew references Jesus' teaching from the Sermon on the Mount that one should leave a gift at the altar and be reconciled with a brother before offering it.
+s3,e2,1:03:30-1:07:10,Psalm 3,quoted,Simon recites this psalm of David (written when he fled from Absalom) over the apostles before they depart on their mission.
+s3,e2,57:43-58:00,Job 1:21,quoted,"Jesus quotes Job — ""The Lord gives, and the Lord takes away. Blessed be the name of the Lord"" — while talking to Little James about why he has not been healed."
+s3,e2,58:00-58:15,Isaiah 35:6,context,"Jesus tells Little James that in heaven, as Isaiah promises, he will leap like a deer."

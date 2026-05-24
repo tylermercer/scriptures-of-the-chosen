@@ -1,17 +1,17 @@
 season,episode,timeRange,passage,type,notes
-s1,e3,00:23-00:27,John 17:5,Quoted by a character,"Jesus prays in seclusion, ""Father, glorify me with yourself,"" paraphrasing His high priestly prayer."
-s1,e3,15:11-15:34,Deuteronomy 6:4-5,Quoted by a character,"The children pray the Shema with Jesus: ""Hear, Israel. The Lord is our God. The Lord is one. You shall love the Lord your God with all your heart, all your soul, and all your might."""
-s1,e3,15:35-16:03,Deuteronomy 11:13-21,Quoted by a character,"The children continue praying the second paragraph of the Shema with Jesus, paraphrasing the promise that if Israel hearkens to the commandments they will gather in their grain, wine, and oil."
-s1,e3,16:42-16:46,Exodus 20:12,Quoted by a character,"Jesus reminds the children that at home their job is to ""honor your father and mother."""
-s1,e3,18:40-18:52,Matthew 6:9-13,Quoted by a character,"Abigail and her father pray the Lord's Prayer together at bedtime: ""Our Father, who art in heaven. Hallowed be Thy name. Thy kingdom come. Thy will be done."""
-s1,e3,19:15-19:24,2 Kings 2:23-24,Provides context,"One of the children is telling the story of Elisha and the two she-bears that came out of the woods, referring to the children who mocked Elisha."
-s1,e3,19:47-20:15,Psalm 133:1,Quoted by a character,"The children sing, ""Behold how good and how pleasing, if brothers could sit together in unity."""
-s1,e3,20:25-20:39,Exodus 21:24,Quoted by a character,"A boy defends his fighting by quoting Torah: ""Eye for eye."" Jesus responds that this is a matter for a judge, not a schoolyard."
-s1,e3,22:03-22:07,Deuteronomy 32:35,Quoted by a character,"A child answers Jesus' question about justice and vengeance with ""Vengeance is mine,"" from the song of Moses."
-s1,e3,23:54-24:48,1 Samuel 24,Provides context,"Jesus reminds the children that David had the chance to kill King Saul but did not, because Saul was God's anointed and it was not the right time for justice."
-s1,e3,24:35-24:48,Deuteronomy 32:36,Quoted by a character,"Jesus and a child together affirm that God will have compassion on His people when ""their strength is gone,"" paraphrasing the song of Moses."
-s1,e3,23:13-23:18,Matthew 5:9,Provides context,"Jesus teaches the children that Messiah will be most pleased with the peacemakers, foreshadowing the Beatitudes."
-s1,e3,24:55-25:21,Isaiah 61:1-2,Quoted by a character,"Jesus reveals His mission to the children by quoting Isaiah: ""The Spirit of the Lord is upon me. He has anointed me to proclaim good news to the poor..."""
-s1,e3,24:55-25:21,Luke 4:18-19,Provides context,Luke's account of Jesus reading this same Isaiah passage in the Nazareth synagogue parallels the passage Jesus recites to the children.
-s1,e3,23:24-23:30,Luke 8:2,Provides context,"Jesus tells the children He stayed in town to help a woman who had had much pain in her life — a reference to His deliverance of Mary Magdalene from seven devils, shown in episode 1."
-s1,e3,,Matthew 19:13-15,Provides context,Jesus showed love to little children.
+s1,e3,00:23-00:27,John 17:5,quoted,"Jesus prays in seclusion, ""Father, glorify me with yourself,"" paraphrasing His high priestly prayer."
+s1,e3,15:11-15:34,Deuteronomy 6:4-5,quoted,"The children pray the Shema with Jesus: ""Hear, Israel. The Lord is our God. The Lord is one. You shall love the Lord your God with all your heart, all your soul, and all your might."""
+s1,e3,15:35-16:03,Deuteronomy 11:13-21,quoted,"The children continue praying the second paragraph of the Shema with Jesus, paraphrasing the promise that if Israel hearkens to the commandments they will gather in their grain, wine, and oil."
+s1,e3,16:42-16:46,Exodus 20:12,quoted,"Jesus reminds the children that at home their job is to ""honor your father and mother."""
+s1,e3,18:40-18:52,Matthew 6:9-13,quoted,"Abigail and her father pray the Lord's Prayer together at bedtime: ""Our Father, who art in heaven. Hallowed be Thy name. Thy kingdom come. Thy will be done."""
+s1,e3,19:15-19:24,2 Kings 2:23-24,context,"One of the children is telling the story of Elisha and the two she-bears that came out of the woods, referring to the children who mocked Elisha."
+s1,e3,19:47-20:15,Psalm 133:1,quoted,"The children sing, ""Behold how good and how pleasing, if brothers could sit together in unity."""
+s1,e3,20:25-20:39,Exodus 21:24,quoted,"A boy defends his fighting by quoting Torah: ""Eye for eye."" Jesus responds that this is a matter for a judge, not a schoolyard."
+s1,e3,22:03-22:07,Deuteronomy 32:35,quoted,"A child answers Jesus' question about justice and vengeance with ""Vengeance is mine,"" from the song of Moses."
+s1,e3,23:54-24:48,1 Samuel 24,context,"Jesus reminds the children that David had the chance to kill King Saul but did not, because Saul was God's anointed and it was not the right time for justice."
+s1,e3,24:35-24:48,Deuteronomy 32:36,quoted,"Jesus and a child together affirm that God will have compassion on His people when ""their strength is gone,"" paraphrasing the song of Moses."
+s1,e3,23:13-23:18,Matthew 5:9,context,"Jesus teaches the children that Messiah will be most pleased with the peacemakers, foreshadowing the Beatitudes."
+s1,e3,24:55-25:21,Isaiah 61:1-2,quoted,"Jesus reveals His mission to the children by quoting Isaiah: ""The Spirit of the Lord is upon me. He has anointed me to proclaim good news to the poor..."""
+s1,e3,24:55-25:21,Luke 4:18-19,context,Luke's account of Jesus reading this same Isaiah passage in the Nazareth synagogue parallels the passage Jesus recites to the children.
+s1,e3,23:24-23:30,Luke 8:2,context,"Jesus tells the children He stayed in town to help a woman who had had much pain in her life — a reference to His deliverance of Mary Magdalene from seven devils, shown in episode 1."
+s1,e3,,Matthew 19:13-15,context,Jesus showed love to little children.
