@@ -1,17 +1,17 @@
 season,episode,timeRange,passage,type,notes
-s2,e5,00:39-00:51,Psalm 139:8,Quoted by a character,"Matthew practices reciting this verse, and Jesus later asks him to keep it in his thoughts at the end of the episode."
-s2,e5,03:14-03:18,John 5:14,Quoted by a character,"Jesse recounts that Jesus told him to ""sin no more"" after healing him at the pool of Bethesda."
-s2,e5,08:01-10:00,Mark 5:1-20,Provides context,Jesus encounters a demon-possessed man (Caleb) in the wilderness who cuts himself; the demon names itself as a knight of Legion. Echoes the Gerasene/Gadarene demoniac account.
-s2,e5,08:01-10:00,Luke 8:26-39,Provides context,Luke's parallel account of the Gerasene demoniac whom the show echoes in the wilderness scene with Caleb.
-s2,e5,08:43-08:48,"Matthew 12:43, Luke 11:24",Quoted by a character,"Jesus says a cast-out demon ""will go on, pass through the waterless places, and find someone else."""
-s2,e5,10:52-11:00,Mark 1:6,Provides context,"Jesus teases John the Baptist for being ""skin and bones"" and not eating meat. John the Baptist's diet of locusts and wild honey is from this passage."
-s2,e5,11:02-11:15,Matthew 14:3-4,Depicted,"John the Baptist tells Jesus he is going to Jerusalem to confront Herod for marrying Herodias, his brother's ex-wife."
-s2,e5,11:21-13:10,Psalm 17:11-12,Quoted by a character,"Mary Magdalene and Ramah work through this passage about pursuers tearing like a lion, with Mary struggling to read the Hebrew."
-s2,e5,14:47-14:55,Leviticus 20:21,Quoted by a character,"John the Baptist quotes the Law of Moses against Herod marrying his brother's wife: ""If a man takes his brother's wife, it is impurity..."""
-s2,e5,16:38-16:46,Matthew 3:7,Provides context,"Jesus references John's ""brood of vipers"" comment, which John made to the Pharisees and Sadducees who came to his baptism."
-s2,e5,17:18-17:37,1 Kings 1:1-4,Provides context,John references David dying in bed with a young woman (Abishag the Shunammite) who was there to keep him warm.
-s2,e5,15:56-16:02,"Malachi 4:5, John 1:21",Provides context,"John says the people hold him to be a prophet, ""some say Elijah himself""—alluding to the prophecy of Elijah's return and the Baptist's denial in John's Gospel."
-s2,e5,21:33-22:30,Luke 1:5-25,Provides context,"John refers to his ""abba's prophecy"" and being ""miraculously conceived by two old people""—Zacharias and Elisabeth in their old age."
-s2,e5,22:30-22:50,Luke 1:36-45,Provides context,"John refers to Jesus' mother as ""your eema""—Mary visited Elisabeth while both were pregnant, and the babe (John) leaped in Elisabeth's womb."
-s2,e5,23:42-26:00,Luke 8:2,Depicted,"Mary Magdalene relapses and is troubled by demons; she identifies the seven that previously possessed her (""All seven of them"")."
-s2,e5,43:24-43:36,Matthew 5:13,Quoted by a character,"Jesus practices the ""salt of the earth"" teaching aloud while preparing his sermon."
+s2,e5,00:39-00:51,Psalm 139:8,quoted,"Matthew practices reciting this verse, and Jesus later asks him to keep it in his thoughts at the end of the episode."
+s2,e5,03:14-03:18,John 5:14,quoted,"Jesse recounts that Jesus told him to ""sin no more"" after healing him at the pool of Bethesda."
+s2,e5,08:01-10:00,Mark 5:1-20,context,Jesus encounters a demon-possessed man (Caleb) in the wilderness who cuts himself; the demon names itself as a knight of Legion. Echoes the Gerasene/Gadarene demoniac account.
+s2,e5,08:01-10:00,Luke 8:26-39,context,Luke's parallel account of the Gerasene demoniac whom the show echoes in the wilderness scene with Caleb.
+s2,e5,08:43-08:48,"Matthew 12:43, Luke 11:24",quoted,"Jesus says a cast-out demon ""will go on, pass through the waterless places, and find someone else."""
+s2,e5,10:52-11:00,Mark 1:6,context,"Jesus teases John the Baptist for being ""skin and bones"" and not eating meat. John the Baptist's diet of locusts and wild honey is from this passage."
+s2,e5,11:02-11:15,Matthew 14:3-4,depicted,"John the Baptist tells Jesus he is going to Jerusalem to confront Herod for marrying Herodias, his brother's ex-wife."
+s2,e5,11:21-13:10,Psalm 17:11-12,quoted,"Mary Magdalene and Ramah work through this passage about pursuers tearing like a lion, with Mary struggling to read the Hebrew."
+s2,e5,14:47-14:55,Leviticus 20:21,quoted,"John the Baptist quotes the Law of Moses against Herod marrying his brother's wife: ""If a man takes his brother's wife, it is impurity..."""
+s2,e5,16:38-16:46,Matthew 3:7,context,"Jesus references John's ""brood of vipers"" comment, which John made to the Pharisees and Sadducees who came to his baptism."
+s2,e5,17:18-17:37,1 Kings 1:1-4,context,John references David dying in bed with a young woman (Abishag the Shunammite) who was there to keep him warm.
+s2,e5,15:56-16:02,"Malachi 4:5, John 1:21",context,"John says the people hold him to be a prophet, ""some say Elijah himself""—alluding to the prophecy of Elijah's return and the Baptist's denial in John's Gospel."
+s2,e5,21:33-22:30,Luke 1:5-25,context,"John refers to his ""abba's prophecy"" and being ""miraculously conceived by two old people""—Zacharias and Elisabeth in their old age."
+s2,e5,22:30-22:50,Luke 1:36-45,context,"John refers to Jesus' mother as ""your eema""—Mary visited Elisabeth while both were pregnant, and the babe (John) leaped in Elisabeth's womb."
+s2,e5,23:42-26:00,Luke 8:2,depicted,"Mary Magdalene relapses and is troubled by demons; she identifies the seven that previously possessed her (""All seven of them"")."
+s2,e5,43:24-43:36,Matthew 5:13,quoted,"Jesus practices the ""salt of the earth"" teaching aloud while preparing his sermon."
