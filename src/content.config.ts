@@ -1,4 +1,5 @@
-import { z, defineCollection, reference } from "astro:content";
+import { defineCollection, reference } from "astro:content";
+import { z } from "astro/zod"
 import { parse } from "csv-parse/sync";
 import fs from "node:fs";
 import path from "node:path";
@@ -35,7 +36,7 @@ const episodes = defineCollection({
     const allEpisodes = [];
 
     for (const e of episodeRecords) {
-      const refFilePath = path.resolve(`data/${e.season}${e.episode}.csv`);
+      const refFilePath = path.resolve(`data/references/${e.season}${e.episode}.csv`);
       let references = [];
       if (fs.existsSync(refFilePath)) {
         const refCsv = fs.readFileSync(refFilePath, "utf-8");
@@ -65,7 +66,7 @@ const episodes = defineCollection({
     description: z.string(),
     season: reference('seasons'),
     episode: z.string(),
-    watchUrl: z.string().url(),
+    watchUrl: z.url(),
     references: z.array(z.object({
       timeRange: z.string().optional(),
       notes: z.string(),
