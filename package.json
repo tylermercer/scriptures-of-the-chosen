@@ -10,8 +10,7 @@
 		"check": "astro check",
 		"sync": "astro sync",
 		"build": "astro build",
-		"astro": "astro",
-		"preview": "wrangler pages dev ./dist --port 4321"
+		"astro": "astro"
 	},
 	"dependencies": {
 		"@astrojs/check": "0.9.7-beta.1",
