@@ -34,6 +34,9 @@ const { entryWithNextAndPrev } = Astro.props;
 
 const { item: entry, next, prev } = entryWithNextAndPrev;
 
+const timedReferences = entry.data.references.filter((ref) => ref.timeRange);
+const contextReferences = entry.data.references.filter((ref) => !ref.timeRange);
+
 const prevData = prev && {
     label: prev.data.title,
     url: `/${prev.data.season.id}/${prev.data.episode}`,
@@ -49,7 +52,7 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
 
 <Base title={`${entry.data.title} | Scriptures of The Chosen`}>
     <NavigationBar />
-    <main class="u-guttered">
+    <main class="u-guttered" data-episode-id={entry.id}>
         <nav aria-label="Breadcrumbs" class="breadcrumbs">
             <ol>
                 <li>
@@ -77,24 +80,93 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             <span class="u-mobile-only">in the Chosen app</span>
             <Icon name="fluent:open-16-regular" />
         </a>
-        <h2>Scriptures</h2>
+        <div class="scriptures-header">
+            <h2>Scriptures</h2>
+            <button id="start-reveal-mode" class="reveal-button">
+                <Icon name="fluent:eye-tracking-16-filled" />
+                Reveal at time
+            </button>
+        </div>
         <p>
             <ReferencesSummary references={entry.data.references} />
         </p>
-        <ol>
+        <ol class="references-list">
             {
-                entry.data.references.map((ref: Reference) => (
-                    <li>
-                        <h3>{ref.passage}</h3>
-                        <p>{ref.notes}</p>
-                        <Passage passage={ref.passage} />
+                timedReferences.map((ref: Reference) => (
+                    <li
+                        class="reference-item"
+                        data-time-range={ref.timeRange}
+                    >
+                        <div class="reference-content">
+                            <h3>{ref.passage}</h3>
+                            <p>{ref.notes}</p>
+                            <Passage passage={ref.passage} />
+                        </div>
                     </li>
                 ))
             }
         </ol>
+
+        {
+            contextReferences.length > 0 && (
+                <div class="context-section">
+                    <h2>Episode-wide context</h2>
+                    <ol>
+                        {contextReferences.map((ref: Reference) => (
+                            <li>
+                                <h3>{ref.passage}</h3>
+                                <p>{ref.notes}</p>
+                                <Passage passage={ref.passage} />
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            )
+        }
+
         <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Episode" />
     </main>
     <Footer />
+
+    <dialog id="instructions-dialog" class="instructions-modal">
+        <div class="modal-content">
+            <button
+                id="close-instructions"
+                class="close-button"
+                aria-label="Close"
+            >
+                <Icon name="fluent:dismiss-16-regular" />
+            </button>
+            <h2>Reveal at time</h2>
+            <p>
+                To use this feature, play this episode on your TV or in the
+                Chosen app. When the episode starts, press the button below.
+            </p>
+            <button id="play-reveal" class="play-button">
+                <Icon name="fluent:play-16-filled" />
+                Play
+            </button>
+        </div>
+    </dialog>
+
+    <div id="controls-bar" class="controls-bar" hidden>
+        <div class="timer" id="timer-display">00:00</div>
+        <div class="control-buttons">
+            <button id="pause-resume" class="control-button">
+                <Icon name="fluent:pause-16-filled" class="pause-icon" />
+                <Icon
+                    name="fluent:play-16-filled"
+                    class="resume-icon"
+                    style="display: none;"
+                />
+                <span class="button-label">Pause</span>
+            </button>
+            <button id="reset-reveal" class="control-button">
+                <Icon name="fluent:arrow-reset-20-filled" />
+                Reset
+            </button>
+        </div>
+    </div>
 </Base>
 <style lang="scss">
     h1 {
@@ -124,6 +196,183 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             background-color: var(--primary-600);
         }
     }
+
+    .scriptures-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: var(--space-l);
+
+        h2 {
+            margin: 0;
+        }
+    }
+
+    .reveal-button {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.4em 0.8em;
+        border-radius: 0.4em;
+        background-color: var(--gray-800);
+        color: var(--gray-50);
+        border: 1px solid var(--gray-600);
+        cursor: pointer;
+        font-size: var(--step--1);
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: var(--gray-700);
+        }
+
+        & > :global(svg) {
+            font-size: 1.2em;
+        }
+    }
+
+    .references-list {
+        list-style: none;
+        padding: 0;
+
+        .reference-item {
+            margin-bottom: var(--space-l);
+            transition: filter 0.5s ease;
+
+            &.is-blurred .reference-content {
+                filter: blur(8px);
+                pointer-events: none;
+                user-select: none;
+            }
+        }
+    }
+
+    .context-section {
+        margin-top: var(--space-xl);
+        padding-top: var(--space-l);
+        border-top: 1px solid var(--gray-800);
+    }
+
+    .instructions-modal {
+        padding: 0;
+        border: none;
+        border-radius: 0.8em;
+        background-color: var(--gray-900);
+        color: var(--gray-50);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        max-width: 400px;
+        width: 90%;
+
+        &::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            padding: var(--space-l);
+            position: relative;
+            text-align: center;
+
+            h2 {
+                margin-top: 0;
+            }
+
+            p {
+                margin-bottom: var(--space-l);
+                line-height: var(--lh-0);
+            }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+
+            &:hover {
+                color: var(--gray-100);
+            }
+        }
+
+        .play-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5em;
+            width: 100%;
+            padding: 0.8em;
+            border-radius: 0.4em;
+            background-color: var(--primary-600);
+            color: var(--white);
+            border: none;
+            font-size: var(--step-0);
+            font-weight: bold;
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--primary-500);
+            }
+        }
+    }
+
+    .controls-bar {
+        position: fixed;
+        bottom: var(--space-l);
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: var(--space-m);
+        padding: var(--space-s) var(--space-l);
+        background-color: var(--gray-900);
+        border: 1px solid var(--gray-700);
+        border-radius: 2em;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        z-index: 100;
+        color: var(--gray-50);
+
+        &[hidden] {
+            display: none;
+        }
+
+        .timer {
+            font-family: monospace;
+            font-size: var(--step-1);
+            font-weight: bold;
+            min-width: 5ch;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: var(--space-s);
+        }
+
+        .control-button {
+            display: flex;
+            align-items: center;
+            gap: 0.4em;
+            background: none;
+            border: 1px solid var(--gray-600);
+            color: var(--gray-50);
+            padding: 0.4em 0.8em;
+            border-radius: 1.5em;
+            cursor: pointer;
+            font-size: var(--step--1);
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: var(--gray-800);
+            }
+
+            & > :global(svg) {
+                font-size: 1.2em;
+            }
+        }
+    }
     .dateline {
         margin-block-end: var(--space-xs);
         margin-block-start: var(--space-s);
@@ -140,6 +389,19 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
     .article-section {
         padding-top: 0;
     }
+
+    @media (max-width: 600px) {
+        .controls-bar {
+            width: 95%;
+            padding: var(--space-s) var(--space-m);
+            gap: var(--space-s);
+
+            .timer {
+                font-size: var(--step-0);
+            }
+        }
+    }
+
     .breadcrumbs {
         margin-top: -1em;
         margin-bottom: 0;
@@ -155,3 +417,214 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
         }
     }
 </style>
+
+<script>
+    const STORAGE_KEY = "reveal-mode-state";
+
+    interface State {
+        episodeId: string;
+        currentTime: number;
+        isPlaying: boolean;
+        isActive: boolean;
+    }
+
+    const main = document.querySelector("main");
+    const episodeId = main?.dataset.episodeId;
+    const startBtn = document.getElementById("start-reveal-mode");
+    const instructionsDialog = document.getElementById(
+        "instructions-dialog",
+    ) as HTMLDialogElement;
+    const closeInstructionsBtn = document.getElementById("close-instructions");
+    const playRevealBtn = document.getElementById("play-reveal");
+    const controlsBar = document.getElementById("controls-bar");
+    const timerDisplay = document.getElementById("timer-display");
+    const pauseResumeBtn = document.getElementById("pause-resume");
+    const resetBtn = document.getElementById("reset-reveal");
+    const referenceItems = document.querySelectorAll(".reference-item");
+
+    let state: State = {
+        episodeId: episodeId || "",
+        currentTime: 0,
+        isPlaying: false,
+        isActive: false,
+    };
+
+    let timerInterval: number | null = null;
+
+    function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (parsed.episodeId === episodeId) {
+                    state = parsed;
+                    if (state.isActive) {
+                        enterRevealMode(false);
+                        if (state.isPlaying) {
+                            startTimer();
+                        } else {
+                            updateUI();
+                            checkReveals(false);
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error("Failed to load state", e);
+            }
+        }
+    }
+
+    function enterRevealMode(showDialog = true) {
+        state.isActive = true;
+        referenceItems.forEach((item) => item.classList.add("is-blurred"));
+        if (showDialog) {
+            instructionsDialog?.showModal();
+        }
+        updateUI();
+    }
+
+    function exitRevealMode() {
+        state.isActive = false;
+        state.isPlaying = false;
+        state.currentTime = 0;
+        stopTimer();
+        referenceItems.forEach((item) => {
+            item.classList.remove("is-blurred");
+        });
+        controlsBar?.setAttribute("hidden", "");
+        saveState();
+    }
+
+    function startTimer() {
+        state.isPlaying = true;
+        updateUI();
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = window.setInterval(() => {
+            state.currentTime++;
+            updateUI();
+            checkReveals(true);
+            saveState();
+        }, 1000);
+    }
+
+    function stopTimer() {
+        state.isPlaying = false;
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+        updateUI();
+    }
+
+    function updateUI() {
+        if (state.isActive && (state.isPlaying || state.currentTime > 0)) {
+            controlsBar?.removeAttribute("hidden");
+        } else {
+            controlsBar?.setAttribute("hidden", "");
+        }
+
+        if (timerDisplay) {
+            timerDisplay.textContent = formatTime(state.currentTime);
+        }
+
+        const pauseIcon = pauseResumeBtn?.querySelector(
+            ".pause-icon",
+        ) as HTMLElement;
+        const resumeIcon = pauseResumeBtn?.querySelector(
+            ".resume-icon",
+        ) as HTMLElement;
+        const label = pauseResumeBtn?.querySelector(".button-label");
+
+        if (state.isPlaying) {
+            if (pauseIcon) pauseIcon.style.display = "";
+            if (resumeIcon) resumeIcon.style.display = "none";
+            if (label) label.textContent = "Pause";
+        } else {
+            if (pauseIcon) pauseIcon.style.display = "none";
+            if (resumeIcon) resumeIcon.style.display = "";
+            if (label) label.textContent = "Resume";
+        }
+    }
+
+    function checkReveals(shouldScroll: boolean) {
+        referenceItems.forEach((item) => {
+            const timeRange = (item as HTMLElement).dataset.timeRange;
+            if (timeRange) {
+                const startTimeStr = timeRange.split("-")[0];
+                const startTime = parseTime(startTimeStr);
+                if (state.currentTime >= startTime) {
+                    if (item.classList.contains("is-blurred")) {
+                        item.classList.remove("is-blurred");
+                        if (shouldScroll) {
+                            item.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start",
+                            });
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function parseTime(timeStr: string): number {
+        const parts = timeStr.split(":").map(Number);
+        if (parts.length === 2) {
+            return parts[0] * 60 + parts[1];
+        } else if (parts.length === 3) {
+            return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        }
+        return 0;
+    }
+
+    function formatTime(seconds: number): string {
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = seconds % 60;
+        const mm = m.toString().padStart(2, "0");
+        const ss = s.toString().padStart(2, "0");
+        if (h > 0) {
+            return `${h}:${mm}:${ss}`;
+        }
+        return `${mm}:${ss}`;
+    }
+
+    startBtn?.addEventListener("click", () => {
+        enterRevealMode(true);
+    });
+
+    closeInstructionsBtn?.addEventListener("click", () => {
+        instructionsDialog?.close();
+    });
+
+    playRevealBtn?.addEventListener("click", () => {
+        instructionsDialog?.close();
+        startTimer();
+        checkReveals(true);
+    });
+
+    pauseResumeBtn?.addEventListener("click", () => {
+        if (state.isPlaying) {
+            stopTimer();
+        } else {
+            startTimer();
+        }
+        saveState();
+    });
+
+    resetBtn?.addEventListener("click", () => {
+        exitRevealMode();
+    });
+
+    instructionsDialog?.addEventListener("close", () => {
+        if (!state.isPlaying && state.currentTime === 0) {
+            exitRevealMode();
+        }
+    });
+
+    loadState();
+</script>
