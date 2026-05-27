@@ -73,8 +73,9 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
         <div class="scriptures-header">
             <h2>Scriptures</h2>
             <button id="start-reveal-mode" class="reveal-button">
-                <Icon name="fluent:eye-tracking-16-filled" />
-                Reveal at time
+                <Icon name="fluent:eye-tracking-16-filled" class="reveal-icon" />
+                <Icon name="fluent:arrow-reset-20-filled" class="reset-icon" style="display: none;" />
+                <span class="button-label">Reveal at time</span>
             </button>
         </div>
         <p>
@@ -87,6 +88,9 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
                         class="reference-item"
                         data-time-range={ref.timeRange}
                     >
+                        <div class="reveal-overlay" hidden>
+                            Coming up in <span class="reveal-countdown"></span>
+                        </div>
                         <div class="reference-content">
                             <h3>{ref.passage}</h3>
                             {ref.timeRange && <div class="time-range">{ref.timeRange}</div>}
@@ -130,7 +134,7 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             </button>
             <h2>Reveal at time</h2>
             <p>
-                To use this feature, play this episode on your TV or in the
+                Play this episode on your TV or in the
                 Chosen app. When the episode starts, press the button below.
             </p>
             <button id="play-reveal" class="play-button">
@@ -226,8 +230,18 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
         padding: 0;
 
         .reference-item {
+            position: relative;
             margin-bottom: var(--space-l);
-            transition: filter 0.5s ease;
+            transition:
+                filter 0.5s ease,
+                border-left-color 0.25s ease;
+            border-left: 3px solid transparent;
+            padding-left: var(--space-s);
+            margin-left: calc(-1 * var(--space-s));
+
+            &.is-depicted {
+                border-left-color: var(--primary-400);
+            }
 
             .time-range {
                 font-size: var(--step--2);
@@ -241,6 +255,31 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
                 filter: blur(8px);
                 pointer-events: none;
                 user-select: none;
+            }
+
+            .reveal-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 10;
+                display: flex;
+                justify-content: center;
+                padding-top: var(--space-xl);
+                font-weight: bold;
+                font-size: var(--step-1);
+                color: var(--gray-50);
+                pointer-events: none;
+                text-align: center;
+
+                &[hidden] {
+                    display: none;
+                }
+
+                .reveal-countdown {
+                    margin-left: 0.3em;
+                }
             }
         }
     }
@@ -493,8 +532,12 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
         stopTimer();
         referenceItems.forEach((item) => {
             item.classList.remove("is-blurred");
+            item.classList.remove("is-depicted");
+            const overlay = item.querySelector(".reveal-overlay") as HTMLElement;
+            if (overlay) overlay.hidden = true;
         });
         controlsBar?.setAttribute("hidden", "");
+        updateUI();
         saveState();
     }
 
@@ -547,25 +590,79 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             if (resumeIcon) resumeIcon.style.display = "";
             if (label) label.textContent = "Resume";
         }
+
+        // Update main reveal button
+        const revealIcon = startBtn?.querySelector(".reveal-icon") as HTMLElement;
+        const resetIcon = startBtn?.querySelector(".reset-icon") as HTMLElement;
+        const startBtnLabel = startBtn?.querySelector(".button-label");
+
+        if (state.isActive) {
+            if (revealIcon) revealIcon.style.display = "none";
+            if (resetIcon) resetIcon.style.display = "";
+            if (startBtnLabel) startBtnLabel.textContent = "Reset";
+        } else {
+            if (revealIcon) revealIcon.style.display = "";
+            if (resetIcon) resetIcon.style.display = "none";
+            if (startBtnLabel) startBtnLabel.textContent = "Reveal at time";
+        }
     }
 
     function checkReveals(shouldScroll: boolean) {
+        let nextReference: HTMLElement | null = null;
+        let minNextStartTime = Infinity;
+
         referenceItems.forEach((item) => {
-            const timeRange = (item as HTMLElement).dataset.timeRange;
+            const el = item as HTMLElement;
+            const timeRange = el.dataset.timeRange;
             if (timeRange) {
-                const startTimeStr = timeRange.split("-")[0];
-                const startTime = parseTime(startTimeStr);
-                if (state.currentTime >= startTime) {
-                    if (item.classList.contains("is-blurred")) {
-                        item.classList.remove("is-blurred");
+                const parts = timeRange.split("-");
+                const startTime = parseTime(parts[0] || "");
+                const endTime = parts[1] ? parseTime(parts[1]) : Infinity;
+
+                // Handle reveal and depict
+                if (state.isActive && state.currentTime >= startTime) {
+                    if (el.classList.contains("is-blurred")) {
+                        el.classList.remove("is-blurred");
                         if (shouldScroll) {
-                            item.scrollIntoView({
+                            el.scrollIntoView({
                                 behavior: "smooth",
                                 block: "start",
                             });
                         }
                     }
+
+                    if (state.currentTime <= endTime) {
+                        el.classList.add("is-depicted");
+                    } else {
+                        el.classList.remove("is-depicted");
+                    }
+                } else {
+                    el.classList.remove("is-depicted");
                 }
+
+                // Identify next reference
+                if (state.isActive && el.classList.contains("is-blurred")) {
+                    if (startTime > state.currentTime && startTime < minNextStartTime) {
+                        minNextStartTime = startTime;
+                        nextReference = el;
+                    }
+                }
+            }
+        });
+
+        // Update overlays
+        referenceItems.forEach((item) => {
+            const el = item as HTMLElement;
+            const overlay = el.querySelector(".reveal-overlay") as HTMLElement;
+            const countdown = el.querySelector(".reveal-countdown") as HTMLElement;
+
+            if (el === nextReference && state.isActive && state.isPlaying) {
+                overlay.hidden = false;
+                if (countdown) {
+                    countdown.textContent = formatTime(minNextStartTime - state.currentTime);
+                }
+            } else {
+                overlay.hidden = true;
             }
         });
     }
@@ -573,9 +670,13 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
     function parseTime(timeStr: string): number {
         const parts = timeStr.split(":").map(Number);
         if (parts.length === 2) {
-            return parts[0] * 60 + parts[1];
+            return (parts[0] ?? 0) * 60 + (parts[1] ?? 0);
         } else if (parts.length === 3) {
-            return parts[0] * 3600 + parts[1] * 60 + parts[2];
+            return (
+                (parts[0] ?? 0) * 3600 +
+                (parts[1] ?? 0) * 60 +
+                (parts[2] ?? 0)
+            );
         }
         return 0;
     }
@@ -593,7 +694,11 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
     }
 
     startBtn?.addEventListener("click", () => {
-        enterRevealMode(true);
+        if (state.isActive) {
+            exitRevealMode();
+        } else {
+            enterRevealMode(true);
+        }
     });
 
     closeInstructionsBtn?.addEventListener("click", () => {
