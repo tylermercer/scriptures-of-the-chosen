@@ -55,17 +55,7 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
     <main class="u-guttered" data-episode-id={entry.id}>
         <nav aria-label="Breadcrumbs" class="breadcrumbs">
             <ol>
-                <li>
-                    <a href={`/${entry.data.season.id}`}>
-                        {entry.data.season.id.toUpperCase()}
-                    </a>
-                    <span aria-hidden="true">:</span>
-                </li>
-                <li>
-                    <a href="#" aria-current="page"
-                        >{entry.data.episode.toUpperCase()}</a
-                    >
-                </li>
+                <li><a href={`/${entry.data.season.id}`}>{entry.data.season.id.toUpperCase()}</a><span aria-hidden="true">:</span></li><li><a href="#" aria-current="page">{entry.data.episode.toUpperCase()}</a></li>
             </ol>
         </nav>
         <h1>{entry.data.title}</h1>
@@ -99,6 +89,7 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
                     >
                         <div class="reference-content">
                             <h3>{ref.passage}</h3>
+                            {ref.timeRange && <div class="time-range">{ref.timeRange}</div>}
                             <p>{ref.notes}</p>
                             <Passage passage={ref.passage} />
                         </div>
@@ -237,6 +228,14 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
         .reference-item {
             margin-bottom: var(--space-l);
             transition: filter 0.5s ease;
+
+            .time-range {
+                font-size: var(--step--2);
+                text-transform: uppercase;
+                font-weight: bold;
+                color: var(--gray-300);
+                margin-bottom: var(--space-xs);
+            }
 
             &.is-blurred .reference-content {
                 filter: blur(8px);
