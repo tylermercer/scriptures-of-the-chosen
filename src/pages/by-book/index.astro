@@ -17,6 +17,13 @@ allReferences.forEach(ref => {
 });
 
 const sortedBooks = Array.from(bookSet).sort((a, b) => getBookOrder(a) - getBookOrder(b));
+
+const refCountByBook = new Map<string, number>();
+allReferences.forEach(ref => {
+  if (ref.data.book && ref.data.book !== "Unknown") {
+    refCountByBook.set(ref.data.book, (refCountByBook.get(ref.data.book) || 0) + 1);
+  }
+});
 ---
 
 <Base title="By Book | Scriptures of The Chosen">
@@ -27,7 +34,10 @@ const sortedBooks = Array.from(bookSet).sort((a, b) => getBookOrder(a) - getBook
         <ul class="book-list">
             {sortedBooks.map(book => (
                 <li>
-                    <a href={`/by-book/${slugify(book)}`}>{book}</a>
+                    <a href={`/by-book/${slugify(book)}`}>
+                        {book}
+                        <div class="ref-count">{refCountByBook.get(book)} references</div>
+                    </a>
                 </li>
             ))}
         </ul>
@@ -60,5 +70,11 @@ const sortedBooks = Array.from(bookSet).sort((a, b) => getBookOrder(a) - getBook
                 background-color: var(--gray-700);
             }
         }
+    }
+
+    .ref-count {
+        font-size: var(--step--2);
+        color: var(--gray-400);
+        margin-top: 0.2em;
     }
 </style>

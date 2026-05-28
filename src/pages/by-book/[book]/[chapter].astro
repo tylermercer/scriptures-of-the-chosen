@@ -37,7 +37,7 @@ type Reference = CollectionEntry<"references">;
     <main class="u-guttered">
         <nav aria-label="Breadcrumbs" class="breadcrumbs">
             <ol>
-                <li><a href="/by-book">BY BOOK</a><span aria-hidden="true">:</span></li><li><a href={`/by-book/${slugify(book)}`}>{book.toUpperCase()}</a><span aria-hidden="true">:</span></li><li><a href="#" aria-current="page">{chapter}</a></li>
+                <li><a href="/by-book">BY BOOK</a></li><span aria-hidden="true">&nbsp;&middot;&nbsp;</span><li><a href={`/by-book/${slugify(book)}`}>{book.toUpperCase()}</a></li><span aria-hidden="true">&nbsp;&middot;&nbsp;</span><li><a href="#" aria-current="page">{chapter}</a></li>
             </ol>
         </nav>
         <h1>{book} {chapter}</h1>
