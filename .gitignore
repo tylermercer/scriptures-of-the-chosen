@@ -30,3 +30,7 @@ raw-assets/
 
 # wrangler
 .wrangler/
+
+# playwright
+playwright-report/
+test-results/
