@@ -133,13 +133,17 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
                 <Icon name="fluent:dismiss-16-regular" />
             </button>
             <h2>Reveal at time</h2>
-            <p>
-                Play this episode on your TV or in the
-                Chosen app. When the episode starts, press the button below.
-            </p>
+            <ol class="instructions-list">
+                <li>
+                    Play this episode on your TV or in <a href={entry.data.watchUrl} target="_blank" rel="noopener noreferrer">the Chosen app</a>.
+                </li>
+                <li>
+                    When the episode starts, press the button below.
+                </li>
+            </ol>
             <button id="play-reveal" class="play-button">
                 <Icon name="fluent:play-16-filled" />
-                Play
+                Begin Reveal Mode
             </button>
         </div>
     </dialog>
@@ -314,9 +318,33 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
                 margin-top: 0;
             }
 
-            p {
+            p,
+            .instructions-list {
                 margin-bottom: var(--space-l);
                 line-height: var(--lh-0);
+            }
+
+            .instructions-list {
+                text-align: left;
+                padding-left: var(--space-l);
+                list-style-type: decimal;
+
+                li {
+                    margin-top: 0;
+                }
+
+                li + li {
+                    margin-top: var(--space-s);
+                }
+
+                a {
+                    color: var(--primary-400);
+                    text-decoration: underline;
+
+                    &:hover {
+                        color: var(--primary-300);
+                    }
+                }
             }
         }
 
