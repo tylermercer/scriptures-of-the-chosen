@@ -148,6 +148,33 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
         </div>
     </dialog>
 
+    <dialog id="options-dialog" class="instructions-modal">
+        <div class="modal-content">
+            <button
+                id="close-options"
+                class="close-button"
+                aria-label="Close"
+            >
+                <Icon name="fluent:dismiss-16-regular" />
+            </button>
+            <h2>Options</h2>
+            <div class="options-list">
+                <div class="option-item">
+                    <label for="keep-awake-toggle">Keep screen awake</label>
+                    <input type="checkbox" id="keep-awake-toggle" class="toggle-input" />
+                </div>
+                <div class="option-item">
+                    <label for="auto-scroll-toggle">Auto-scroll</label>
+                    <input type="checkbox" id="auto-scroll-toggle" class="toggle-input" />
+                </div>
+                <div class="option-item">
+                    <label for="show-countdown-toggle">Show countdown</label>
+                    <input type="checkbox" id="show-countdown-toggle" class="toggle-input" />
+                </div>
+            </div>
+        </div>
+    </dialog>
+
     <div id="controls-bar" class="controls-bar" hidden>
         <div class="timer" id="timer-display">00:00</div>
         <div class="control-buttons">
@@ -163,6 +190,9 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             <button id="reset-reveal" class="control-button">
                 <Icon name="fluent:arrow-reset-20-filled" />
                 Reset
+            </button>
+            <button id="open-options" class="control-button" aria-label="Options">
+                <Icon name="fluent:settings-20-filled" />
             </button>
         </div>
     </div>
@@ -364,6 +394,57 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             }
         }
 
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-m);
+            margin-top: var(--space-m);
+            text-align: left;
+        }
+
+        .option-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: var(--step-0);
+
+            label {
+                cursor: pointer;
+            }
+        }
+
+        .toggle-input {
+            appearance: none;
+            width: 3em;
+            height: 1.5em;
+            background-color: var(--gray-700);
+            border-radius: 1em;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s;
+
+            &::before {
+                content: "";
+                position: absolute;
+                width: 1.1em;
+                height: 1.1em;
+                border-radius: 50%;
+                top: 0.2em;
+                left: 0.2em;
+                background-color: var(--gray-300);
+                transition: transform 0.2s, background-color 0.2s;
+            }
+
+            &:checked {
+                background-color: var(--primary-600);
+
+                &::before {
+                    transform: translateX(1.5em);
+                    background-color: var(--white);
+                }
+            }
+        }
+
         .play-button {
             display: flex;
             align-items: center;
@@ -492,6 +573,9 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
         currentTime: number;
         isPlaying: boolean;
         isActive: boolean;
+        keepAwake: boolean;
+        autoScroll: boolean;
+        showCountdown: boolean;
     }
 
     const main = document.querySelector("main");
@@ -500,34 +584,97 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
     const instructionsDialog = document.getElementById(
         "instructions-dialog",
     ) as HTMLDialogElement;
+    const optionsDialog = document.getElementById(
+        "options-dialog",
+    ) as HTMLDialogElement;
     const closeInstructionsBtn = document.getElementById("close-instructions");
+    const closeOptionsBtn = document.getElementById("close-options");
     const playRevealBtn = document.getElementById("play-reveal");
     const controlsBar = document.getElementById("controls-bar");
     const timerDisplay = document.getElementById("timer-display");
     const pauseResumeBtn = document.getElementById("pause-resume");
     const resetBtn = document.getElementById("reset-reveal");
+    const optionsBtn = document.getElementById("open-options");
     const referenceItems = document.querySelectorAll(".reference-item");
+
+    const keepAwakeToggle = document.getElementById("keep-awake-toggle") as HTMLInputElement;
+    const autoScrollToggle = document.getElementById("auto-scroll-toggle") as HTMLInputElement;
+    const showCountdownToggle = document.getElementById("show-countdown-toggle") as HTMLInputElement;
+
+    const SETTINGS_STORAGE_KEY = "reveal-mode-settings";
 
     let state: State = {
         episodeId: episodeId || "",
         currentTime: 0,
         isPlaying: false,
         isActive: false,
+        keepAwake: false,
+        autoScroll: true,
+        showCountdown: true,
     };
 
     let timerInterval: number | null = null;
+    let wakeLock: any = null;
+
+    async function requestWakeLock() {
+        if (!("wakeLock" in navigator)) return;
+        try {
+            wakeLock = await (navigator as any).wakeLock.request("screen");
+            wakeLock.addEventListener("release", () => {
+                console.log("Wake Lock was released");
+            });
+            console.log("Wake Lock is active");
+        } catch (err: any) {
+            console.error(`${err.name}, ${err.message}`);
+        }
+    }
+
+    function releaseWakeLock() {
+        if (wakeLock) {
+            wakeLock.release();
+            wakeLock = null;
+        }
+    }
 
     function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            episodeId: state.episodeId,
+            currentTime: state.currentTime,
+            isPlaying: state.isPlaying,
+            isActive: state.isActive
+        }));
+    }
+
+    function saveSettings() {
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+            keepAwake: state.keepAwake,
+            autoScroll: state.autoScroll,
+            showCountdown: state.showCountdown
+        }));
     }
 
     function loadState() {
+        const savedSettings = localStorage.getItem(SETTINGS_STORAGE_KEY);
+        if (savedSettings) {
+            try {
+                const settings = JSON.parse(savedSettings);
+                state.keepAwake = settings.keepAwake ?? state.keepAwake;
+                state.autoScroll = settings.autoScroll ?? state.autoScroll;
+                state.showCountdown = settings.showCountdown ?? state.showCountdown;
+            } catch (e) {
+                console.error("Failed to load settings", e);
+            }
+        }
+
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
             try {
                 const parsed = JSON.parse(saved);
                 if (parsed.episodeId === episodeId) {
-                    state = parsed;
+                    state.currentTime = parsed.currentTime;
+                    state.isPlaying = parsed.isPlaying;
+                    state.isActive = parsed.isActive;
+
                     if (state.isActive) {
                         enterRevealMode(false);
                         if (state.isPlaying) {
@@ -601,6 +748,16 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             timerDisplay.textContent = formatTime(state.currentTime);
         }
 
+        if (keepAwakeToggle) keepAwakeToggle.checked = state.keepAwake;
+        if (autoScrollToggle) autoScrollToggle.checked = state.autoScroll;
+        if (showCountdownToggle) showCountdownToggle.checked = state.showCountdown;
+
+        if (state.isActive && state.isPlaying && state.keepAwake) {
+            requestWakeLock();
+        } else {
+            releaseWakeLock();
+        }
+
         const pauseIcon = pauseResumeBtn?.querySelector(
             ".pause-icon",
         ) as HTMLElement;
@@ -651,7 +808,7 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
                 if (state.isActive && state.currentTime >= startTime) {
                     if (el.classList.contains("is-blurred")) {
                         el.classList.remove("is-blurred");
-                        if (shouldScroll) {
+                        if (shouldScroll && state.autoScroll) {
                             el.scrollIntoView({
                                 behavior: "smooth",
                                 block: "start",
@@ -684,7 +841,7 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             const overlay = el.querySelector(".reveal-overlay") as HTMLElement;
             const countdown = el.querySelector(".reveal-countdown") as HTMLElement;
 
-            if (el === nextReference && state.isActive && state.isPlaying) {
+            if (el === nextReference && state.isActive && state.isPlaying && state.showCountdown) {
                 overlay.hidden = false;
                 if (countdown) {
                     countdown.textContent = formatTime(minNextStartTime - state.currentTime);
@@ -733,6 +890,31 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
         instructionsDialog?.close();
     });
 
+    optionsBtn?.addEventListener("click", () => {
+        optionsDialog?.showModal();
+    });
+
+    closeOptionsBtn?.addEventListener("click", () => {
+        optionsDialog?.close();
+    });
+
+    keepAwakeToggle?.addEventListener("change", (e) => {
+        state.keepAwake = (e.target as HTMLInputElement).checked;
+        saveSettings();
+        updateUI();
+    });
+
+    autoScrollToggle?.addEventListener("change", (e) => {
+        state.autoScroll = (e.target as HTMLInputElement).checked;
+        saveSettings();
+    });
+
+    showCountdownToggle?.addEventListener("change", (e) => {
+        state.showCountdown = (e.target as HTMLInputElement).checked;
+        saveSettings();
+        checkReveals(false);
+    });
+
     playRevealBtn?.addEventListener("click", () => {
         instructionsDialog?.close();
         startTimer();
@@ -755,6 +937,12 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
     instructionsDialog?.addEventListener("close", () => {
         if (!state.isPlaying && state.currentTime === 0) {
             exitRevealMode();
+        }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (wakeLock !== null && document.visibilityState === "visible") {
+            requestWakeLock();
         }
     });
 
