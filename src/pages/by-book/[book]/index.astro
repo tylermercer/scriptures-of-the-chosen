@@ -47,14 +47,19 @@ allReferences.forEach(ref => {
         <h1>{book}</h1>
         <h2>Chapters</h2>
         <ul class="chapter-list">
-            {chapters.map(chapter => (
-                <li>
-                    <a href={`/by-book/${bookSlug}/${chapter}`}>
-                        Chapter {chapter}
-                        <div class="ref-count">{refCountByChapter.get(chapter!)} references</div>
-                    </a>
-                </li>
-            ))}
+            {chapters.map(chapter => {
+                const count = refCountByChapter.get(chapter!) || 0;
+                return (
+                    <li>
+                        <a href={`/by-book/${bookSlug}/${chapter}`}>
+                            Chapter {chapter}
+                            <div class="ref-count">
+                                {count} reference{count !== 1 ? "s" : ""}
+                            </div>
+                        </a>
+                    </li>
+                )
+            })}
         </ul>
     </main>
     <Footer />

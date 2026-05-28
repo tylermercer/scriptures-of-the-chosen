@@ -32,14 +32,19 @@ allReferences.forEach(ref => {
         <h1>Scriptures by Book</h1>
         <p>Explore the scriptures referenced in The Chosen, organized by book of the Bible.</p>
         <ul class="book-list">
-            {sortedBooks.map(book => (
-                <li>
-                    <a href={`/by-book/${slugify(book)}`}>
-                        {book}
-                        <div class="ref-count">{refCountByBook.get(book)} references</div>
-                    </a>
-                </li>
-            ))}
+            {sortedBooks.map(book => {
+                const count = refCountByBook.get(book) || 0;
+                return (
+                    <li>
+                        <a href={`/by-book/${slugify(book)}`}>
+                            {book}
+                            <div class="ref-count">
+                                {count} reference{count !== 1 ? "s" : ""}
+                            </div>
+                        </a>
+                    </li>
+                )
+            })}
         </ul>
     </main>
     <Footer />
