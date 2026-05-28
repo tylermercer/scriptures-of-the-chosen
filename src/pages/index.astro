@@ -14,24 +14,17 @@ const {
 } = landingPage;
 
 const seasons = await getCollection("seasons");
+const allEpisodes = await getCollection("episodes");
+const allReferences = await getCollection("references");
 
-const references = new Map(
-	await Promise.all(
-		seasons.map(
-			async (s: CollectionEntry<"seasons">) =>
-				[
-					s.id,
-					(
-						await getCollection(
-							"episodes",
-							(e: CollectionEntry<"episodes">) =>
-								e.data.season.id === s.id,
-						)
-					).flatMap((e) => e.data.references),
-				] as const,
-		),
-	),
-);
+const referencesBySeason = new Map<string, CollectionEntry<"references">[]>();
+
+for (const s of seasons) {
+	const seasonEpisodes = allEpisodes.filter(e => (e.data.season as any).id === s.id || (e.data.season as any) === s.id);
+	const episodeIds = new Set(seasonEpisodes.map(e => e.id));
+	const seasonReferences = allReferences.filter(r => episodeIds.has((r.data.episode as any).id || (r.data.episode as any)));
+	referencesBySeason.set(s.id, seasonReferences);
+}
 
 type Season = CollectionEntry<"seasons">;
 ---
@@ -51,7 +44,7 @@ type Season = CollectionEntry<"seasons">;
 						</h3>
 						<p>
 							<ReferencesSummary
-								references={references.get(s.id)!}
+								references={referencesBySeason.get(s.id) || []}
 							/>
 						</p>
 					</li>

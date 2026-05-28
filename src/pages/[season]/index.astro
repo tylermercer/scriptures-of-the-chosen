@@ -41,8 +41,15 @@ const nextData = next && {
 
 const episodes = await getCollection(
     "episodes",
-    (e: CollectionEntry<"episodes">) => e.data.season.id === entry.id,
+    (e: CollectionEntry<"episodes">) => (e.data.season as any).id === entry.id || (e.data.season as any) === entry.id,
 );
+
+const allReferences = await getCollection("references");
+const referencesByEpisode = new Map<string, CollectionEntry<"references">[]>();
+
+for (const e of episodes) {
+    referencesByEpisode.set(e.id, allReferences.filter(r => (r.data.episode as any).id === e.id || (r.data.episode as any) === e.id));
+}
 ---
 
 <Base title={`${entry.data.title} | Scriptures of The Chosen`}>
@@ -68,7 +75,7 @@ const episodes = await getCollection(
                         <p>
                             <small>
                                 <ReferencesSummary
-                                    references={e.data.references}
+                                    references={referencesByEpisode.get(e.id) || []}
                                 />
                             </small>
                         </p>
