@@ -90,6 +90,7 @@ type Reference = CollectionEntry<"references">;
                     <li
                         class="reference-item"
                         data-time-range={ref.data.timeRange}
+                        id={ref.id}
                     >
                         <div class="reveal-overlay" hidden>
                             Coming up in <span class="reveal-countdown"></span>
@@ -111,7 +112,7 @@ type Reference = CollectionEntry<"references">;
                     <h2>Episode-wide context</h2>
                     <ol>
                         {contextReferences.map((ref: Reference) => (
-                            <li>
+                            <li id={ref.id}>
                                 <h3>{ref.data.passage}</h3>
                                 <p>{ref.data.notes}</p>
                                 <Passage passage={ref.data.passage} />

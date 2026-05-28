@@ -1,0 +1,113 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import Base from "@layouts/Base.astro";
+import Footer from "@components/sections/Footer.astro";
+import NavigationBar from "@components/sections/NavigationBar.astro";
+import slugify from "@utils/slugify";
+
+export const getStaticPaths = (async () => {
+    const allReferences = await getCollection("references");
+    const bookMap = new Map<string, string>(); // slug -> display name
+
+    allReferences.forEach(ref => {
+        if (ref.data.book && ref.data.book !== "Unknown") {
+            bookMap.set(slugify(ref.data.book), ref.data.book);
+        }
+    });
+
+    return Array.from(bookMap.entries()).map(([slug, book]) => ({
+        params: { book: slug },
+        props: { book },
+    }));
+}) satisfies GetStaticPaths;
+
+const { book } = Astro.props;
+const bookSlug = slugify(book);
+
+const allReferences = await getCollection("references", (r) => r.data.book === book);
+const chapters = Array.from(new Set(allReferences.map(r => r.data.chapter))).filter((c) => c !== null).sort((a, b) => (a || 0) - (b || 0));
+
+const refCountByChapter = new Map<number, number>();
+allReferences.forEach(ref => {
+    if (ref.data.chapter !== null) {
+        refCountByChapter.set(ref.data.chapter, (refCountByChapter.get(ref.data.chapter) || 0) + 1);
+    }
+});
+---
+
+<Base title={`${book} | Scriptures of The Chosen`}>
+    <NavigationBar />
+    <main class="u-guttered">
+        <nav aria-label="Breadcrumbs" class="breadcrumbs">
+            <ol>
+                <li><a href="/by-book">BY BOOK</a></li><span aria-hidden="true">&nbsp;&middot;&nbsp;</span><li><a href="#" aria-current="page">{book.toUpperCase()}</a></li>
+            </ol>
+        </nav>
+        <h1>{book}</h1>
+        <h2>Chapters</h2>
+        <ul class="chapter-list">
+            {chapters.map(chapter => {
+                const count = refCountByChapter.get(chapter!) || 0;
+                return (
+                    <li>
+                        <a href={`/by-book/${bookSlug}/${chapter}`}>
+                            Chapter {chapter}
+                            <div class="ref-count">
+                                {count} reference{count !== 1 ? "s" : ""}
+                            </div>
+                        </a>
+                    </li>
+                )
+            })}
+        </ul>
+    </main>
+    <Footer />
+</Base>
+
+<style lang="scss">
+    .chapter-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: var(--space-s);
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: block;
+            padding: var(--space-s);
+            background-color: var(--gray-850);
+            border-radius: 0.4em;
+            text-decoration: none;
+            color: var(--gray-50);
+            text-align: center;
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: var(--gray-800);
+            }
+        }
+    }
+
+    .ref-count {
+        font-size: var(--step--2);
+        color: var(--white);
+        margin-top: 0.2em;
+    }
+
+    .breadcrumbs {
+        margin-top: -1em;
+        margin-bottom: var(--space-m);
+        color: var(--gray-300);
+        font-size: var(--step--1);
+        li {
+            display: inline;
+        }
+        a {
+            &:link,
+            &:visited {
+                color: inherit;
+            }
+        }
+    }
+</style>

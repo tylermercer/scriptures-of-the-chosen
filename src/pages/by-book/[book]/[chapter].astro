@@ -1,0 +1,123 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import Base from "@layouts/Base.astro";
+import Footer from "@components/sections/Footer.astro";
+import NavigationBar from "@components/sections/NavigationBar.astro";
+import slugify from "@utils/slugify";
+import Passage from "@components/Passage.astro";
+
+export const getStaticPaths = (async () => {
+    const allReferences = await getCollection("references");
+    const paths = new Map<string, {book: string, chapter: number}>();
+
+    allReferences.forEach(ref => {
+        if (ref.data.book && ref.data.book !== "Unknown" && ref.data.chapter !== null) {
+            const key = `${slugify(ref.data.book)}/${ref.data.chapter}`;
+            paths.set(key, { book: ref.data.book, chapter: ref.data.chapter });
+        }
+    });
+
+    return Array.from(paths.values()).map(({ book, chapter }) => ({
+        params: { book: slugify(book), chapter: chapter.toString() },
+        props: { book, chapter },
+    }));
+}) satisfies GetStaticPaths;
+
+const { book, chapter } = Astro.props;
+
+const references = await getCollection("references", (r) => r.data.book === book && r.data.chapter === chapter);
+references.sort((a, b) => (a.data.verse || 0) - (b.data.verse || 0));
+const episodes = await getCollection("episodes");
+
+type Reference = CollectionEntry<"references">;
+---
+
+<Base title={`${book} ${chapter} | Scriptures of The Chosen`}>
+    <NavigationBar />
+    <main class="u-guttered">
+        <nav aria-label="Breadcrumbs" class="breadcrumbs">
+            <ol>
+                <li><a href="/by-book">BY BOOK</a></li><span aria-hidden="true">&nbsp;&middot;&nbsp;</span><li><a href={`/by-book/${slugify(book)}`}>{book.toUpperCase()}</a></li><span aria-hidden="true">&nbsp;&middot;&nbsp;</span><li><a href="#" aria-current="page">{chapter}</a></li>
+            </ol>
+        </nav>
+        <h1>{book} {chapter}</h1>
+
+        <ol class="references-list">
+            {
+                references.map((ref: Reference) => {
+                    const episode = episodes.find(e => e.id === ref.data.episode.id);
+                    return (
+                        <li class="reference-item">
+                            <div class="reference-content">
+                                <h3>{ref.data.passage}</h3>
+                                {episode && (
+                                    <p class="episode-link">
+                                        Appears in: <a href={`/${episode.data.season.id}/${episode.data.episode}#${ref.id}`}>
+                                            {episode.data.season.id.toUpperCase()}:{episode.data.episode.toUpperCase()} &mdash; {episode.data.title}
+                                            {ref.data.timeRange && ` (${ref.data.timeRange})`}
+                                        </a>
+                                    </p>
+                                )}
+                                <p>{ref.data.notes}</p>
+                                <Passage passage={ref.data.passage} />
+                            </div>
+                        </li>
+                    )
+                })
+            }
+        </ol>
+    </main>
+    <Footer />
+</Base>
+
+<style lang="scss">
+    .references-list {
+        list-style: none;
+        padding: 0;
+
+        .reference-item {
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-l);
+            border-bottom: 1px solid var(--gray-800);
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            h3 {
+                margin-bottom: var(--space-xs);
+            }
+
+            .episode-link {
+                font-size: var(--step--1);
+                color: var(--gray-300);
+                margin-bottom: var(--space-m);
+
+                a {
+                    color: var(--primary-400);
+                    text-decoration: none;
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+
+    .breadcrumbs {
+        margin-top: -1em;
+        margin-bottom: var(--space-m);
+        color: var(--gray-300);
+        font-size: var(--step--1);
+        li {
+            display: inline;
+        }
+        a {
+            &:link,
+            &:visited {
+                color: inherit;
+            }
+        }
+    }
+</style>

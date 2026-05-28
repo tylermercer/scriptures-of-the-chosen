@@ -1,0 +1,85 @@
+---
+import Base from "@layouts/Base.astro";
+import Footer from "@components/sections/Footer.astro";
+import NavigationBar from "@components/sections/NavigationBar.astro";
+import { getCollection } from "astro:content";
+import { getBookOrder } from "@utils/bibleData";
+import slugify from "@utils/slugify";
+
+const allReferences = await getCollection("references");
+
+// Filter out unknown books and group by book
+const bookSet = new Set<string>();
+allReferences.forEach(ref => {
+  if (ref.data.book && ref.data.book !== "Unknown") {
+    bookSet.add(ref.data.book);
+  }
+});
+
+const sortedBooks = Array.from(bookSet).sort((a, b) => getBookOrder(a) - getBookOrder(b));
+
+const refCountByBook = new Map<string, number>();
+allReferences.forEach(ref => {
+  if (ref.data.book && ref.data.book !== "Unknown") {
+    refCountByBook.set(ref.data.book, (refCountByBook.get(ref.data.book) || 0) + 1);
+  }
+});
+---
+
+<Base title="By Book | Scriptures of The Chosen">
+    <NavigationBar />
+    <main class="u-guttered">
+        <h1>Scriptures by Book</h1>
+        <p>Explore the scriptures referenced in The Chosen, organized by book of the Bible.</p>
+        <ul class="book-list">
+            {sortedBooks.map(book => {
+                const count = refCountByBook.get(book) || 0;
+                return (
+                    <li>
+                        <a href={`/by-book/${slugify(book)}`}>
+                            {book}
+                            <div class="ref-count">
+                                {count} reference{count !== 1 ? "s" : ""}
+                            </div>
+                        </a>
+                    </li>
+                )
+            })}
+        </ul>
+    </main>
+    <Footer />
+</Base>
+
+<style lang="scss">
+    .book-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: var(--space-m);
+        padding: 0;
+        list-style: none;
+
+        li {
+            margin: 0;
+        }
+
+        a {
+            display: block;
+            padding: var(--space-s) var(--space-m);
+            background-color: var(--gray-850);
+            border-radius: 0.4em;
+            text-decoration: none;
+            color: var(--gray-50);
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: var(--gray-800);
+            }
+        }
+    }
+
+    .ref-count {
+        font-size: var(--step--2);
+        color: var(--white);
+        margin-top: 0.2em;
+    }
+</style>
