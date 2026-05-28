@@ -2,12 +2,12 @@
 import standardizeScripture from '@utils/standardizeScripture';
 import type { CollectionEntry } from 'astro:content'
 export type Props = {
-    references: CollectionEntry<'episodes'>['data']['references'],
+    references: CollectionEntry<'references'>[],
 }
 
 const { references: refs } = Astro.props;
 
-const passages = refs.map(r => standardizeScripture(r.passage));
+const passages = refs.map(r => standardizeScripture(r.data.passage));
 
 const text = refs.length > 2 ? `${passages[0]}, ${passages[1]}, and ${refs.length - 2} more` :
         refs.length === 2 ? `${passages[0]} and ${passages[1]}` :
@@ -15,4 +15,4 @@ const text = refs.length > 2 ? `${passages[0]}, ${passages[1]}, and ${refs.lengt
         `No scriptures found yet`;
 ---
 
-<span>{text}</span>
+<span class="references-summary">{text}</span>

@@ -19,7 +19,6 @@ export const getStaticPaths = (async () => {
     return toWithNextAndPrev(episodes).map((entryWithNextAndPrev) => ({
         params: {
             episode: entryWithNextAndPrev.item.data.episode,
-            //cast is necessary because of a bug in Astro
             season: entryWithNextAndPrev.item.data.season.id,
         },
         props: { entryWithNextAndPrev },
@@ -34,8 +33,12 @@ const { entryWithNextAndPrev } = Astro.props;
 
 const { item: entry, next, prev } = entryWithNextAndPrev;
 
-const timedReferences = entry.data.references.filter((ref) => ref.timeRange);
-const contextReferences = entry.data.references.filter((ref) => !ref.timeRange);
+const seasonId = entry.data.season.id;
+
+const references = await getCollection("references", (r) => r.data.episode.id === entry.id);
+
+const timedReferences = references.filter((ref) => ref.data.timeRange);
+const contextReferences = references.filter((ref) => !ref.data.timeRange);
 
 const prevData = prev && {
     label: prev.data.title,
@@ -47,7 +50,7 @@ const nextData = next && {
     url: `/${next.data.season.id}/${next.data.episode}`,
 };
 
-type Reference = CollectionEntry<"episodes">["data"]["references"][number];
+type Reference = CollectionEntry<"references">;
 ---
 
 <Base title={`${entry.data.title} | Scriptures of The Chosen`}>
@@ -55,7 +58,7 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
     <main class="u-guttered" data-episode-id={entry.id}>
         <nav aria-label="Breadcrumbs" class="breadcrumbs">
             <ol>
-                <li><a href={`/${entry.data.season.id}`}>{entry.data.season.id.toUpperCase()}</a><span aria-hidden="true">:</span></li><li><a href="#" aria-current="page">{entry.data.episode.toUpperCase()}</a></li>
+                <li><a href={`/${seasonId}`}>{seasonId.toUpperCase()}</a><span aria-hidden="true">:</span></li><li><a href="#" aria-current="page">{entry.data.episode.toUpperCase()}</a></li>
             </ol>
         </nav>
         <h1>{entry.data.title}</h1>
@@ -79,23 +82,23 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
             </button>
         </div>
         <p>
-            <ReferencesSummary references={entry.data.references} />
+            <ReferencesSummary references={references} />
         </p>
         <ol class="references-list">
             {
                 timedReferences.map((ref: Reference) => (
                     <li
                         class="reference-item"
-                        data-time-range={ref.timeRange}
+                        data-time-range={ref.data.timeRange}
                     >
                         <div class="reveal-overlay" hidden>
                             Coming up in <span class="reveal-countdown"></span>
                         </div>
                         <div class="reference-content">
-                            <h3>{ref.passage}</h3>
-                            {ref.timeRange && <div class="time-range">{ref.timeRange}</div>}
-                            <p>{ref.notes}</p>
-                            <Passage passage={ref.passage} />
+                            <h3>{ref.data.passage}</h3>
+                            {ref.data.timeRange && <div class="time-range">{ref.data.timeRange}</div>}
+                            <p>{ref.data.notes}</p>
+                            <Passage passage={ref.data.passage} />
                         </div>
                     </li>
                 ))
@@ -109,9 +112,9 @@ type Reference = CollectionEntry<"episodes">["data"]["references"][number];
                     <ol>
                         {contextReferences.map((ref: Reference) => (
                             <li>
-                                <h3>{ref.passage}</h3>
-                                <p>{ref.notes}</p>
-                                <Passage passage={ref.passage} />
+                                <h3>{ref.data.passage}</h3>
+                                <p>{ref.data.notes}</p>
+                                <Passage passage={ref.data.passage} />
                             </li>
                         ))}
                     </ol>
