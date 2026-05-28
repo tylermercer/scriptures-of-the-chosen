@@ -27,6 +27,7 @@ export const getStaticPaths = (async () => {
 const { book, chapter } = Astro.props;
 
 const references = await getCollection("references", (r) => r.data.book === book && r.data.chapter === chapter);
+references.sort((a, b) => (a.data.verse || 0) - (b.data.verse || 0));
 const episodes = await getCollection("episodes");
 
 type Reference = CollectionEntry<"references">;

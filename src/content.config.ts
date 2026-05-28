@@ -92,6 +92,7 @@ const references = defineCollection({
         const range = match ? extractRangeFromMatch(match) : null;
         const book = range ? range.book : "Unknown";
         const chapter = range ? range.start.chapter : null;
+        const verse = range ? range.start.verse : null;
 
         allReferences.push({
           id,
@@ -99,6 +100,7 @@ const references = defineCollection({
           passage: r.passage,
           book,
           chapter,
+          verse,
           timeRange: r.timeRange || undefined,
           type: r.type,
           notes: r.notes,
@@ -113,6 +115,7 @@ const references = defineCollection({
     passage: z.string(),
     book: z.string(),
     chapter: z.number().nullable(),
+    verse: z.number().nullable(),
     timeRange: z.string().optional(),
     type: z.string(),
     notes: z.string(),
