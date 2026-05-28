@@ -4,30 +4,7 @@ import { parse } from "csv-parse/sync";
 import fs from "node:fs";
 import path from "node:path";
 import { createRegex, extractRangeFromMatch } from 'verse-reference-regex';
-
-function parseTime(timeStr: string | null | undefined): number {
-  if (!timeStr) return 0;
-  const firstPart = timeStr.split("-")[0] || "";
-  const parts = firstPart.split(":").map(Number);
-  if (parts.length === 2) {
-    return (parts[0] ?? 0) * 60 + (parts[1] ?? 0);
-  } else if (parts.length === 3) {
-    return (
-      (parts[0] ?? 0) * 3600 +
-      (parts[1] ?? 0) * 60 +
-      (parts[2] ?? 0)
-    );
-  }
-  return 0;
-}
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, (match) => match === ':' ? '-' : '')
-    .replace(/[\s_]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
+import getReferenceId from "@utils/getReferenceId";
 
 const seasons = defineCollection({
   type: 'content_layer',
@@ -108,20 +85,20 @@ const references = defineCollection({
         if (!season || !episode) continue;
 
         const episodeId = `${season}:${episode}`;
-        const startTime = parseTime(r.timeRange);
-        const slugifiedPassage = slugify(r.passage);
-        const id = `${season}:${episode}:${startTime}-${slugifiedPassage}`;
+        const id = getReferenceId(season, episode, r.timeRange, r.passage);
 
         const bibleRegex = createRegex();
         const match = bibleRegex.exec(r.passage);
         const range = match ? extractRangeFromMatch(match) : null;
         const book = range ? range.book : "Unknown";
+        const chapter = range ? range.start.chapter : null;
 
         allReferences.push({
           id,
           episode: episodeId,
           passage: r.passage,
           book,
+          chapter,
           timeRange: r.timeRange || undefined,
           type: r.type,
           notes: r.notes,
@@ -135,6 +112,7 @@ const references = defineCollection({
     episode: reference('episodes'),
     passage: z.string(),
     book: z.string(),
+    chapter: z.number().nullable(),
     timeRange: z.string().optional(),
     type: z.string(),
     notes: z.string(),
