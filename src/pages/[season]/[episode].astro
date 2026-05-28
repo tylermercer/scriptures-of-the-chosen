@@ -175,6 +175,10 @@ type Reference = CollectionEntry<"references">;
                     <label for="show-countdown-toggle">Show countdown</label>
                     <input type="checkbox" id="show-countdown-toggle" class="toggle-input" />
                 </div>
+                <div class="option-item">
+                    <label for="vibrate-toggle">Vibrate on reveal</label>
+                    <input type="checkbox" id="vibrate-toggle" class="toggle-input" />
+                </div>
             </div>
         </div>
     </dialog>
@@ -571,6 +575,7 @@ type Reference = CollectionEntry<"references">;
         keepAwake: boolean;
         autoScroll: boolean;
         showCountdown: boolean;
+        vibrate: boolean;
     }
 
     const main = document.querySelector("main");
@@ -595,6 +600,7 @@ type Reference = CollectionEntry<"references">;
     const keepAwakeToggle = document.getElementById("keep-awake-toggle") as HTMLInputElement;
     const autoScrollToggle = document.getElementById("auto-scroll-toggle") as HTMLInputElement;
     const showCountdownToggle = document.getElementById("show-countdown-toggle") as HTMLInputElement;
+    const vibrateToggle = document.getElementById("vibrate-toggle") as HTMLInputElement;
 
     const SETTINGS_STORAGE_KEY = "reveal-mode-settings";
 
@@ -606,6 +612,7 @@ type Reference = CollectionEntry<"references">;
         keepAwake: false,
         autoScroll: true,
         showCountdown: true,
+        vibrate: true,
     };
 
     let timerInterval: number | null = null;
@@ -644,7 +651,8 @@ type Reference = CollectionEntry<"references">;
         localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
             keepAwake: state.keepAwake,
             autoScroll: state.autoScroll,
-            showCountdown: state.showCountdown
+            showCountdown: state.showCountdown,
+            vibrate: state.vibrate
         }));
     }
 
@@ -656,6 +664,7 @@ type Reference = CollectionEntry<"references">;
                 state.keepAwake = settings.keepAwake ?? state.keepAwake;
                 state.autoScroll = settings.autoScroll ?? state.autoScroll;
                 state.showCountdown = settings.showCountdown ?? state.showCountdown;
+                state.vibrate = settings.vibrate ?? state.vibrate;
             } catch (e) {
                 console.error("Failed to load settings", e);
             }
@@ -746,6 +755,7 @@ type Reference = CollectionEntry<"references">;
         if (keepAwakeToggle) keepAwakeToggle.checked = state.keepAwake;
         if (autoScrollToggle) autoScrollToggle.checked = state.autoScroll;
         if (showCountdownToggle) showCountdownToggle.checked = state.showCountdown;
+        if (vibrateToggle) vibrateToggle.checked = state.vibrate;
 
         if (state.isActive && state.isPlaying && state.keepAwake) {
             requestWakeLock();
@@ -803,6 +813,11 @@ type Reference = CollectionEntry<"references">;
                 if (state.isActive && state.currentTime >= startTime) {
                     if (el.classList.contains("is-blurred")) {
                         el.classList.remove("is-blurred");
+
+                        if (state.vibrate && "vibrate" in navigator) {
+                            navigator.vibrate(200);
+                        }
+
                         if (shouldScroll && state.autoScroll) {
                             el.scrollIntoView({
                                 behavior: "smooth",
@@ -908,6 +923,11 @@ type Reference = CollectionEntry<"references">;
         state.showCountdown = (e.target as HTMLInputElement).checked;
         saveSettings();
         checkReveals(false);
+    });
+
+    vibrateToggle?.addEventListener("change", (e) => {
+        state.vibrate = (e.target as HTMLInputElement).checked;
+        saveSettings();
     });
 
     playRevealBtn?.addEventListener("click", () => {

@@ -148,4 +148,58 @@ test.describe('Reveal-at-time mode with Clock', () => {
     const overlay = isaiahRef.locator('.reveal-overlay');
     await expect(overlay).toBeHidden(); // Should be hidden because toggle is off
   });
+
+  test('should vibrate on reveal when enabled', async ({ page }) => {
+    // Mock navigator.vibrate BEFORE goto
+    await page.addInitScript(() => {
+      (window as any).vibrateCalls = [];
+      (navigator as any).vibrate = (pattern: number) => {
+        (window as any).vibrateCalls.push(pattern);
+        return true;
+      };
+    });
+
+    await page.goto('/s1/e1');
+
+    await page.locator('#start-reveal-mode').click();
+    await page.locator('#play-reveal').click();
+
+    // Check vibration enabled by default
+    await page.locator('#open-options').click();
+    await expect(page.locator('#vibrate-toggle')).toBeChecked();
+    await page.locator('#close-options').click();
+
+    // Advance to reveal of Isaiah 43:1 (01:46)
+    await page.clock.runFor(106000);
+
+    const vibrateCalls = await page.evaluate(() => (window as any).vibrateCalls);
+    expect(vibrateCalls).toContain(200);
+  });
+
+  test('should not vibrate when disabled', async ({ page }) => {
+    // Mock navigator.vibrate BEFORE goto
+    await page.addInitScript(() => {
+      (window as any).vibrateCalls = [];
+      (navigator as any).vibrate = (pattern: number) => {
+        (window as any).vibrateCalls.push(pattern);
+        return true;
+      };
+    });
+
+    await page.goto('/s1/e1');
+
+    await page.locator('#start-reveal-mode').click();
+    await page.locator('#play-reveal').click();
+
+    // Disable vibration
+    await page.locator('#open-options').click();
+    await page.locator('#vibrate-toggle').uncheck();
+    await page.locator('#close-options').click();
+
+    // Advance to reveal of Isaiah 43:1 (01:46)
+    await page.clock.runFor(106000);
+
+    const vibrateCalls = await page.evaluate(() => (window as any).vibrateCalls);
+    expect(vibrateCalls).not.toContain(200);
+  });
 });
