@@ -5,6 +5,8 @@ import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import NextAndPrevLinks from "@components/sections/NextAndPrevLinks.astro";
 import Base from "@layouts/Base.astro";
+import getReferenceId from "@utils/getReferenceId";
+import { parseTime } from "@utils/parseTime";
 import toWithNextAndPrev, {
     type WithNextAndPrev,
 } from "@utils/toWithNextAndPrev";
@@ -37,7 +39,9 @@ const seasonId = entry.data.season.id;
 
 const references = await getCollection("references", (r) => r.data.episode.id === entry.id);
 
-const timedReferences = references.filter((ref) => ref.data.timeRange);
+const timedReferences = references
+    .filter((ref) => ref.data.timeRange)
+    .sort((a, b) => parseTime(a.data.timeRange) - parseTime(b.data.timeRange));
 const contextReferences = references.filter((ref) => !ref.data.timeRange);
 
 const prevData = prev && {
@@ -806,8 +810,8 @@ type Reference = CollectionEntry<"references">;
             const timeRange = el.dataset.timeRange;
             if (timeRange) {
                 const parts = timeRange.split("-");
-                const startTime = parseTime(parts[0] || "");
-                const endTime = parts[1] ? parseTime(parts[1]) : Infinity;
+                const startTime = parseTimeLocal(parts[0] || "");
+                const endTime = parts[1] ? parseTimeLocal(parts[1]) : Infinity;
 
                 // Handle reveal and depict
                 if (state.isActive && state.currentTime >= startTime) {
@@ -862,8 +866,10 @@ type Reference = CollectionEntry<"references">;
         });
     }
 
-    function parseTime(timeStr: string): number {
-        const parts = timeStr.split(":").map(Number);
+    function parseTimeLocal(timeStr: string): number {
+        if (!timeStr) return 0;
+        const firstPart = timeStr.split("-")[0] || "";
+        const parts = firstPart.split(":").map(Number);
         if (parts.length === 2) {
             return (parts[0] ?? 0) * 60 + (parts[1] ?? 0);
         } else if (parts.length === 3) {

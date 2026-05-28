@@ -6,6 +6,7 @@ import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import slugify from "@utils/slugify";
 import Passage from "@components/Passage.astro";
+import { parseTime } from "@utils/parseTime";
 
 export const getStaticPaths = (async () => {
     const allReferences = await getCollection("references");
@@ -27,7 +28,18 @@ export const getStaticPaths = (async () => {
 const { book, chapter } = Astro.props;
 
 const references = await getCollection("references", (r) => r.data.book === book && r.data.chapter === chapter);
-references.sort((a, b) => (a.data.verse || 0) - (b.data.verse || 0));
+references.sort((a, b) => {
+    // Primary sort by verse
+    if ((a.data.verse || 0) !== (b.data.verse || 0)) {
+        return (a.data.verse || 0) - (b.data.verse || 0);
+    }
+    // Secondary sort by season/episode
+    if (a.data.episode.id !== b.data.episode.id) {
+        return a.data.episode.id.localeCompare(b.data.episode.id);
+    }
+    // Tertiary sort by time
+    return parseTime(a.data.timeRange) - parseTime(b.data.timeRange);
+});
 const episodes = await getCollection("episodes");
 
 type Reference = CollectionEntry<"references">;
