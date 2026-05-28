@@ -20,9 +20,9 @@ const allReferences = await getCollection("references");
 const referencesBySeason = new Map<string, CollectionEntry<"references">[]>();
 
 for (const s of seasons) {
-	const seasonEpisodes = allEpisodes.filter(e => (e.data.season as any).id === s.id || (e.data.season as any) === s.id);
+	const seasonEpisodes = allEpisodes.filter(e => e.data.season.id === s.id);
 	const episodeIds = new Set(seasonEpisodes.map(e => e.id));
-	const seasonReferences = allReferences.filter(r => episodeIds.has((r.data.episode as any).id || (r.data.episode as any)));
+	const seasonReferences = allReferences.filter(r => episodeIds.has(r.data.episode.id));
 	referencesBySeason.set(s.id, seasonReferences);
 }
 

@@ -19,7 +19,6 @@ export const getStaticPaths = (async () => {
     return toWithNextAndPrev(episodes).map((entryWithNextAndPrev) => ({
         params: {
             episode: entryWithNextAndPrev.item.data.episode,
-            //cast is necessary because of a bug in Astro
             season: entryWithNextAndPrev.item.data.season.id,
         },
         props: { entryWithNextAndPrev },
@@ -34,21 +33,21 @@ const { entryWithNextAndPrev } = Astro.props;
 
 const { item: entry, next, prev } = entryWithNextAndPrev;
 
-const seasonId = (entry.data.season as any).id || (entry.data.season as any);
+const seasonId = entry.data.season.id;
 
-const references = await getCollection("references", (r) => (r.data.episode as any).id === entry.id || (r.data.episode as any) === entry.id);
+const references = await getCollection("references", (r) => r.data.episode.id === entry.id);
 
 const timedReferences = references.filter((ref) => ref.data.timeRange);
 const contextReferences = references.filter((ref) => !ref.data.timeRange);
 
 const prevData = prev && {
     label: prev.data.title,
-    url: `/${(prev.data.season as any).id || prev.data.season}/${prev.data.episode}`,
+    url: `/${prev.data.season.id}/${prev.data.episode}`,
 };
 
 const nextData = next && {
     label: next.data.title,
-    url: `/${(next.data.season as any).id || next.data.season}/${next.data.episode}`,
+    url: `/${next.data.season.id}/${next.data.episode}`,
 };
 
 type Reference = CollectionEntry<"references">;
