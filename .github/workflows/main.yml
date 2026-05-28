@@ -53,6 +53,20 @@ jobs:
           pnpm build
           echo "result=built" >> $GITHUB_OUTPUT
 
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps
+
+      - name: Run E2E tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+
       - name: Extract variables
         id: extract_vars
         run: | # slugified_branch is the branch slugified and truncated to 28 chars, which is the CF deploy preview subdomain length
