@@ -569,6 +569,8 @@ type Reference = CollectionEntry<"references">;
 </style>
 
 <script>
+    import { parseTime } from "@utils/parseTime";
+
     const STORAGE_KEY = "reveal-mode-state";
 
     interface State {
@@ -810,8 +812,8 @@ type Reference = CollectionEntry<"references">;
             const timeRange = el.dataset.timeRange;
             if (timeRange) {
                 const parts = timeRange.split("-");
-                const startTime = parseTimeLocal(parts[0] || "");
-                const endTime = parts[1] ? parseTimeLocal(parts[1]) : Infinity;
+                const startTime = parseTime(parts[0] || "");
+                const endTime = parts[1] ? parseTime(parts[1]) : Infinity;
 
                 // Handle reveal and depict
                 if (state.isActive && state.currentTime >= startTime) {
@@ -866,21 +868,6 @@ type Reference = CollectionEntry<"references">;
         });
     }
 
-    function parseTimeLocal(timeStr: string): number {
-        if (!timeStr) return 0;
-        const firstPart = timeStr.split("-")[0] || "";
-        const parts = firstPart.split(":").map(Number);
-        if (parts.length === 2) {
-            return (parts[0] ?? 0) * 60 + (parts[1] ?? 0);
-        } else if (parts.length === 3) {
-            return (
-                (parts[0] ?? 0) * 3600 +
-                (parts[1] ?? 0) * 60 +
-                (parts[2] ?? 0)
-            );
-        }
-        return 0;
-    }
 
     function formatTime(seconds: number): string {
         const h = Math.floor(seconds / 3600);
