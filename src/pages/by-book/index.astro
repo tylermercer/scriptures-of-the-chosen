@@ -18,6 +18,9 @@ allReferences.forEach(ref => {
 
 const sortedBooks = Array.from(bookSet).sort((a, b) => getBookOrder(a) - getBookOrder(b));
 
+const otBooks = sortedBooks.filter(book => getBookOrder(book) < 39);
+const ntBooks = sortedBooks.filter(book => getBookOrder(book) >= 39);
+
 const refCountByBook = new Map<string, number>();
 allReferences.forEach(ref => {
   if (ref.data.book && ref.data.book !== "Unknown") {
@@ -31,8 +34,10 @@ allReferences.forEach(ref => {
     <main class="u-guttered">
         <h1>Scriptures by Book</h1>
         <p>Explore the scriptures referenced in The Chosen, organized by book of the Bible.</p>
+
+        <h2>Old Testament</h2>
         <ul class="book-list">
-            {sortedBooks.map(book => {
+            {otBooks.map(book => {
                 const count = refCountByBook.get(book) || 0;
                 return (
                     <li>
@@ -46,6 +51,25 @@ allReferences.forEach(ref => {
                 )
             })}
         </ul>
+        {otBooks.length === 0 && <p>No references from the Old Testament yet.</p>}
+
+        <h2>New Testament</h2>
+        <ul class="book-list">
+            {ntBooks.map(book => {
+                const count = refCountByBook.get(book) || 0;
+                return (
+                    <li>
+                        <a href={`/by-book/${slugify(book)}`}>
+                            {book}
+                            <div class="ref-count">
+                                {count} reference{count !== 1 ? "s" : ""}
+                            </div>
+                        </a>
+                    </li>
+                )
+            })}
+        </ul>
+        {ntBooks.length === 0 && <p>No references from the New Testament yet.</p>}
     </main>
     <Footer />
 </Base>
