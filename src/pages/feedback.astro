@@ -155,13 +155,13 @@ import Footer from "@components/sections/Footer.astro";
 <script>
     import { actions, isInputError } from 'astro:actions';
 
-    // Pre-populate details from query param
+    // Pre-populate summary from query param
     const urlParams = new URLSearchParams(window.location.search);
     const contextParam = urlParams.get('context');
     if (contextParam) {
-        const detailsField = document.getElementById('details') as HTMLTextAreaElement;
-        if (detailsField) {
-            detailsField.value = `Regarding ${contextParam}:\n\n`;
+        const summaryField = document.getElementById('summary') as HTMLInputElement;
+        if (summaryField) {
+            summaryField.value = contextParam;
         }
     }
 
