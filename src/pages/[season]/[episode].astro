@@ -127,7 +127,7 @@ type Reference = CollectionEntry<"references">;
         }
 
         <div class="feedback-prompt">
-            <p>See a missing or incorrect reference? <a href="/feedback">Let me know!</a></p>
+            <p>See a missing or incorrect reference? <a href={`/feedback?context=${encodeURIComponent(`${seasonId.toUpperCase()}:${entry.data.episode.toUpperCase()} - ${entry.data.title}`)}`}>Let me know!</a></p>
         </div>
 
         <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Episode" />

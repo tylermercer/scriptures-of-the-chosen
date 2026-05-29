@@ -148,11 +148,22 @@ import Footer from "@components/sections/Footer.astro";
     button {
         align-self: flex-start;
         padding-inline: var(--space-l);
+        border-radius: 0.4em;
     }
 </style>
 
 <script>
     import { actions, isInputError } from 'astro:actions';
+
+    // Pre-populate details from query param
+    const urlParams = new URLSearchParams(window.location.search);
+    const contextParam = urlParams.get('context');
+    if (contextParam) {
+        const detailsField = document.getElementById('details') as HTMLTextAreaElement;
+        if (detailsField) {
+            detailsField.value = `Regarding ${contextParam}:\n\n`;
+        }
+    }
 
     const form = document.getElementById('feedback-form') as HTMLFormElement;
     const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;

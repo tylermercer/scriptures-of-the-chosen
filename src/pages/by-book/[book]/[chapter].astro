@@ -81,7 +81,7 @@ type Reference = CollectionEntry<"references">;
         </ol>
 
         <div class="feedback-prompt">
-            <p>See a missing or incorrect reference? <a href="/feedback">Let me know!</a></p>
+            <p>See a missing or incorrect reference? <a href={`/feedback?context=${encodeURIComponent(`${book} ${chapter}`)}`}>Let me know!</a></p>
         </div>
     </main>
     <Footer />
