@@ -45,11 +45,18 @@ import Footer from "@components/sections/Footer.astro";
             </div>
 
             <div class="field-group">
-                <div class="cf-turnstile" data-sitekey="0x4AAAAAAAP2mHq-m7HhS7oF" data-theme="dark"></div>
+                <div
+                    class="cf-turnstile"
+                    data-sitekey="0x4AAAAAAAP2mHq-m7HhS7oF"
+                    data-theme="dark"
+                    data-callback="onTurnstileSuccess"
+                    data-error-callback="onTurnstileError"
+                    data-expired-callback="onTurnstileExpired"
+                ></div>
                 <p id="error-cf-turnstile-response" class="field-error" hidden></p>
             </div>
 
-            <button type="submit" id="submit-btn">Submit Feedback</button>
+            <button type="submit" id="submit-btn" disabled title="Please complete the security check">Submit Feedback</button>
 
             <div id="status-message" class="status-message" hidden></div>
         </form>
@@ -152,6 +159,32 @@ import Footer from "@components/sections/Footer.astro";
     }
 </style>
 
+<script is:inline>
+    function onTurnstileSuccess(token) {
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.title = "";
+        }
+    }
+
+    function onTurnstileError() {
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.title = "Security check failed. Please refresh.";
+        }
+    }
+
+    function onTurnstileExpired() {
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.title = "Security check expired. Please try again.";
+        }
+    }
+</script>
+
 <script>
     import { actions, isInputError } from 'astro:actions';
 
@@ -186,10 +219,10 @@ import Footer from "@components/sections/Footer.astro";
         const formData = new FormData(form);
         const { data, error } = await actions.submitFeedback(formData);
 
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Feedback';
-
         if (error) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Feedback';
+
             if (isInputError(error)) {
                 for (const [field, messages] of Object.entries(error.fields)) {
                     const errorEl = document.getElementById(`error-${field}`);
@@ -207,6 +240,10 @@ import Footer from "@components/sections/Footer.astro";
         }
 
         if (data?.success) {
+            submitBtn.textContent = 'Submit Feedback';
+            submitBtn.disabled = true;
+            submitBtn.title = "Please complete the security check";
+
             statusMessage.textContent = 'Thank you for your feedback! An issue has been created.';
             statusMessage.className = 'status-message success';
             statusMessage.hidden = false;
