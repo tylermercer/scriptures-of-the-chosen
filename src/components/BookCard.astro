@@ -1,0 +1,46 @@
+---
+import slugify from "@utils/slugify";
+
+export interface Props {
+    book: string;
+    count: number;
+}
+
+const { book, count } = Astro.props;
+---
+
+<li>
+    <a href={`/by-book/${slugify(book)}`}>
+        {book}
+        <div class="ref-count">
+            {count} reference{count !== 1 ? "s" : ""}
+        </div>
+    </a>
+</li>
+
+<style lang="scss">
+    li {
+        margin: 0;
+        list-style: none;
+    }
+
+    a {
+        display: block;
+        padding: var(--space-s) var(--space-m);
+        background-color: var(--gray-850);
+        border-radius: 0.4em;
+        text-decoration: none;
+        color: var(--gray-50);
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: var(--gray-800);
+        }
+    }
+
+    .ref-count {
+        font-size: var(--step--2);
+        color: var(--white);
+        margin-top: 0.2em;
+    }
+</style>

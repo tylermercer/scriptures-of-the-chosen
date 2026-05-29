@@ -7,6 +7,7 @@ import * as landingPage from "../content/_one-offs/landing-page.md";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import ReferencesSummary from "@components/ReferencesSummary.astro";
+import BookCard from "@components/BookCard.astro";
 
 const {
 	Content,
@@ -26,6 +27,17 @@ for (const s of seasons) {
 	referencesBySeason.set(s.id, seasonReferences);
 }
 
+const gospels = ["Matthew", "Mark", "Luke", "John"];
+const refCountByBook = new Map<string, number>();
+allReferences.forEach((ref) => {
+	if (ref.data.book && ref.data.book !== "Unknown") {
+		refCountByBook.set(
+			ref.data.book,
+			(refCountByBook.get(ref.data.book) || 0) + 1,
+		);
+	}
+});
+
 type Season = CollectionEntry<"seasons">;
 ---
 
@@ -34,8 +46,11 @@ type Season = CollectionEntry<"seasons">;
 	<main class="u-guttered">
 		<h1>{title}</h1>
 		<Content />
-        <p>You can view references by season and episode (below) or <a href="/by-book">by book in the Bible</a>.</p>
-		<h2>Seasons</h2>
+		<div class="cta-row">
+			<a href="#seasons" class="button teal">Explore by Episode</a>
+			<a href="#books" class="button gray">Explore by Book</a>
+		</div>
+		<h2 id="seasons">Seasons</h2>
 		<ol>
 			{
 				seasons.map((s: Season) => (
@@ -52,6 +67,72 @@ type Season = CollectionEntry<"seasons">;
 				))
 			}
 		</ol>
+
+		<section id="books" class="books-section">
+			<h2>Books</h2>
+			<ul class="book-list">
+				{gospels.map(book => (
+					<BookCard book={book} count={refCountByBook.get(book) || 0} />
+				))}
+			</ul>
+			<p><a href="/by-book">All books</a></p>
+		</section>
 	</main>
 	<Footer />
 </Base>
+
+<style lang="scss">
+	.cta-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-s);
+		margin-block: var(--space-l);
+
+		.button {
+			display: inline-block;
+			padding: 0.5em 1em;
+			border-radius: 0.4em;
+			text-decoration: none;
+			font-size: var(--step-0);
+			font-weight: 600;
+			text-align: center;
+			white-space: nowrap;
+			transition: background-color ease 200ms, transform ease 200ms;
+			box-shadow: 0px 4px 4px black;
+			color: var(--gray-50);
+
+			&:hover,
+			&:focus {
+				transform: translateY(-2px);
+				box-shadow: 0px 6px 6px black;
+			}
+
+			&.teal {
+				background-color: var(--primary-700);
+				&:hover, &:focus {
+					background-color: var(--primary-600);
+				}
+			}
+
+			&.gray {
+				background-color: var(--gray-800);
+				&:hover, &:focus {
+					background-color: var(--gray-700);
+				}
+			}
+		}
+	}
+
+	.books-section {
+		margin-top: var(--space-2xl);
+
+		.book-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			gap: var(--space-m);
+			padding: 0;
+			list-style: none;
+			margin-block: var(--space-m);
+		}
+	}
+</style>
