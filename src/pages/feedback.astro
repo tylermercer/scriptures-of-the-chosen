@@ -1,0 +1,259 @@
+---
+import Base from "@layouts/Base.astro";
+import NavigationBar from "@components/sections/NavigationBar.astro";
+import Footer from "@components/sections/Footer.astro";
+---
+
+<Base title="Submit Feedback | Scriptures of The Chosen">
+    <NavigationBar />
+    <main class="u-guttered">
+        <h1>Submit Feedback</h1>
+        <p>Found a bug? Notice a missing or incorrect scripture reference? Let me know!</p>
+
+        <form id="feedback-form" method="POST">
+            <div class="field-group">
+                <p class="label">Report Type</p>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="reportType" value="bug" required />
+                        Bug in functionality
+                    </label>
+                    <label>
+                        <input type="radio" name="reportType" value="reference_error" required />
+                        Error in references
+                    </label>
+                </div>
+                <p id="error-reportType" class="field-error" hidden></p>
+            </div>
+
+            <div class="field-group">
+                <label for="summary">Summary</label>
+                <input type="text" id="summary" name="summary" required placeholder="Briefly describe the issue" />
+                <p id="error-summary" class="field-error" hidden></p>
+            </div>
+
+            <div class="field-group">
+                <label for="details">Details</label>
+                <textarea id="details" name="details" required placeholder="Provide more information (e.g., which episode, what's wrong)"></textarea>
+                <p id="error-details" class="field-error" hidden></p>
+            </div>
+
+            <div class="field-group">
+                <label for="email">Email (optional)</label>
+                <input type="email" id="email" name="email" placeholder="In case I need more information" />
+                <p id="error-email" class="field-error" hidden></p>
+            </div>
+
+            <div class="field-group">
+                <div
+                    class="cf-turnstile"
+                    data-sitekey="0x4AAAAAAAP2mHq-m7HhS7oF"
+                    data-theme="dark"
+                    data-callback="onTurnstileSuccess"
+                    data-error-callback="onTurnstileError"
+                    data-expired-callback="onTurnstileExpired"
+                    data-appearance="always"
+                ></div>
+                <p id="error-cf-turnstile-response" class="field-error" hidden></p>
+            </div>
+
+            <button type="submit" id="submit-btn" disabled title="Please complete the security check">Submit Feedback</button>
+
+            <div id="status-message" class="status-message" hidden></div>
+        </form>
+    </main>
+    <Footer />
+</Base>
+
+<style lang="scss">
+    main {
+        max-width: 800px;
+        margin-inline: auto;
+    }
+
+    form {
+        margin-top: var(--space-l);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-m);
+    }
+
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3xs);
+
+        label, .label {
+            font-weight: 500;
+            color: var(--primary-400);
+        }
+    }
+
+    .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-top: var(--space-3xs);
+
+        label {
+            font-weight: normal;
+            color: var(--gray-50);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            width: 1.2em;
+            height: 1.2em;
+            accent-color: var(--primary-600);
+        }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        width: 100%;
+        padding: var(--space-xs);
+        background-color: var(--gray-900);
+        border: 1px solid var(--gray-700);
+        color: var(--gray-50);
+        border-radius: 4px;
+        font-family: inherit;
+
+        &:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 2px var(--primary-900);
+        }
+    }
+
+    .field-error {
+        color: #ff6b6b;
+        font-size: var(--step--1);
+        margin: 0;
+    }
+
+    .status-message {
+        padding: var(--space-s);
+        border-radius: 4px;
+        font-weight: 500;
+
+        &.success {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        &.error {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+    }
+
+    button {
+        align-self: flex-start;
+        padding-inline: var(--space-l);
+        border-radius: 0.4em;
+    }
+</style>
+
+<script is:inline>
+    function onTurnstileSuccess(token) {
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.title = "";
+        }
+    }
+
+    function onTurnstileError() {
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.title = "Security check failed. Please refresh.";
+        }
+    }
+
+    function onTurnstileExpired() {
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.title = "Security check expired. Please try again.";
+        }
+    }
+</script>
+
+<script>
+    import { actions, isInputError } from 'astro:actions';
+
+    // Pre-populate summary from query param
+    const urlParams = new URLSearchParams(window.location.search);
+    const contextParam = urlParams.get('context');
+    if (contextParam) {
+        const summaryField = document.getElementById('summary') as HTMLInputElement;
+        if (summaryField) {
+            summaryField.value = contextParam;
+        }
+    }
+
+    const form = document.getElementById('feedback-form') as HTMLFormElement;
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+    const statusMessage = document.getElementById('status-message') as HTMLDivElement;
+
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Clear previous errors
+        document.querySelectorAll('.field-error').forEach(el => {
+            el.textContent = '';
+            (el as HTMLElement).hidden = true;
+        });
+        statusMessage.hidden = true;
+        statusMessage.className = 'status-message';
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        const formData = new FormData(form);
+        const { data, error } = await actions.submitFeedback(formData);
+
+        if (error) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Feedback';
+
+            if (isInputError(error)) {
+                for (const [field, messages] of Object.entries(error.fields)) {
+                    const errorEl = document.getElementById(`error-${field}`);
+                    if (errorEl && messages && messages.length > 0) {
+                        errorEl.textContent = messages[0] ?? '';
+                        errorEl.hidden = false;
+                    }
+                }
+            } else {
+                statusMessage.textContent = error.message || 'Something went wrong. Please try again.';
+                statusMessage.className = 'status-message error';
+                statusMessage.hidden = false;
+            }
+            return;
+        }
+
+        if (data?.success) {
+            submitBtn.textContent = 'Submit Feedback';
+            submitBtn.disabled = true;
+            submitBtn.title = "Please complete the security check";
+
+            statusMessage.textContent = 'Thank you for your feedback! An issue has been created.';
+            statusMessage.className = 'status-message success';
+            statusMessage.hidden = false;
+            form.reset();
+            // @ts-ignore
+            if (window.turnstile) {
+                // @ts-ignore
+                window.turnstile.reset();
+            }
+        }
+    });
+</script>

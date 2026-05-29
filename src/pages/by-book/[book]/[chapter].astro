@@ -6,6 +6,7 @@ import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import slugify from "@utils/slugify";
 import Passage from "@components/Passage.astro";
+import FeedbackPrompt from "@components/FeedbackPrompt.astro";
 import { parseTime } from "@utils/parseTime";
 
 export const getStaticPaths = (async () => {
@@ -79,6 +80,8 @@ type Reference = CollectionEntry<"references">;
                 })
             }
         </ol>
+
+        <FeedbackPrompt context={`${book} ${chapter}`} />
     </main>
     <Footer />
 </Base>
