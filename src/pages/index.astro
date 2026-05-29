@@ -128,11 +128,15 @@ type Season = CollectionEntry<"seasons">;
 
 		.book-list {
 			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			grid-template-columns: 1fr 1fr;
 			gap: var(--space-m);
 			padding: 0;
 			list-style: none;
 			margin-block: var(--space-m);
+
+			@media (max-width: 450px) {
+				grid-template-columns: 1fr;
+			}
 		}
 	}
 </style>
