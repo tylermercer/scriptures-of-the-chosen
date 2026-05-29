@@ -37,19 +37,9 @@ allReferences.forEach(ref => {
 
         <h2>Old Testament</h2>
         <ul class="book-list">
-            {otBooks.map(book => {
-                const count = refCountByBook.get(book) || 0;
-                return (
-                    <li>
-                        <a href={`/by-book/${slugify(book)}`}>
-                            {book}
-                            <div class="ref-count">
-                                {count} reference{count !== 1 ? "s" : ""}
-                            </div>
-                        </a>
-                    </li>
-                )
-            })}
+            {otBooks.map(book => (
+                <BookCard book={book} count={refCountByBook.get(book) || 0} />
+            ))}
         </ul>
         {otBooks.length === 0 && <p>No references from the Old Testament yet.</p>}
 
