@@ -5,7 +5,6 @@ import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import NextAndPrevLinks from "@components/sections/NextAndPrevLinks.astro";
 import Base from "@layouts/Base.astro";
-import getReferenceId from "@utils/getReferenceId";
 import { parseTime } from "@utils/parseTime";
 import toWithNextAndPrev, {
     type WithNextAndPrev,
@@ -126,6 +125,10 @@ type Reference = CollectionEntry<"references">;
                 </div>
             )
         }
+
+        <div class="feedback-prompt">
+            <p>See a missing or incorrect reference? <a href="/feedback">Let me know!</a></p>
+        </div>
 
         <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Episode" />
     </main>
@@ -334,6 +337,20 @@ type Reference = CollectionEntry<"references">;
         margin-top: var(--space-xl);
         padding-top: var(--space-l);
         border-top: 1px solid var(--gray-800);
+    }
+
+    .feedback-prompt {
+        margin-top: var(--space-xl);
+        padding-top: var(--space-m);
+        border-top: 1px solid var(--gray-800);
+        text-align: center;
+        font-style: italic;
+        color: var(--gray-300);
+
+        a {
+            color: var(--primary-400);
+            text-decoration: underline;
+        }
     }
 
     .instructions-modal {

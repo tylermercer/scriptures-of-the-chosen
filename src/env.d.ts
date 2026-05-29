@@ -13,5 +13,6 @@ declare namespace App {
         SENDGRID_WELCOME_TEMPLATE_ID: string;
         SENDGRID_UNSUBSCRIBE_GROUP_ID: `${number}`;
         TURNSTILE_SECRET_KEY: string;
+        GITHUB_FEEDBACK_TOKEN: string;
     }
 }

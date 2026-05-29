@@ -17,3 +17,5 @@ You might be thinking, "What's the catch? How do you make money from this?" I do
 (For what it's worth, this site doesn't cost me anything, the way I have it set up right now. So you don't have to worry about me shutting it down due to a lack of funds, if that's your concern.)
 
 Hopefully you find the site useful. 😊
+
+[Submit feedback or report an error](/feedback)
