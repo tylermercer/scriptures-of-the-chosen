@@ -1,5 +1,6 @@
 ---
 import Passage from "@components/Passage.astro";
+import FeedbackPrompt from "@components/FeedbackPrompt.astro";
 import ReferencesSummary from "@components/ReferencesSummary.astro";
 import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
@@ -126,9 +127,7 @@ type Reference = CollectionEntry<"references">;
             )
         }
 
-        <div class="feedback-prompt">
-            <p>See a missing or incorrect reference? <a href={`/feedback?context=${encodeURIComponent(`${seasonId.toUpperCase()}:${entry.data.episode.toUpperCase()} - ${entry.data.title}`)}`}>Let me know!</a></p>
-        </div>
+        <FeedbackPrompt context={`${seasonId.toUpperCase()}:${entry.data.episode.toUpperCase()} - ${entry.data.title}`} />
 
         <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Episode" />
     </main>
@@ -337,20 +336,6 @@ type Reference = CollectionEntry<"references">;
         margin-top: var(--space-xl);
         padding-top: var(--space-l);
         border-top: 1px solid var(--gray-800);
-    }
-
-    .feedback-prompt {
-        margin-top: var(--space-xl);
-        padding-top: var(--space-m);
-        border-top: 1px solid var(--gray-800);
-        text-align: center;
-        font-style: italic;
-        color: var(--gray-300);
-
-        a {
-            color: var(--primary-400);
-            text-decoration: underline;
-        }
     }
 
     .instructions-modal {

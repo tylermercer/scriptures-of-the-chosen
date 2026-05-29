@@ -6,6 +6,7 @@ import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import slugify from "@utils/slugify";
 import Passage from "@components/Passage.astro";
+import FeedbackPrompt from "@components/FeedbackPrompt.astro";
 import { parseTime } from "@utils/parseTime";
 
 export const getStaticPaths = (async () => {
@@ -80,9 +81,7 @@ type Reference = CollectionEntry<"references">;
             }
         </ol>
 
-        <div class="feedback-prompt">
-            <p>See a missing or incorrect reference? <a href={`/feedback?context=${encodeURIComponent(`${book} ${chapter}`)}`}>Let me know!</a></p>
-        </div>
+        <FeedbackPrompt context={`${book} ${chapter}`} />
     </main>
     <Footer />
 </Base>
@@ -118,20 +117,6 @@ type Reference = CollectionEntry<"references">;
                     }
                 }
             }
-        }
-    }
-
-    .feedback-prompt {
-        margin-top: var(--space-xl);
-        padding-top: var(--space-m);
-        border-top: 1px solid var(--gray-800);
-        text-align: center;
-        font-style: italic;
-        color: var(--gray-300);
-
-        a {
-            color: var(--primary-400);
-            text-decoration: underline;
         }
     }
 
