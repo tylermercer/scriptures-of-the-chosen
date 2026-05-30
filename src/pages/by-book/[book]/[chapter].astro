@@ -108,9 +108,11 @@ type Reference = CollectionEntry<"references">;
 
                 a {
                     color: var(--primary-400);
-                    text-decoration: none;
-                    &:hover {
-                        text-decoration: underline;
+                    text-decoration: underline;
+
+                    &:link,
+                    &:visited {
+                        color: var(--primary-400);
                     }
                 }
             }
