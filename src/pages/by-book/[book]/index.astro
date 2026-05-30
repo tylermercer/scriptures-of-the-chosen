@@ -5,6 +5,7 @@ import Base from "@layouts/Base.astro";
 import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import slugify from "@utils/slugify";
+import BookCard from "@components/BookCard.astro";
 
 export const getStaticPaths = (async () => {
     const allReferences = await getCollection("references");
@@ -50,14 +51,7 @@ allReferences.forEach(ref => {
             {chapters.map(chapter => {
                 const count = refCountByChapter.get(chapter!) || 0;
                 return (
-                    <li>
-                        <a href={`/by-book/${bookSlug}/${chapter}`}>
-                            Chapter {chapter}
-                            <div class="ref-count">
-                                {count} reference{count !== 1 ? "s" : ""}
-                            </div>
-                        </a>
-                    </li>
+                    <BookCard title={`Chapter ${chapter}`} count={count} href={`/by-book/${bookSlug}/${chapter}`} />
                 )
             })}
         </ul>
@@ -72,27 +66,7 @@ allReferences.forEach(ref => {
         gap: var(--space-s);
         padding: 0;
         list-style: none;
-
-        a {
-            display: block;
-            padding: var(--space-s);
-            background-color: var(--gray-850);
-            border-radius: 0.4em;
-            text-decoration: none;
-            color: var(--gray-50);
-            text-align: center;
-            transition: background-color 0.2s;
-
-            &:hover {
-                background-color: var(--gray-800);
-            }
-        }
-    }
-
-    .ref-count {
-        font-size: var(--step--2);
-        color: var(--white);
-        margin-top: 0.2em;
+        text-align: center;
     }
 
     .breadcrumbs {

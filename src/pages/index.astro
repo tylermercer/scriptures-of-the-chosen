@@ -8,6 +8,7 @@ import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import ReferencesSummary from "@components/ReferencesSummary.astro";
 import BookCard from "@components/BookCard.astro";
+import slugify from "@utils/slugify";
 
 const {
 	Content,
@@ -72,7 +73,7 @@ type Season = CollectionEntry<"seasons">;
 			<h2>Books</h2>
 			<ul class="book-list">
 				{gospels.map(book => (
-					<BookCard book={book} count={refCountByBook.get(book) || 0} />
+					<BookCard title={book} count={refCountByBook.get(book) || 0} href={`/by-book/${slugify(book)}`} />
 				))}
 			</ul>
 			<p><a href="/by-book">All books</a></p>
