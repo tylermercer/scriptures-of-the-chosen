@@ -101,7 +101,10 @@ type Reference = CollectionEntry<"references">;
                         </div>
                         <div class="reference-content">
                             <h3>{ref.data.passage}</h3>
-                            {ref.data.timeRange && <div class="time-range">{ref.data.timeRange}</div>}
+                            <div class="reference-subheader">
+                                {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
+                                {ref.data.timeRange && <> &bull; {ref.data.timeRange}</>}
+                            </div>
                             <p>{ref.data.notes}</p>
                             <Passage passage={ref.data.passage} />
                         </div>
@@ -118,6 +121,9 @@ type Reference = CollectionEntry<"references">;
                         {contextReferences.map((ref: Reference) => (
                             <li id={ref.id}>
                                 <h3>{ref.data.passage}</h3>
+                                <div class="reference-subheader">
+                                    {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
+                                </div>
                                 <p>{ref.data.notes}</p>
                                 <Passage passage={ref.data.passage} />
                             </li>
@@ -289,7 +295,7 @@ type Reference = CollectionEntry<"references">;
                 border-left-color: var(--primary-400);
             }
 
-            .time-range {
+            .reference-subheader {
                 font-size: var(--step--2);
                 text-transform: uppercase;
                 font-weight: bold;
