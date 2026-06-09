@@ -13,6 +13,16 @@ body {
     font-family: var(--body);
     min-height: 100vh;
     min-height: 100svh;
+
+    &.hide-context [data-type="context"] {
+        display: none !important;
+    }
+    &.hide-depicted [data-type="depicted"] {
+        display: none !important;
+    }
+    &.hide-quoted [data-type="quoted"] {
+        display: none !important;
+    }
 }
 
 a {

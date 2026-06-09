@@ -1,5 +1,6 @@
 ---
 import Passage from "@components/Passage.astro";
+import ReferenceFilters from "@components/ReferenceFilters.astro";
 import ReferencesSummary from "@components/ReferencesSummary.astro";
 import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
@@ -79,11 +80,14 @@ type Reference = CollectionEntry<"references">;
         </a>
         <div class="scriptures-header">
             <h2>Scriptures</h2>
-            <button id="start-reveal-mode" class="reveal-button">
-                <Icon name="fluent:eye-tracking-16-filled" class="reveal-icon" />
-                <Icon name="fluent:arrow-reset-20-filled" class="reset-icon" style="display: none;" />
-                <span class="button-label">Reveal at time</span>
-            </button>
+            <div class="header-actions">
+                <ReferenceFilters />
+                <button id="start-reveal-mode" class="reveal-button">
+                    <Icon name="fluent:eye-tracking-16-filled" class="reveal-icon" />
+                    <Icon name="fluent:arrow-reset-20-filled" class="reset-icon" style="display: none;" />
+                    <span class="button-label">Reveal at time</span>
+                </button>
+            </div>
         </div>
         <p>
             <ReferencesSummary references={references} />
@@ -94,6 +98,7 @@ type Reference = CollectionEntry<"references">;
                     <li
                         class="reference-item"
                         data-time-range={ref.data.timeRange}
+                        data-type={ref.data.type}
                         id={ref.id}
                     >
                         <div class="reveal-overlay" hidden>
@@ -115,11 +120,11 @@ type Reference = CollectionEntry<"references">;
 
         {
             contextReferences.length > 0 && (
-                <div class="context-section">
+                <div class="context-section" id="context-section">
                     <h2>Episode-wide context</h2>
                     <ol>
                         {contextReferences.map((ref: Reference) => (
-                            <li id={ref.id}>
+                            <li id={ref.id} data-type={ref.data.type}>
                                 <h3>{ref.data.passage}</h3>
                                 <div class="reference-subheader">
                                     {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
@@ -249,9 +254,20 @@ type Reference = CollectionEntry<"references">;
         justify-content: space-between;
         align-items: center;
         margin-top: var(--space-l);
+        flex-wrap: wrap;
+        gap: var(--space-s);
 
         h2 {
             margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-s);
+            :global(.reference-filters) {
+                margin-bottom: 0;
+            }
         }
     }
 
@@ -815,6 +831,12 @@ type Reference = CollectionEntry<"references">;
 
         referenceItems.forEach((item) => {
             const el = item as HTMLElement;
+
+            // Skip filtered out items
+            if (window.getComputedStyle(el).display === 'none') {
+                return;
+            }
+
             const timeRange = el.dataset.timeRange;
             if (timeRange) {
                 const parts = timeRange.split("-");
@@ -928,6 +950,23 @@ type Reference = CollectionEntry<"references">;
         state.vibrate = (e.target as HTMLInputElement).checked;
         saveSettings();
     });
+
+    function updateContextSectionVisibility() {
+        const contextSection = document.getElementById("context-section");
+        if (contextSection) {
+            const items = contextSection.querySelectorAll("li");
+            const anyVisible = Array.from(items).some(item => window.getComputedStyle(item).display !== 'none');
+            contextSection.style.display = anyVisible ? "" : "none";
+        }
+    }
+
+    window.addEventListener("reference-filters-changed", () => {
+        updateContextSectionVisibility();
+        checkReveals(false);
+    });
+
+    // Initial check on load
+    updateContextSectionVisibility();
 
     playRevealBtn?.addEventListener("click", () => {
         instructionsDialog?.close();
