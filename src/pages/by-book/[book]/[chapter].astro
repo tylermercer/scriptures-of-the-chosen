@@ -65,7 +65,7 @@ type Reference = CollectionEntry<"references">;
                                 <h3>{ref.data.passage}</h3>
                                 {episode && (
                                     <p class="episode-link">
-                                        Appears in: <a href={`/${episode.data.season.id}/${episode.data.episode}#${ref.id}`}>
+                                        {ref.data.type === "context" ? "Referenced" : ref.data.type.charAt(0).toUpperCase() + ref.data.type.slice(1)} in: <a href={`/${episode.data.season.id}/${episode.data.episode}#${ref.id}`}>
                                             {episode.data.season.id.toUpperCase()}:{episode.data.episode.toUpperCase()} &mdash; {episode.data.title}
                                             {ref.data.timeRange && ` (${ref.data.timeRange})`}
                                         </a>
