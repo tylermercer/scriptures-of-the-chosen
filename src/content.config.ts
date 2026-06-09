@@ -102,7 +102,7 @@ const references = defineCollection({
           chapter,
           verse,
           timeRange: r.timeRange || undefined,
-          type: r.type,
+          type: r.type as any,
           notes: r.notes,
         });
       }
@@ -117,7 +117,7 @@ const references = defineCollection({
     chapter: z.number().nullable(),
     verse: z.number().nullable(),
     timeRange: z.string().optional(),
-    type: z.string(),
+    type: z.enum(["context", "depicted", "quoted"]),
     notes: z.string(),
   }),
 });

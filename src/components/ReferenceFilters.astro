@@ -1,0 +1,223 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<div class="reference-filters">
+    <button id="open-filters" class="filter-button" aria-label="Filter references">
+        <Icon name="fluent:filter-16-filled" />
+        Filter
+    </button>
+</div>
+
+<dialog id="filter-dialog" class="instructions-modal">
+    <div class="modal-content">
+        <button id="close-filters" class="close-button" aria-label="Close">
+            <Icon name="fluent:dismiss-16-regular" />
+        </button>
+        <h2>Filter References</h2>
+        <div class="options-list">
+            <div class="option-item">
+                <label for="filter-context">Context</label>
+                <input type="checkbox" id="filter-context" class="toggle-input" checked />
+            </div>
+            <div class="option-item">
+                <label for="filter-depicted">Depicted</label>
+                <input type="checkbox" id="filter-depicted" class="toggle-input" checked />
+            </div>
+            <div class="option-item">
+                <label for="filter-quoted">Quoted</label>
+                <input type="checkbox" id="filter-quoted" class="toggle-input" checked />
+            </div>
+        </div>
+    </div>
+</dialog>
+
+<style lang="scss">
+    .reference-filters {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: var(--space-m);
+    }
+
+    .filter-button {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.4em 0.8em;
+        border-radius: 0.4em;
+        background-color: var(--gray-800);
+        color: var(--gray-50);
+        border: 1px solid var(--gray-600);
+        cursor: pointer;
+        font-size: var(--step--1);
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: var(--gray-700);
+        }
+
+        & > :global(svg) {
+            font-size: 1.2em;
+        }
+    }
+
+    .instructions-modal {
+        padding: 0;
+        border: none;
+        border-radius: 0.8em;
+        background-color: var(--gray-900);
+        color: var(--gray-50);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        max-width: 400px;
+        width: 90%;
+
+        &::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            padding: var(--space-l);
+            position: relative;
+            text-align: center;
+
+            h2 {
+                margin-top: 0;
+            }
+
+            .options-list {
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-m);
+                margin-top: var(--space-m);
+                text-align: left;
+            }
+
+            .option-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: var(--step-0);
+
+                label {
+                    cursor: pointer;
+                }
+            }
+
+            .toggle-input {
+                appearance: none;
+                width: 3em;
+                height: 1.5em;
+                background-color: var(--gray-700);
+                border-radius: 1em;
+                position: relative;
+                cursor: pointer;
+                transition: background-color 0.2s;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    width: 1.1em;
+                    height: 1.1em;
+                    border-radius: 50%;
+                    top: 0.2em;
+                    left: 0.2em;
+                    background-color: var(--gray-300);
+                    transition: transform 0.2s, background-color 0.2s;
+                }
+
+                &:checked {
+                    background-color: var(--primary-600);
+
+                    &::before {
+                        transform: translateX(1.5em);
+                        background-color: var(--white);
+                    }
+                }
+            }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+
+            &:hover {
+                color: var(--gray-100);
+            }
+        }
+    }
+</style>
+
+<script>
+    const STORAGE_KEY = "reference-filters";
+    const filterDialog = document.getElementById("filter-dialog") as HTMLDialogElement;
+    const openFiltersBtn = document.getElementById("open-filters");
+    const closeFiltersBtn = document.getElementById("close-filters");
+
+    const filters = {
+        context: document.getElementById("filter-context") as HTMLInputElement,
+        depicted: document.getElementById("filter-depicted") as HTMLInputElement,
+        quoted: document.getElementById("filter-quoted") as HTMLInputElement,
+    };
+
+    function saveFilters() {
+        const state = {
+            context: filters.context.checked,
+            depicted: filters.depicted.checked,
+            quoted: filters.quoted.checked,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        applyFilters();
+    }
+
+    function loadFilters() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                filters.context.checked = state.context ?? true;
+                filters.depicted.checked = state.depicted ?? true;
+                filters.quoted.checked = state.quoted ?? true;
+            } catch (e) {
+                console.error("Failed to load filters", e);
+            }
+        }
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const body = document.body;
+        Object.entries(filters).forEach(([type, input]) => {
+            if (input.checked) {
+                body.classList.remove(`hide-${type}`);
+            } else {
+                body.classList.add(`hide-${type}`);
+            }
+        });
+
+        // Custom event to notify pages that filters have changed
+        window.dispatchEvent(new CustomEvent("reference-filters-changed", {
+            detail: {
+                context: filters.context.checked,
+                depicted: filters.depicted.checked,
+                quoted: filters.quoted.checked,
+            }
+        }));
+    }
+
+    openFiltersBtn?.addEventListener("click", () => filterDialog?.showModal());
+    closeFiltersBtn?.addEventListener("click", () => filterDialog?.close());
+
+    Object.values(filters).forEach(input => {
+        input.addEventListener("change", saveFilters);
+    });
+
+    loadFilters();
+</script>
