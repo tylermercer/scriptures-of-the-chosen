@@ -4,11 +4,17 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'README.md'
+      - 'design-docs/**'
   workflow_dispatch:
   pull_request:
     types:
       - opened
       - synchronize
+    paths-ignore:
+      - 'README.md'
+      - 'design-docs/**'
 
 jobs:
   build:
