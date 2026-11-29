@@ -1,6 +1,6 @@
 // Service worker: cache-first for static assets, network-first for pages.
 // Bump VERSION to invalidate all caches.
-const VERSION = "v1";
+const VERSION = "v2";
 const ASSET_CACHE = `assets-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 
