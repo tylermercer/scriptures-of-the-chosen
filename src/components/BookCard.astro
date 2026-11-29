@@ -1,17 +1,16 @@
 ---
-import slugify from "@utils/slugify";
-
 export interface Props {
-    book: string;
+    title: string;
     count: number;
+    href: string;
 }
 
-const { book, count } = Astro.props;
+const { title, count, href } = Astro.props;
 ---
 
 <li>
-    <a href={`/by-book/${slugify(book)}`}>
-        {book}
+    <a href={href}>
+        <div class="card-title">{title}</div>
         <div class="ref-count">
             {count} reference{count !== 1 ? "s" : ""}
         </div>
@@ -36,6 +35,10 @@ const { book, count } = Astro.props;
         &:hover {
             background-color: var(--gray-800);
         }
+    }
+
+    .card-title {
+        text-decoration: underline;
     }
 
     .ref-count {

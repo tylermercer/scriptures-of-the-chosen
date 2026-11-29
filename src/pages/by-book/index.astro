@@ -5,6 +5,7 @@ import NavigationBar from "@components/sections/NavigationBar.astro";
 import { getCollection } from "astro:content";
 import { getBookOrder } from "@utils/bibleData";
 import BookCard from "@components/BookCard.astro";
+import slugify from "@utils/slugify";
 
 const allReferences = await getCollection("references");
 
@@ -38,7 +39,7 @@ allReferences.forEach(ref => {
         <h2>Old Testament</h2>
         <ul class="book-list">
             {otBooks.map(book => (
-                <BookCard book={book} count={refCountByBook.get(book) || 0} />
+                <BookCard title={book} count={refCountByBook.get(book) || 0} href={`/by-book/${slugify(book)}`} />
             ))}
         </ul>
         {otBooks.length === 0 && <p>No references from the Old Testament yet.</p>}
@@ -46,7 +47,7 @@ allReferences.forEach(ref => {
         <h2>New Testament</h2>
         <ul class="book-list">
             {ntBooks.map(book => (
-                <BookCard book={book} count={refCountByBook.get(book) || 0} />
+                <BookCard title={book} count={refCountByBook.get(book) || 0} href={`/by-book/${slugify(book)}`} />
             ))}
         </ul>
         {ntBooks.length === 0 && <p>No references from the New Testament yet.</p>}
