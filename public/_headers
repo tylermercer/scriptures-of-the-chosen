@@ -1,2 +1,5 @@
 /_astro/*
   Cache-Control: public, max-age=604800, immutable
+
+/sw.js
+  Cache-Control: no-cache
