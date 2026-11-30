@@ -59,6 +59,27 @@ const USFM_CODES: Record<string, string> = {
     "1 John": "1JN", "2 John": "2JN", "3 John": "3JN", "Jude": "JUD", "Revelation": "REV",
 };
 
+// Gospel Library book slugs, with the testament they're under
+const GOSPEL_LIBRARY_BOOKS: Record<string, string> = {
+    "Genesis": "ot/gen", "Exodus": "ot/ex", "Leviticus": "ot/lev", "Numbers": "ot/num",
+    "Deuteronomy": "ot/deut", "Joshua": "ot/josh", "Judges": "ot/judg", "Ruth": "ot/ruth",
+    "1 Samuel": "ot/1-sam", "2 Samuel": "ot/2-sam", "1 Kings": "ot/1-kgs", "2 Kings": "ot/2-kgs",
+    "1 Chronicles": "ot/1-chr", "2 Chronicles": "ot/2-chr", "Ezra": "ot/ezra", "Nehemiah": "ot/neh",
+    "Esther": "ot/esth", "Job": "ot/job", "Psalms": "ot/ps", "Proverbs": "ot/prov",
+    "Ecclesiastes": "ot/eccl", "Song of Solomon": "ot/song", "Isaiah": "ot/isa", "Jeremiah": "ot/jer",
+    "Lamentations": "ot/lam", "Ezekiel": "ot/ezek", "Daniel": "ot/dan", "Hosea": "ot/hosea",
+    "Joel": "ot/joel", "Amos": "ot/amos", "Obadiah": "ot/obad", "Jonah": "ot/jonah",
+    "Micah": "ot/micah", "Nahum": "ot/nahum", "Habakkuk": "ot/hab", "Zephaniah": "ot/zeph",
+    "Haggai": "ot/hag", "Zechariah": "ot/zech", "Malachi": "ot/mal",
+    "Matthew": "nt/matt", "Mark": "nt/mark", "Luke": "nt/luke", "John": "nt/john", "Acts": "nt/acts",
+    "Romans": "nt/rom", "1 Corinthians": "nt/1-cor", "2 Corinthians": "nt/2-cor", "Galatians": "nt/gal",
+    "Ephesians": "nt/eph", "Philippians": "nt/philip", "Colossians": "nt/col",
+    "1 Thessalonians": "nt/1-thes", "2 Thessalonians": "nt/2-thes", "1 Timothy": "nt/1-tim",
+    "2 Timothy": "nt/2-tim", "Titus": "nt/titus", "Philemon": "nt/philem", "Hebrews": "nt/heb",
+    "James": "nt/james", "1 Peter": "nt/1-pet", "2 Peter": "nt/2-pet", "1 John": "nt/1-jn",
+    "2 John": "nt/2-jn", "3 John": "nt/3-jn", "Jude": "nt/jude", "Revelation": "nt/rev",
+};
+
 export const OPEN_IN_SITES: OpenInSite[] = [
     {
         id: "biblegateway",
@@ -109,6 +130,26 @@ export const OPEN_IN_SITES: OpenInSite[] = [
                 url: `https://www.bible.com/bible/${id}/${reference}.${code}`,
                 version,
             };
+        },
+    },
+    {
+        id: "gospellibrary",
+        name: "Gospel Library",
+        // Gospel Library only has the KJV
+        getLink: (range) => {
+            const book = GOSPEL_LIBRARY_BOOKS[range.book];
+            let url = `https://www.churchofjesuschrist.org/study/scriptures/${book}/${range.startChapter}?lang=eng`;
+            // Highlight and scroll to the verses (paragraph IDs are "p<verse>")
+            if (range.startVerse != null) {
+                const endVerse = range.endChapter === range.startChapter && range.endVerse != null
+                    ? range.endVerse
+                    : range.startVerse;
+                const id = endVerse !== range.startVerse
+                    ? `p${range.startVerse}-p${endVerse}`
+                    : `p${range.startVerse}`;
+                url += `&id=${id}#p${range.startVerse}`;
+            }
+            return { url, version: "KJV" };
         },
     },
 ];
