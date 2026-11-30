@@ -1,11 +1,15 @@
 ---
 import type { Verse } from '@utils/getScriptureText';
+import { DEFAULT_TRANSLATION, TRANSLATIONS, getAttributionUrl, type TranslationId } from '@utils/translations';
 
 export type Props = {
     verses: Verse[],
+    translation?: TranslationId,
 }
 
-const { verses } = Astro.props;
+const { verses, translation = DEFAULT_TRANSLATION } = Astro.props;
+const attributionUrl = getAttributionUrl(translation);
+const abbreviation = TRANSLATIONS.find((t) => t.id === translation)?.abbreviation;
 ---
 
 <blockquote>
@@ -19,6 +23,9 @@ const { verses } = Astro.props;
             </li>
         ))}
     </ol>
+    {attributionUrl && (
+        <p class="attribution">(<a href={attributionUrl}>{abbreviation}</a>)</p>
+    )}
 </blockquote>
 <style lang="scss">
     .passage > :not(:first-child) {
@@ -26,5 +33,10 @@ const { verses } = Astro.props;
     }
     blockquote li:first-child {
         margin-top: 0;
+    }
+    .attribution {
+        margin-top: 0.5em;
+        text-align: end;
+        font-size: var(--step--1);
     }
 </style>

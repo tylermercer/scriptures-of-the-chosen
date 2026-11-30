@@ -45,7 +45,7 @@ const passages = new Map(references.map((r) => [r.data.passage, r.data.text[tran
 {
     [...passages].map(([passage, verses]) => (
         <div data-passage-id={getPassageId(passage)}>
-            <Passage verses={verses} />
+            <Passage verses={verses} translation={translation} />
         </div>
     ))
 }
