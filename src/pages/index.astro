@@ -45,7 +45,11 @@ type Season = CollectionEntry<"seasons">;
 <Base title={title + " | " + tagline}>
 	<NavigationBar />
 	<main class="u-guttered">
-		<h1 style={fitHeading(title)}>{title}</h1>
+		<h1 style={fitHeading(title)}>
+			{title.split(/(\bof\b)/).map((part: string) =>
+				part === "of" ? <span class="lowercase-of">of</span> : part
+			)}
+		</h1>
 		<Content />
 		<div class="cta-row">
 			<a href="#seasons" class="button teal">Explore by Episode</a>
@@ -83,6 +87,11 @@ type Season = CollectionEntry<"seasons">;
 </Base>
 
 <style lang="scss">
+	.lowercase-of {
+		text-transform: none;
+		font-style: italic;
+	}
+
 	.cta-row {
 		display: flex;
 		flex-wrap: wrap;
