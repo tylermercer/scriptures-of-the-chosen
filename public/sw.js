@@ -40,7 +40,12 @@ self.addEventListener("fetch", (event) => {
 	if (url.origin !== self.location.origin) return;
 	if (BYPASS_PATHS.some((p) => url.pathname.startsWith(p))) return;
 
-	if (request.mode === "navigate" || request.destination === "document") {
+	if (
+		request.mode === "navigate" ||
+		request.destination === "document" ||
+		// Translation fragments, fetched by pages
+		url.pathname.startsWith("/fragments/")
+	) {
 		event.respondWith(networkFirst(event, request));
 	} else if (
 		ASSET_DESTINATIONS.has(request.destination) ||

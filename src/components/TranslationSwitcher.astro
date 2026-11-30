@@ -1,0 +1,201 @@
+---
+import { Icon } from "astro-icon/components";
+import { DEFAULT_TRANSLATION, TRANSLATION_IDS, type TranslationId } from "@utils/translations";
+import { getCollection, getEntry } from "astro:content";
+
+const translations = (await getCollection("translations")).sort(
+    (a, b) => TRANSLATION_IDS.indexOf(a.id as TranslationId) - TRANSLATION_IDS.indexOf(b.id as TranslationId),
+);
+const defaultTranslation = await getEntry("translations", DEFAULT_TRANSLATION);
+---
+
+<div class="translation-switcher">
+    <button
+        id="open-translations"
+        class="translation-button"
+        aria-haspopup="dialog"
+        aria-label={`Translation: ${defaultTranslation?.data.name}`}
+    >
+        <Icon name="fluent:book-open-16-regular" />
+        <span id="current-translation">{defaultTranslation?.data.abbreviation}</span>
+    </button>
+</div>
+
+<dialog id="translation-dialog" class="translation-modal" aria-labelledby="translation-dialog-heading">
+    <div class="modal-content">
+        <button id="close-translations" class="close-button" aria-label="Close">
+            <Icon name="fluent:dismiss-16-regular" />
+        </button>
+        <h2 id="translation-dialog-heading">Translation</h2>
+        <fieldset class="options-list">
+            <legend class="u-visually-hidden">Bible translation</legend>
+            {
+                translations.map((t) => (
+                    <label class="option-item">
+                        <input
+                            type="radio"
+                            name="translation"
+                            value={t.id}
+                            data-name={t.data.name}
+                            data-abbreviation={t.data.abbreviation}
+                            checked={t.id === DEFAULT_TRANSLATION}
+                        />
+                        <span class="option-label">
+                            {t.data.name}
+                            <span class="abbreviation">{t.data.abbreviation}</span>
+                        </span>
+                    </label>
+                ))
+            }
+        </fieldset>
+    </div>
+</dialog>
+
+<style lang="scss">
+    .translation-button {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.4em 0.8em;
+        border-radius: 0.4em;
+        background-color: var(--gray-800);
+        color: var(--gray-50);
+        border: 1px solid var(--gray-600);
+        cursor: pointer;
+        font-size: var(--step--1);
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: var(--gray-700);
+        }
+
+        & > :global(svg) {
+            font-size: 1.2em;
+        }
+    }
+
+    .translation-modal {
+        padding: 0;
+        border: none;
+        border-radius: 0.8em;
+        background-color: var(--gray-900);
+        color: var(--gray-50);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        max-width: 400px;
+        width: 90%;
+
+        &::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            padding: var(--space-l);
+            position: relative;
+            text-align: center;
+
+            h2 {
+                margin-top: 0;
+            }
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            margin: var(--space-m) 0 0;
+            padding: 0;
+            border: none;
+            text-align: left;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-s);
+            padding: var(--space-xs) var(--space-s);
+            border-radius: 0.4em;
+            cursor: pointer;
+            font-size: var(--step-0);
+
+            &:hover {
+                background-color: var(--gray-800);
+            }
+
+            &:has(input:checked) {
+                background-color: var(--gray-800);
+            }
+
+            input {
+                accent-color: var(--primary-600);
+                margin: 0;
+            }
+        }
+
+        .option-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-grow: 1;
+            gap: var(--space-s);
+        }
+
+        .abbreviation {
+            font-size: var(--step--1);
+            color: var(--gray-300);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+
+            &:hover {
+                color: var(--gray-100);
+            }
+        }
+    }
+</style>
+
+<script>
+    import { $translation } from "../stores/translation";
+    import { isTranslationId } from "../utils/translations";
+
+    const dialog = document.getElementById("translation-dialog") as HTMLDialogElement | null;
+    const openButton = document.getElementById("open-translations");
+    const closeButton = document.getElementById("close-translations");
+    const currentLabel = document.getElementById("current-translation");
+    const radios = Array.from(
+        document.querySelectorAll<HTMLInputElement>('#translation-dialog input[name="translation"]'),
+    );
+
+    openButton?.addEventListener("click", () => dialog?.showModal());
+    closeButton?.addEventListener("click", () => dialog?.close());
+    // Close when clicking the backdrop
+    dialog?.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+    });
+
+    for (const radio of radios) {
+        radio.addEventListener("change", () => {
+            if (radio.checked && isTranslationId(radio.value)) {
+                $translation.set(radio.value);
+                dialog?.close();
+            }
+        });
+    }
+
+    $translation.subscribe((translation) => {
+        const selected = radios.find((r) => r.value === translation);
+        if (!selected) return;
+        selected.checked = true;
+        if (currentLabel) currentLabel.textContent = selected.dataset.abbreviation ?? "";
+        openButton?.setAttribute("aria-label", `Translation: ${selected.dataset.name}`);
+    });
+</script>

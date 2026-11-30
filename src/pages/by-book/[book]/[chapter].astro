@@ -5,8 +5,8 @@ import Base from "@layouts/Base.astro";
 import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import slugify from "@utils/slugify";
-import Passage from "@components/Passage.astro";
-import { DEFAULT_TRANSLATION } from "@utils/translations";
+import DynamicPassage from "@components/DynamicPassage.astro";
+import TranslationSwitcher from "@components/TranslationSwitcher.astro";
 import ReferenceFilters from "@components/ReferenceFilters.astro";
 import { parseTime } from "@utils/parseTime";
 
@@ -57,7 +57,10 @@ type Reference = CollectionEntry<"references">;
         </nav>
         <div class="header-with-filters">
             <h1>{book} {chapter}</h1>
-            <ReferenceFilters />
+            <div class="header-actions">
+                <TranslationSwitcher />
+                <ReferenceFilters />
+            </div>
         </div>
 
         <ol class="references-list">
@@ -77,7 +80,7 @@ type Reference = CollectionEntry<"references">;
                                     </p>
                                 )}
                                 <p>{ref.data.notes}</p>
-                                <Passage verses={ref.data.text[DEFAULT_TRANSLATION]} />
+                                <DynamicPassage reference={ref} />
                             </div>
                         </li>
                     )
@@ -99,6 +102,12 @@ type Reference = CollectionEntry<"references">;
 
         h1 {
             margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-s);
         }
 
         :global(.reference-filters) {

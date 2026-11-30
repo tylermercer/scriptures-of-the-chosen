@@ -1,8 +1,8 @@
 ---
-import Passage from "@components/Passage.astro";
-import { DEFAULT_TRANSLATION } from "@utils/translations";
+import DynamicPassage from "@components/DynamicPassage.astro";
 import ReferenceFilters from "@components/ReferenceFilters.astro";
 import ReferencesSummary from "@components/ReferencesSummary.astro";
+import TranslationSwitcher from "@components/TranslationSwitcher.astro";
 import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import NextAndPrevLinks from "@components/sections/NextAndPrevLinks.astro";
@@ -97,6 +97,7 @@ type Reference = CollectionEntry<"references">;
         <div class="scriptures-header">
             <h2>Scriptures</h2>
             <div class="header-actions">
+                <TranslationSwitcher />
                 <ReferenceFilters />
                 <button id="start-reveal-mode" class="reveal-button">
                     <Icon name="fluent:eye-tracking-16-filled" class="reveal-icon" />
@@ -127,7 +128,7 @@ type Reference = CollectionEntry<"references">;
                                 {ref.data.timeRange && <> &bull; {ref.data.timeRange}</>}
                             </div>
                             <p>{ref.data.notes}</p>
-                            <Passage verses={ref.data.text[DEFAULT_TRANSLATION]} />
+                            <DynamicPassage reference={ref} />
                         </div>
                     </li>
                 ))
@@ -146,7 +147,7 @@ type Reference = CollectionEntry<"references">;
                                     {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
                                 </div>
                                 <p>{ref.data.notes}</p>
-                                <Passage verses={ref.data.text[DEFAULT_TRANSLATION]} />
+                                <DynamicPassage reference={ref} />
                             </li>
                         ))}
                     </ol>
