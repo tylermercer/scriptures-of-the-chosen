@@ -3,8 +3,9 @@ import {
   minimal2023Preset as preset,
 } from '@vite-pwa/assets-generator/config';
 
-// Matches the logo's tile color so padded icons blend into it.
-const background = '#000000';
+// The dark theme's page background (--gray-950), which is also the logo's tile color, so padded
+// icons blend into it.
+const background = '#1a1a1a';
 
 export default defineConfig({
   headLinkOptions: {
