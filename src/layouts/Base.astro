@@ -6,6 +6,7 @@ import "@styles/layouts.scss";
 import "@styles/theme.css";
 import "@styles/utilities.scss";
 import "modern-normalize/modern-normalize.css";
+import { DEFAULT_TRANSLATION } from "@utils/translations";
 
 export type Props = {
 	title: string;
@@ -14,10 +15,24 @@ export type Props = {
 const { title } = Astro.props;
 
 const commitShortHash = import.meta.env.COMMIT_SHORT_HASH;
+
+// Must match TRANSLATION_STORAGE_KEY in src/stores/translation.ts
+const translationStorageKey = "translation";
 ---
 
 <html lang="en">
 	<head>
+		<script is:inline define:vars={{ translationStorageKey, defaultTranslation: DEFAULT_TRANSLATION }}>
+			// Runs before first paint: if the user prefers a translation other
+			// than the one rendered into the page, hide passages until
+			// DynamicPassage swaps the preferred translation in.
+			try {
+				const saved = localStorage.getItem(translationStorageKey);
+				if (saved && saved !== defaultTranslation) {
+					document.documentElement.setAttribute("data-translation-loading", "");
+				}
+			} catch {}
+		</script>
 		<script
 			is:inline
 			src="https://challenges.cloudflare.com/turnstile/v0/api.js"

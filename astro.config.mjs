@@ -24,7 +24,14 @@ export default defineConfig({
     imageService: 'compile',
   }),
   site: "https://scripturesofthechosen.tylermercer.net",
-  integrations: [sitemap(), icon(), metaTags()],
+  integrations: [
+    sitemap({
+      // Translation fragments are fetched by pages, not visited directly
+      filter: (page) => !new URL(page).pathname.startsWith('/fragments/'),
+    }),
+    icon(),
+    metaTags(),
+  ],
   scopedStyleStrategy: 'class',
   vite: {
     server: {

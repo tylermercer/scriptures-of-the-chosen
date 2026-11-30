@@ -1,0 +1,184 @@
+---
+/**
+ * A Passage rendered in the default translation, which swaps in the user's
+ * preferred translation (fetched as an HTML fragment) on the client.
+ */
+import Passage from "./Passage.astro";
+import getPassageId from "@utils/getPassageId";
+import { DEFAULT_TRANSLATION } from "@utils/translations";
+import type { CollectionEntry } from "astro:content";
+
+export type Props = {
+    reference: CollectionEntry<"references">;
+};
+
+const { reference } = Astro.props;
+
+// Fragments are rendered per episode, at /fragments/[translation]/[season]/[episode]/
+const fragment = reference.data.episode.id.replace(":", "/");
+---
+
+<div
+    class="dynamic-passage"
+    data-passage-id={getPassageId(reference.data.passage)}
+    data-fragment={fragment}
+    data-translation={DEFAULT_TRANSLATION}
+>
+    <Passage verses={reference.data.text[DEFAULT_TRANSLATION]} />
+</div>
+
+<style is:global lang="scss">
+    // While another translation loads, hide the default translation's text
+    // behind a placeholder. Base.astro sets this attribute before first paint
+    // when the user has a non-default translation saved, so the default text
+    // never flashes.
+    html[data-translation-loading] .dynamic-passage {
+        position: relative;
+
+        & > * {
+            visibility: hidden;
+            // If loading never finishes (e.g. the script fails), fall back
+            // to showing the default text.
+            animation: dynamic-passage-fallback 0s 8s forwards;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 0.4em;
+            background: linear-gradient(
+                90deg,
+                var(--gray-850),
+                var(--gray-800),
+                var(--gray-850)
+            );
+            background-size: 200% 100%;
+            animation:
+                dynamic-passage-shimmer 1.5s linear infinite,
+                dynamic-passage-fallback-hide 0s 8s forwards;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: dynamic-passage-fallback-hide 0s 8s forwards;
+            }
+        }
+    }
+
+    @keyframes dynamic-passage-shimmer {
+        from {
+            background-position: 100% 0;
+        }
+        to {
+            background-position: -100% 0;
+        }
+    }
+
+    @keyframes dynamic-passage-fallback {
+        to {
+            visibility: visible;
+        }
+    }
+
+    @keyframes dynamic-passage-fallback-hide {
+        to {
+            visibility: hidden;
+        }
+    }
+</style>
+
+<script>
+    import { computed } from "nanostores";
+    import { createFragmentStore } from "../stores/fragments";
+    import { $translation } from "../stores/translation";
+    import { DEFAULT_TRANSLATION } from "../utils/translations";
+
+    const LOADING_ATTRIBUTE = "data-translation-loading";
+
+    const passages = Array.from(
+        document.querySelectorAll<HTMLElement>(".dynamic-passage"),
+    );
+    const defaultContent = new Map(passages.map((p) => [p, p.innerHTML]));
+
+    const passagesByFragment = new Map<string, HTMLElement[]>();
+    for (const passage of passages) {
+        const fragment = passage.dataset.fragment;
+        if (!fragment) continue;
+        passagesByFragment.set(fragment, [
+            ...(passagesByFragment.get(fragment) ?? []),
+            passage,
+        ]);
+    }
+
+    // The default translation is rendered into the page, so only fetch
+    // fragments for other translations (a null key disables fetching).
+    const $fragmentTranslation = computed($translation, (t) =>
+        t === DEFAULT_TRANSLATION ? null : t,
+    );
+
+    const loadingFragments = new Set<string>();
+
+    function setLoading(fragment: string, isLoading: boolean) {
+        if (isLoading) {
+            loadingFragments.add(fragment);
+        } else {
+            loadingFragments.delete(fragment);
+        }
+        document.documentElement.toggleAttribute(
+            LOADING_ATTRIBUTE,
+            loadingFragments.size > 0,
+        );
+    }
+
+    function showDefault(elements: HTMLElement[]) {
+        for (const el of elements) {
+            el.innerHTML = defaultContent.get(el) ?? el.innerHTML;
+            el.dataset.translation = DEFAULT_TRANSLATION;
+        }
+    }
+
+    function showFragment(elements: HTMLElement[], html: string, translation: string) {
+        const template = document.createElement("template");
+        template.innerHTML = html;
+        for (const el of elements) {
+            const id = el.dataset.passageId ?? "";
+            const match = template.content.querySelector(
+                `[data-passage-id="${CSS.escape(id)}"]`,
+            );
+            if (match) {
+                el.innerHTML = match.innerHTML;
+                el.dataset.translation = translation;
+            } else {
+                showDefault([el]);
+            }
+        }
+    }
+
+    if (passagesByFragment.size === 0) {
+        document.documentElement.removeAttribute(LOADING_ATTRIBUTE);
+    }
+
+    for (const [fragment, elements] of passagesByFragment) {
+        const $fragment = createFragmentStore<string>([
+            "/fragments/",
+            $fragmentTranslation,
+            `/${fragment}/`,
+        ]);
+
+        $fragment.subscribe(({ data, loading, error }) => {
+            const translation = $translation.get();
+            if (translation === DEFAULT_TRANSLATION) {
+                showDefault(elements);
+                setLoading(fragment, false);
+            } else if (loading) {
+                setLoading(fragment, true);
+            } else if (error) {
+                console.error(`Failed to load ${translation} text`, error);
+                showDefault(elements);
+                setLoading(fragment, false);
+            } else if (data !== undefined) {
+                showFragment(elements, data, translation);
+                setLoading(fragment, false);
+            }
+        });
+    }
+</script>

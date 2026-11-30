@@ -1,0 +1,51 @@
+---
+/**
+ * The text of every passage referenced in an episode, in one translation.
+ * DynamicPassage fetches these to swap in the user's preferred translation.
+ */
+import Passage from "@components/Passage.astro";
+import getPassageId from "@utils/getPassageId";
+import { DEFAULT_TRANSLATION, TRANSLATION_IDS, type TranslationId } from "@utils/translations";
+import type { GetStaticPaths } from "astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+
+export const partial = true;
+
+export const getStaticPaths = (async () => {
+    const episodes = await getCollection("episodes");
+    const references = await getCollection("references");
+
+    // The default translation is already rendered into every page
+    return TRANSLATION_IDS.filter((t) => t !== DEFAULT_TRANSLATION).flatMap((translation) =>
+        episodes.map((episode) => ({
+            params: {
+                translation,
+                season: episode.data.season.id,
+                episode: episode.data.episode,
+            },
+            props: {
+                translation,
+                references: references.filter((r) => r.data.episode.id === episode.id),
+            },
+        })),
+    );
+}) satisfies GetStaticPaths;
+
+export type Props = {
+    translation: TranslationId;
+    references: CollectionEntry<"references">[];
+};
+
+const { translation, references } = Astro.props;
+
+// An episode can reference the same passage more than once
+const passages = new Map(references.map((r) => [r.data.passage, r.data.text[translation]]));
+---
+
+{
+    [...passages].map(([passage, verses]) => (
+        <div data-passage-id={getPassageId(passage)}>
+            <Passage verses={verses} />
+        </div>
+    ))
+}
