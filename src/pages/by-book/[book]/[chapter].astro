@@ -11,6 +11,7 @@ import OpenInDialog from "@components/OpenInDialog.astro";
 import TranslationSwitcher from "@components/TranslationSwitcher.astro";
 import ReferenceFilters from "@components/ReferenceFilters.astro";
 import { parseTime } from "@utils/parseTime";
+import standardizeScripture from "@utils/standardizeScripture";
 
 export const getStaticPaths = (async () => {
     const allReferences = await getCollection("references");
@@ -72,7 +73,7 @@ type Reference = CollectionEntry<"references">;
                     return (
                         <li class="reference-item" data-type={ref.data.type}>
                             <div class="reference-content">
-                                <h3>{ref.data.passage}</h3>
+                                <h3>{standardizeScripture(ref.data.passage)}</h3>
                                 {episode && (
                                     <p class="episode-link">
                                         {ref.data.type === "context" ? "Referenced" : ref.data.type.charAt(0).toUpperCase() + ref.data.type.slice(1)} in: <a href={`/${episode.data.season.id}/${episode.data.episode}#${ref.id}`}>
@@ -83,7 +84,7 @@ type Reference = CollectionEntry<"references">;
                                 )}
                                 <p>{ref.data.notes}</p>
                                 <DynamicPassage reference={ref} />
-                                <OpenInButton passage={ref.data.passage} />
+                                <OpenInButton passage={standardizeScripture(ref.data.passage)} />
                             </div>
                         </li>
                     )

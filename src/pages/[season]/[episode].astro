@@ -10,6 +10,7 @@ import NavigationBar from "@components/sections/NavigationBar.astro";
 import NextAndPrevLinks from "@components/sections/NextAndPrevLinks.astro";
 import Base from "@layouts/Base.astro";
 import { parseTime } from "@utils/parseTime";
+import standardizeScripture from "@utils/standardizeScripture";
 import toWithNextAndPrev, {
     type WithNextAndPrev,
 } from "@utils/toWithNextAndPrev";
@@ -124,14 +125,14 @@ type Reference = CollectionEntry<"references">;
                             Coming up in <span class="reveal-countdown"></span>
                         </div>
                         <div class="reference-content">
-                            <h3>{ref.data.passage}</h3>
+                            <h3>{standardizeScripture(ref.data.passage)}</h3>
                             <div class="reference-subheader">
                                 {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
                                 {ref.data.timeRange && <> &bull; {ref.data.timeRange}</>}
                             </div>
                             <p>{ref.data.notes}</p>
                             <DynamicPassage reference={ref} />
-                            <OpenInButton passage={ref.data.passage} />
+                            <OpenInButton passage={standardizeScripture(ref.data.passage)} />
                         </div>
                     </li>
                 ))
@@ -145,13 +146,13 @@ type Reference = CollectionEntry<"references">;
                     <ol>
                         {contextReferences.map((ref: Reference) => (
                             <li id={ref.id} data-type={ref.data.type}>
-                                <h3>{ref.data.passage}</h3>
+                                <h3>{standardizeScripture(ref.data.passage)}</h3>
                                 <div class="reference-subheader">
                                     {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
                                 </div>
                                 <p>{ref.data.notes}</p>
                                 <DynamicPassage reference={ref} />
-                                <OpenInButton passage={ref.data.passage} />
+                                <OpenInButton passage={standardizeScripture(ref.data.passage)} />
                             </li>
                         ))}
                     </ol>
