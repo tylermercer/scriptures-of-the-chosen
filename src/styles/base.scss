@@ -43,8 +43,20 @@ a {
 }
 
 h1 {
-    font-size: var(--step-5);
+    /* --step-5 bottoms out at 55px, which is too big for a phone. Below about
+       480px, scale with the viewport instead (staying clearly bigger than h2).
+       Headings given --longest-word by fitHeading (src/utils) also shrink
+       until that word fits the guttered column (with a little slack for
+       kerning), so long words like
+       "Deuteronomy" don't widen the page. */
+    font-size: min(
+        var(--step-5),
+        12.5vw,
+        calc(0.96 * (100vw - 2 * var(--space-m)) / var(--longest-word, 0.01))
+    );
     line-height: var(--lh-5);
+    /* In case a word still doesn't fit, break it rather than overflow. */
+    overflow-wrap: break-word;
 }
 
 h2 {

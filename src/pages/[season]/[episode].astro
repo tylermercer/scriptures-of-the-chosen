@@ -1,4 +1,5 @@
 ---
+import fitHeading from "@utils/fitHeading";
 import DynamicPassage from "@components/DynamicPassage.astro";
 import OpenInButton from "@components/OpenInButton.astro";
 import OpenInDialog from "@components/OpenInDialog.astro";
@@ -79,7 +80,7 @@ type Reference = CollectionEntry<"references">;
                 <li><a href={`/${seasonId}`}>{seasonId.toUpperCase()}</a><span aria-hidden="true">:</span></li><li><a href="#" aria-current="page">{entry.data.episode.toUpperCase()}</a></li>
             </ol>
         </nav>
-        <h1>{entry.data.title}</h1>
+        <h1 style={fitHeading(entry.data.title)}>{entry.data.title}</h1>
         {
             entry.data.description && (
                 <p>&ldquo;{entry.data.description}&rdquo;</p>
