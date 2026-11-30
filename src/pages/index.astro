@@ -96,16 +96,17 @@ type Season = CollectionEntry<"seasons">;
 			text-align: center;
 			white-space: nowrap;
 			transition: background-color ease 200ms, transform ease 200ms;
-			box-shadow: 0px 4px 4px black;
+			box-shadow: 0px 4px 4px var(--shadow-color);
 			color: var(--gray-50);
 
 			&:hover,
 			&:focus {
 				transform: translateY(-2px);
-				box-shadow: 0px 6px 6px black;
+				box-shadow: 0px 6px 6px var(--shadow-color);
 			}
 
 			&.teal {
+				color: var(--white);
 				background-color: var(--primary-700);
 				&:hover, &:focus {
 					background-color: var(--primary-600);

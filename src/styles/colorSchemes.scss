@@ -1,0 +1,53 @@
+// The palette in theme.css is the dark theme. The light theme reuses the same
+// names with the gray ramp flipped (so --gray-950 is still the page background
+// and --gray-50 is still body text) and the teals used as text darkened enough
+// to read on a light background. Teals used as backgrounds behind white text
+// (--primary-600 and up) are the same in both themes.
+//
+// Which theme applies: an explicit choice from ThemeToggle (data-theme on
+// <html>), otherwise the system preference.
+
+@mixin light-colors {
+    color-scheme: light;
+
+    --gray-950: hsl(0, 0%, 99%);
+    --gray-900: hsl(0, 0%, 96%);
+    --gray-850: hsl(0, 0%, 95%);
+    --gray-800: hsl(0, 0%, 93%);
+    --gray-700: hsl(0, 0%, 87%);
+    --gray-600: hsl(0, 0%, 76%);
+    --gray-500: hsl(0, 0%, 42%);
+    --gray-400: hsl(0, 0%, 38%);
+    --gray-300: hsl(0, 0%, 32%);
+    --gray-200: hsl(0, 0%, 22%);
+    --gray-100: hsl(0, 0%, 14%);
+    --gray-50: hsl(0, 0%, 9%);
+
+    --primary-100: hsl(184, 96%, 14%);
+    --primary-200: hsl(181, 78%, 17%);
+    --primary-300: hsl(180, 86%, 22%);
+    --primary-400: hsl(180, 90%, 23%);
+    --primary-500: hsl(181, 78%, 20%);
+
+    // For text that's white in the dark theme but sits on a gray surface, not
+    // on a teal fill, so it has to turn dark in the light theme.
+    --text-strong: hsl(0, 0%, 0%);
+
+    --shadow-color: hsl(0, 0%, 0%, 0.25);
+}
+
+:root {
+    color-scheme: dark;
+    --text-strong: var(--white);
+    --shadow-color: var(--black);
+}
+
+:root[data-theme="light"] {
+    @include light-colors;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+        @include light-colors;
+    }
+}

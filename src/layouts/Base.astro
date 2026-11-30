@@ -4,6 +4,7 @@ import "@fontsource-variable/inter";
 import "@styles/base.scss";
 import "@styles/layouts.scss";
 import "@styles/theme.css";
+import "@styles/colorSchemes.scss";
 import "@styles/utilities.scss";
 import "modern-normalize/modern-normalize.css";
 import { DEFAULT_TRANSLATION } from "@utils/translations";
@@ -18,6 +19,12 @@ const commitShortHash = import.meta.env.COMMIT_SHORT_HASH;
 
 // Must match TRANSLATION_STORAGE_KEY in src/stores/translation.ts
 const translationStorageKey = "translation";
+
+// Must match THEME_KEY in src/components/ThemeToggle.astro
+const themeStorageKey = "theme";
+
+// --gray-950 (the page background) in each theme: theme.css and colorSchemes.scss.
+const themeColors = { light: "#fcfcfc", dark: "#1a1a1a" };
 ---
 
 <html lang="en">
@@ -43,7 +50,30 @@ const translationStorageKey = "translation";
 		<link rel="icon" href="/logo.svg" sizes="any" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
 		<link rel="manifest" href="/manifest.json" />
-		<meta name="theme-color" content="#1a1a1a">
+		<!--
+			Browser chrome matches the page background in each theme. The media
+			queries follow the system setting; when there's a theme override, the
+			script below and ThemeToggle (via syncThemeColorMeta) point both tags
+			at the chosen theme's color.
+		-->
+		<meta name="theme-color" content={themeColors.light} media="(prefers-color-scheme: light)"
+			data-scheme="light" data-theme-color-light={themeColors.light} data-theme-color-dark={themeColors.dark} />
+		<meta name="theme-color" content={themeColors.dark} media="(prefers-color-scheme: dark)"
+			data-scheme="dark" data-theme-color-light={themeColors.light} data-theme-color-dark={themeColors.dark} />
+		<script is:inline define:vars={{ themeStorageKey }}>
+			// Runs before first paint, so a stored theme override doesn't flash
+			// the system theme first. ThemeToggle stores the override.
+			try {
+				const stored = localStorage.getItem(themeStorageKey);
+				const theme = stored === "light" || stored === "dark" ? stored : null;
+				if (theme) document.documentElement.setAttribute("data-theme", theme);
+				// Same as syncThemeColorMeta (src/utils), inlined for first paint.
+				document.querySelectorAll('meta[name="theme-color"][data-scheme]').forEach((meta) => {
+					const color = meta.getAttribute("data-theme-color-" + (theme || meta.dataset.scheme));
+					if (color) meta.content = color;
+				});
+			} catch {}
+		</script>
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
