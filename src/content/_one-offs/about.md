@@ -6,6 +6,15 @@ description: An unofficial scripture reference guide for The Chosen
 Scriptures of The Chosen is an unofficial companion resource for the mega-hit show [_The Chosen_](https://thechosen.tv),
 allowing you to easily view the scripture passages referenced in the show.
 
+## Installing the app
+
+You can install Scriptures of The Chosen on your phone, tablet, or computer, so it opens like a regular app, right from your home screen. There's no app store involved, and it doesn't take up much space.
+
+- **iPhone or iPad (Safari):** Tap the Share button (the square with an arrow pointing up), then tap **Add to Home Screen**.
+- **Android (Chrome):** Tap the menu button (the three dots in the top-right corner), then tap **Add to Home screen** or **Install app**.
+- **Computer (Chrome or Edge):** Click the install icon at the right end of the address bar, or open the browser menu and choose **Install Scriptures of the Chosen** (in Edge, it's under **Apps**).
+- **Mac (Safari):** Choose **File** &rarr; **Add to Dock**.
+
 ## Who made this, and why?
 
 Hi! I'm [Tyler Mercer](https://tylermercer.net), a Chosen fan, Jesus-follower, husband, and dad. Oh, and I daylight as a software engineer. 👨‍💻
