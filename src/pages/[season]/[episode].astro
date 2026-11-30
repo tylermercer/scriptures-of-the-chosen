@@ -1,5 +1,7 @@
 ---
 import DynamicPassage from "@components/DynamicPassage.astro";
+import OpenInButton from "@components/OpenInButton.astro";
+import OpenInDialog from "@components/OpenInDialog.astro";
 import ReferenceFilters from "@components/ReferenceFilters.astro";
 import ReferencesSummary from "@components/ReferencesSummary.astro";
 import TranslationSwitcher from "@components/TranslationSwitcher.astro";
@@ -129,6 +131,7 @@ type Reference = CollectionEntry<"references">;
                             </div>
                             <p>{ref.data.notes}</p>
                             <DynamicPassage reference={ref} />
+                            <OpenInButton passage={ref.data.passage} />
                         </div>
                     </li>
                 ))
@@ -148,6 +151,7 @@ type Reference = CollectionEntry<"references">;
                                 </div>
                                 <p>{ref.data.notes}</p>
                                 <DynamicPassage reference={ref} />
+                                <OpenInButton passage={ref.data.passage} />
                             </li>
                         ))}
                     </ol>
@@ -157,6 +161,7 @@ type Reference = CollectionEntry<"references">;
 
     </main>
     <Footer />
+    <OpenInDialog />
 
     <dialog id="instructions-dialog" class="instructions-modal">
         <div class="modal-content">
