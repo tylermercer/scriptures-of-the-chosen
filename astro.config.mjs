@@ -3,7 +3,19 @@ import sitemap from "@astrojs/sitemap";
 import icon from 'astro-icon';
 import metaTags from "astro-meta-tags";
 import { defineConfig } from 'astro/config';
+import { execSync } from 'node:child_process';
 import rawFonts from './src/plugins/vite/rawFonts.js';
+
+const getCommitHash = () => {
+  if (process.env.COMMIT_HASH) return process.env.COMMIT_HASH;
+  try {
+    return execSync('git rev-parse HEAD').toString().trim();
+  } catch {
+    return 'unknown';
+  }
+};
+
+const commitShortHash = getCommitHash().slice(0, 7);
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,5 +31,8 @@ export default defineConfig({
       hostname: 'sotc.localhost'
     },
     plugins: [rawFonts(['.woff'])],
+    define: {
+      'import.meta.env.COMMIT_SHORT_HASH': JSON.stringify(commitShortHash),
+    },
   }
 });
