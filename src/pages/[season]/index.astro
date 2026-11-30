@@ -55,6 +55,7 @@ for (const e of episodes) {
 <Base title={`${entry.data.title} | Scriptures of The Chosen`}>
     <NavigationBar />
     <main class="u-guttered">
+        <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Season" />
         <h1>{entry.data.title}</h1>
         <h2>Episodes</h2>
         <ol>
@@ -83,7 +84,6 @@ for (const e of episodes) {
                 ))
             }
         </ol>
-        <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Season" />
     </main>
     <Footer />
 </Base>

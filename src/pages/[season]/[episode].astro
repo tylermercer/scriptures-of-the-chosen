@@ -69,6 +69,7 @@ type Reference = CollectionEntry<"references">;
 <Base title={`${entry.data.title} | Scriptures of The Chosen`}>
     <NavigationBar />
     <main class="u-guttered" data-episode-id={entry.id}>
+        <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Episode" />
         <nav aria-label="Breadcrumbs" class="breadcrumbs">
             <ol>
                 <li><a href={`/${seasonId}`}>{seasonId.toUpperCase()}</a><span aria-hidden="true">:</span></li><li><a href="#" aria-current="page">{entry.data.episode.toUpperCase()}</a></li>
@@ -152,7 +153,6 @@ type Reference = CollectionEntry<"references">;
             )
         }
 
-        <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Episode" />
     </main>
     <Footer />
 
@@ -589,7 +589,7 @@ type Reference = CollectionEntry<"references">;
     }
 
     .breadcrumbs {
-        margin-top: -1em;
+        margin-top: 0;
         margin-bottom: 0;
         color: var(--gray-300);
         li {
