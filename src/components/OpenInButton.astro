@@ -1,0 +1,62 @@
+---
+/**
+ * Opens OpenInDialog for a passage. Pages using this must include
+ * OpenInDialog once.
+ */
+import { Icon } from "astro-icon/components";
+import getPassageRange from "@utils/getPassageRange";
+
+export type Props = {
+    passage: string;
+};
+
+const { passage } = Astro.props;
+const range = getPassageRange(passage);
+---
+
+{
+    range && (
+        <div class="open-in">
+            <button
+                type="button"
+                class="open-in-button"
+                aria-haspopup="dialog"
+                data-passage={passage}
+                data-range={JSON.stringify(range)}
+            >
+                Open in&hellip;
+                <Icon name="fluent:open-16-regular" aria-hidden="true" />
+            </button>
+        </div>
+    )
+}
+
+<style lang="scss">
+    .open-in {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: var(--space-xs);
+    }
+
+    .open-in-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
+        padding: 0.2em 0.6em;
+        border-radius: 0.4em;
+        background: none;
+        border: 1px solid var(--gray-700);
+        color: var(--gray-300);
+        cursor: pointer;
+        font-size: var(--step--2);
+        transition:
+            background-color 0.2s,
+            color 0.2s;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--gray-800);
+            color: var(--gray-50);
+        }
+    }
+</style>

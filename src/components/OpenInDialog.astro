@@ -1,0 +1,158 @@
+---
+/**
+ * A dialog listing external sites to open a passage in. Opened by any
+ * OpenInButton on the page.
+ */
+import { Icon } from "astro-icon/components";
+---
+
+<dialog id="open-in-dialog" class="open-in-modal" aria-labelledby="open-in-heading">
+    <div class="modal-content">
+        <button type="button" id="close-open-in" class="close-button" aria-label="Close">
+            <Icon name="fluent:dismiss-16-regular" />
+        </button>
+        <h2 id="open-in-heading">Open in&hellip;</h2>
+        <p id="open-in-passage" class="passage-name"></p>
+        <ul id="open-in-links" class="site-list"></ul>
+    </div>
+</dialog>
+
+<style lang="scss">
+    .open-in-modal {
+        padding: 0;
+        border: none;
+        border-radius: 0.8em;
+        background-color: var(--gray-900);
+        color: var(--gray-50);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        max-width: 400px;
+        width: 90%;
+
+        &::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            padding: var(--space-l);
+            position: relative;
+            text-align: center;
+
+            h2 {
+                margin-top: 0;
+            }
+        }
+
+        .passage-name {
+            margin: var(--space-xs) 0 0;
+            color: var(--gray-300);
+        }
+
+        .site-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            margin: var(--space-m) 0 0;
+            padding: 0;
+            list-style: none;
+            text-align: left;
+
+            :global(li) {
+                margin: 0;
+            }
+
+            :global(a) {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: var(--space-s);
+                padding: var(--space-xs) var(--space-s);
+                border-radius: 0.4em;
+                background-color: var(--gray-850);
+                color: var(--gray-50);
+                text-decoration: none;
+                transition: background-color 0.2s;
+
+                &:hover,
+                &:focus-visible {
+                    background-color: var(--gray-800);
+                }
+            }
+
+            :global(.version) {
+                font-size: var(--step--1);
+                color: var(--gray-300);
+            }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+
+            &:hover {
+                color: var(--gray-100);
+            }
+        }
+    }
+</style>
+
+<script>
+    import { $translation } from "../stores/translation";
+    import { OPEN_IN_SITES, type PassageRange } from "../utils/openInSites";
+
+    const dialog = document.getElementById("open-in-dialog") as HTMLDialogElement | null;
+    const closeButton = document.getElementById("close-open-in");
+    const passageName = document.getElementById("open-in-passage");
+    const linkList = document.getElementById("open-in-links");
+
+    function open(passage: string, range: PassageRange) {
+        if (!dialog || !linkList) return;
+        if (passageName) passageName.textContent = passage;
+
+        const translation = $translation.get();
+        linkList.replaceChildren(
+            ...OPEN_IN_SITES.map((site) => {
+                const { url, version } = site.getLink(range, translation);
+
+                const name = document.createElement("span");
+                name.textContent = site.name;
+                const versionLabel = document.createElement("span");
+                versionLabel.className = "version";
+                versionLabel.textContent = version;
+
+                const link = document.createElement("a");
+                link.href = url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.append(name, versionLabel);
+                link.addEventListener("click", () => dialog.close());
+
+                const item = document.createElement("li");
+                item.append(link);
+                return item;
+            }),
+        );
+
+        dialog.showModal();
+    }
+
+    document.addEventListener("click", (e) => {
+        const button = (e.target as Element | null)?.closest<HTMLElement>(".open-in-button");
+        if (!button) return;
+        const { passage, range } = button.dataset;
+        if (!passage || !range) return;
+        open(passage, JSON.parse(range) as PassageRange);
+    });
+
+    closeButton?.addEventListener("click", () => dialog?.close());
+    dialog?.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+    });
+</script>
