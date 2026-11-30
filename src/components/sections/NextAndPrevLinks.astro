@@ -1,4 +1,6 @@
 ---
+import { Icon } from "astro-icon/components";
+
 export type Props = {
     next?: { label: string; url: string } | undefined;
     prev?: { label: string; url: string } | undefined;
@@ -8,14 +10,67 @@ export type Props = {
 const { next, prev, itemLabel } = Astro.props;
 ---
 
-<nav aria-label={`Next and Previous ${itemLabel}`}>
-    {prev && <a href={prev.url}>Previous: {prev.label}</a>}
-    {(prev && next) && <> &middot; </>}
-    {next && <a href={next.url}>Next: {next.label}</a>}
-</nav>
+{
+    (prev || next) && (
+        <nav aria-label={`Next and Previous ${itemLabel}`} class="next-prev">
+            {prev ? (
+                <a href={prev.url} rel="prev" class="prev">
+                    <Icon name="fluent:arrow-left-16-regular" aria-hidden="true" />
+                    <span class="u-visually-hidden">Previous {itemLabel}: </span>
+                    <span class="label">{prev.label}</span>
+                </a>
+            ) : (
+                <span />
+            )}
+            {next && (
+                <a href={next.url} rel="next" class="next">
+                    <span class="u-visually-hidden">Next {itemLabel}: </span>
+                    <span class="label">{next.label}</span>
+                    <Icon name="fluent:arrow-right-16-regular" aria-hidden="true" />
+                </a>
+            )}
+        </nav>
+    )
+}
 
 <style lang="scss">
-    nav {
-        margin-bottom: var(--space-2xl);
+    .next-prev {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-m);
+        margin-bottom: var(--space-s);
+        font-size: var(--step--1);
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
+        min-width: 0;
+        text-decoration: none;
+        color: var(--gray-300);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--primary-300);
+            .label {
+                text-decoration: underline;
+            }
+        }
+
+        & > :global(svg) {
+            flex-shrink: 0;
+        }
+    }
+
+    .label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .next {
+        text-align: end;
     }
 </style>
