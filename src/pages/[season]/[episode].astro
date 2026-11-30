@@ -54,6 +54,15 @@ const nextData = next && {
     url: `/${next.data.season.id}/${next.data.episode}`,
 };
 
+const isPrimeVideo = (() => {
+    try {
+        const host = new URL(entry.data.watchUrl).hostname;
+        return host === "primevideo.com" || host.endsWith(".primevideo.com") || /(^|\.)amazon\./.test(host);
+    } catch {
+        return false;
+    }
+})();
+
 type Reference = CollectionEntry<"references">;
 ---
 
@@ -73,8 +82,14 @@ type Reference = CollectionEntry<"references">;
         }
         <a class="watch" href={entry.data.watchUrl} target="_blank">
             Watch{" "}
-            <span class="u-desktop-only">on TheChosen.tv</span>
-            <span class="u-mobile-only">in the Chosen app</span>
+            {isPrimeVideo ? (
+                <span>on Prime Video</span>
+            ) : (
+                <>
+                    <span class="u-desktop-only">on TheChosen.tv</span>
+                    <span class="u-mobile-only">in the Chosen app</span>
+                </>
+            )}
             <Icon name="fluent:open-16-regular" />
         </a>
         <div class="scriptures-header">
