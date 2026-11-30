@@ -47,13 +47,25 @@ import ThemeToggle from "@components/ThemeToggle.astro";
         }
     }
     .nav-inner {
+        /* Horizontal padding of each link. The list's negative margins of the
+           same size keep the first link's text on the gutter. */
+        --link-padding: var(--space-s);
         block-size: 100%;
         margin: 0 auto;
         list-style: none;
         display: flex;
         align-items: center;
-        margin-inline: calc(-1 * var(--space-s));
+        margin-inline: calc(-1 * var(--link-padding));
         padding: 0;
+        /* Below about 450px the links and toggle don't fit at full size, so
+           tighten the padding (and, in the link styles, scale the text with
+           the viewport). */
+        @media (max-width: 480px) {
+            --link-padding: var(--space-2xs);
+        }
+        > li {
+            flex-shrink: 0;
+        }
     }
     /* Sized like the link items (and given the same margins), so the toggle
        lines up with the link text. Pushed to the end of the row, with its
@@ -63,17 +75,21 @@ import ThemeToggle from "@components/ThemeToggle.astro";
         align-items: center;
         block-size: var(--nav-height);
         margin-inline-start: auto;
-        padding-inline-end: calc(var(--space-s) - 11px);
+        padding-inline-end: max(0px, calc(var(--link-padding) - 11px));
     }
     a {
         font-family: var(--accent);
         text-decoration: none;
         text-transform: uppercase;
-        padding-inline: var(--space-s);
+        padding-inline: var(--link-padding);
         display: block;
         block-size: var(--nav-height);
         line-height: var(--nav-height);
+        white-space: nowrap;
         font-size: var(--step-0);
+        @media (max-width: 480px) {
+            font-size: min(var(--step-0), 4vw);
+        }
         font-weight: 300;
         & > :global(svg) {
             display: inline-block;
