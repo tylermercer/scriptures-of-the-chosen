@@ -6,6 +6,7 @@ import Footer from "@components/sections/Footer.astro";
 import NavigationBar from "@components/sections/NavigationBar.astro";
 import slugify from "@utils/slugify";
 import Passage from "@components/Passage.astro";
+import { DEFAULT_TRANSLATION } from "@utils/translations";
 import ReferenceFilters from "@components/ReferenceFilters.astro";
 import { parseTime } from "@utils/parseTime";
 
@@ -76,7 +77,7 @@ type Reference = CollectionEntry<"references">;
                                     </p>
                                 )}
                                 <p>{ref.data.notes}</p>
-                                <Passage passage={ref.data.passage} />
+                                <Passage verses={ref.data.text[DEFAULT_TRANSLATION]} />
                             </div>
                         </li>
                     )

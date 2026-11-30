@@ -1,5 +1,6 @@
 ---
 import Passage from "@components/Passage.astro";
+import { DEFAULT_TRANSLATION } from "@utils/translations";
 import ReferenceFilters from "@components/ReferenceFilters.astro";
 import ReferencesSummary from "@components/ReferencesSummary.astro";
 import Footer from "@components/sections/Footer.astro";
@@ -126,7 +127,7 @@ type Reference = CollectionEntry<"references">;
                                 {ref.data.timeRange && <> &bull; {ref.data.timeRange}</>}
                             </div>
                             <p>{ref.data.notes}</p>
-                            <Passage passage={ref.data.passage} />
+                            <Passage verses={ref.data.text[DEFAULT_TRANSLATION]} />
                         </div>
                     </li>
                 ))
@@ -145,7 +146,7 @@ type Reference = CollectionEntry<"references">;
                                     {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
                                 </div>
                                 <p>{ref.data.notes}</p>
-                                <Passage passage={ref.data.passage} />
+                                <Passage verses={ref.data.text[DEFAULT_TRANSLATION]} />
                             </li>
                         ))}
                     </ol>
