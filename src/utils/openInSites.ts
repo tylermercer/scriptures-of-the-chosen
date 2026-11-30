@@ -86,7 +86,7 @@ export const OPEN_IN_SITES: OpenInSite[] = [
         name: "Bible Gateway",
         getLink: (range, translation) => {
             // Bible Gateway doesn't have the BSB
-            const version = pickVersion({ eng_kjv: "KJV", ENGWEBP: "WEB" }, translation);
+            const version = pickVersion({ eng_kjv: "KJV", ENGWEBP: "WEB", eng_net: "NET" }, translation);
             const search = encodeURIComponent(formatRange(range));
             return {
                 url: `https://www.biblegateway.com/passage/?search=${search}&version=${version}`,
@@ -98,7 +98,7 @@ export const OPEN_IN_SITES: OpenInSite[] = [
         id: "biblehub",
         name: "Bible Hub",
         getLink: (range, translation) => {
-            const version = pickVersion({ eng_kjv: "KJV", BSB: "BSB", ENGWEBP: "WEB" }, translation);
+            const version = pickVersion({ eng_kjv: "KJV", BSB: "BSB", ENGWEBP: "WEB", eng_net: "NET" }, translation);
             const book = range.book === "Song of Solomon"
                 ? "songs"
                 : range.book.toLowerCase().replace(/ /g, "_");
@@ -116,6 +116,7 @@ export const OPEN_IN_SITES: OpenInSite[] = [
                 eng_kjv: { id: 1, version: "KJV", code: "KJV" },
                 BSB: { id: 3034, version: "BSB", code: "BSB" },
                 ENGWEBP: { id: 206, version: "WEB", code: "WEBUS" },
+                eng_net: { id: 107, version: "NET", code: "NET" },
             }, translation);
             const book = USFM_CODES[range.book] ?? range.book;
             // YouVersion links to one chapter, optionally narrowed to verses
