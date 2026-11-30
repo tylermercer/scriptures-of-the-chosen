@@ -17,8 +17,11 @@ export default defineConfig({
       ...preset.transparent,
       padding: 0,
     },
+    // Android launchers show only the middle two thirds of a maskable icon (72 of its 108dp) before
+    // masking it, so pad the letters to about 60% of that visible area's width.
     maskable: {
       ...preset.maskable,
+      padding: 0.55,
       resizeOptions: {
         ...preset.maskable.resizeOptions,
         background,
