@@ -46,9 +46,9 @@
     --space-xl-m: clamp(1.875rem, 3.7888rem + -2.069vw, 3.375rem);
 
     /* Fonts */
-    --body: 'Inter Variable', system-ui, sans-serif;
-    --heading: 'EB Garamond Variable', 'Palatino Linotype', Georgia, Cambria, 'Times New Roman', serif;
-    --accent: 'Inter Variable', system-ui, sans-serif;
+    --body: 'Inter Variable', 'Inter Variable fallback', system-ui, sans-serif;
+    --heading: 'EB Garamond Variable', 'EB Garamond Variable fallback', 'Palatino Linotype', Georgia, Cambria, 'Times New Roman', serif;
+    --accent: 'Inter Variable', 'Inter Variable fallback', system-ui, sans-serif;
     --quote: Georgia, Cambria, 'Times New Roman', serif;
 
     /* Colors */

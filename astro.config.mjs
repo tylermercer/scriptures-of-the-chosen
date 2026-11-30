@@ -3,6 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import icon from 'astro-icon';
 import metaTags from "astro-meta-tags";
 import { defineConfig } from 'astro/config';
+import { FontaineTransform } from 'fontaine';
 import { execSync } from 'node:child_process';
 import rawFonts from './src/plugins/vite/rawFonts.js';
 
@@ -37,7 +38,19 @@ export default defineConfig({
     server: {
       hostname: 'sotc.localhost'
     },
-    plugins: [rawFonts(['.woff'])],
+    plugins: [
+      rawFonts(['.woff']),
+      // Adds size-adjusted local fallbacks ("Inter Variable fallback" etc.) for
+      // the Fontsource fonts, so text doesn't shift when the web fonts load.
+      // The font stacks in theme.css name these fallbacks explicitly, since
+      // Fontaine can't rewrite font stacks held in custom properties.
+      FontaineTransform.vite({
+        fallbacks: {
+          // Fontaine can't tell this is a serif, so it would pick sans fallbacks.
+          'EB Garamond Variable': ['Times New Roman', 'Georgia', 'Noto Serif', 'Liberation Serif'],
+        },
+      }),
+    ],
     define: {
       'import.meta.env.COMMIT_SHORT_HASH': JSON.stringify(commitShortHash),
     },
