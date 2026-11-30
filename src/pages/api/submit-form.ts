@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request, locals }) => {
-    const unsubId = parseInt(locals.runtime.env.SENDGRID_UNSUBSCRIBE_GROUP_ID);
-    console.log(locals.env, unsubId);
+export const POST: APIRoute = async ({ request }) => {
+    const unsubId = parseInt(env.SENDGRID_UNSUBSCRIBE_GROUP_ID);
     console.log("Called");
 
     let formData = await request.formData();
@@ -16,7 +16,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     let turnstileData = new FormData();
     turnstileData.append("response", coerceToString(formData.get("cf-turnstile-response")));
-    turnstileData.append("secret", locals.runtime.env.TURNSTILE_SECRET_KEY);
+    turnstileData.append("secret", env.TURNSTILE_SECRET_KEY);
     turnstileData.append("remoteip", request.headers.get("CF-Connecting-IP") ?? '');
 
     const result = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -44,7 +44,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     console.log("Validated");
 
-    const sendgridApiKey = locals.runtime.env.SENDGRID_API_KEY;
+    const sendgridApiKey = env.SENDGRID_API_KEY;
 
     // Send the Fetch request to SendGrid
     const addContactResponse = await fetch(
@@ -56,7 +56,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                list_ids: [locals.runtime.env.SENDGRID_LIST_ID],
+                list_ids: [env.SENDGRID_LIST_ID],
                 contacts: [
                     {
                         email,
@@ -97,7 +97,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
                     }
                 ],
                 from: { email: 'newsletter@scriptures-of-the-chosen.com', name: 'Tyler Mercer - Scriptures of The Chosen' },
-                template_id: locals.runtime.env.SENDGRID_WELCOME_TEMPLATE_ID,
+                template_id: env.SENDGRID_WELCOME_TEMPLATE_ID,
                 asm: {
                     group_id: unsubId
                 }
