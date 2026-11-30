@@ -12,6 +12,8 @@ export type Props = {
 };
 
 const { title } = Astro.props;
+
+const commitShortHash = import.meta.env.COMMIT_SHORT_HASH;
 ---
 
 <html lang="en">
@@ -43,6 +45,9 @@ const { title } = Astro.props;
 			src="/beacon.min.js"
 			data-cf-beacon='{"token": "dded51ff2ba848959a7f94f7f65e12bc"}'
 		></script>
+		<script is:inline define:vars={{ commitShortHash }}>
+			console.log(`Scriptures of The Chosen, build ${commitShortHash}`);
+		</script>
 		<script is:inline>
 			if ("serviceWorker" in navigator) {
 				window.addEventListener("load", () => {
