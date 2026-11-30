@@ -56,6 +56,7 @@ jobs:
           GOOGLE_SHEET_APP_URL: ${{ secrets.GOOGLE_SHEET_APP_URL }}
         run: |
           pnpm install --frozen-lockfile
+          pnpm test
           pnpm build
           echo "result=built" >> $GITHUB_OUTPUT
 
