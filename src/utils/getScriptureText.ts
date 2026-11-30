@@ -37,21 +37,50 @@ async function limited<T>(task: () => Promise<T>): Promise<T> {
     }
 }
 
+async function fetchJson(url: string): Promise<any> {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+    }
+    return response.json();
+}
+
+// The API only resolves book names for some translations, so look up each
+// translation's book IDs (e.g. "JHN") once and build chapter URLs from those.
+const bookIdsCache = new Map<string, Promise<Map<string, string>>>();
+
+function getBookIds(translation: string): Promise<Map<string, string>> {
+    let bookIds = bookIdsCache.get(translation);
+    if (!bookIds) {
+        bookIds = limited(async () => {
+            const json = await fetchJson(`${API_BASE}/${translation}/books.json`);
+            const ids = new Map<string, string>();
+            for (const book of json.books) {
+                ids.set(book.name, book.id);
+                ids.set(book.commonName, book.id);
+            }
+            return ids;
+        });
+        bookIds.catch(() => bookIdsCache.delete(translation));
+        bookIdsCache.set(translation, bookIds);
+    }
+    return bookIds;
+}
+
 // Many references share a chapter, so fetch each chapter only once per build.
 const chapterCache = new Map<string, Promise<Verse[]>>();
 
-function fetchChapter(translation: string, book: string, chapter: number): Promise<Verse[]> {
-    const bookId = book.replace(/ /g, '_');
+async function fetchChapter(translation: string, book: string, chapter: number): Promise<Verse[]> {
+    const bookId = (await getBookIds(translation)).get(book);
+    if (!bookId) {
+        throw new Error(`Unknown book "${book}" in translation ${translation}`);
+    }
     const url = `${API_BASE}/${translation}/${bookId}/${chapter}.json`;
 
     let verses = chapterCache.get(url);
     if (!verses) {
         verses = limited(async () => {
-            const response = await fetch(url);
-            if (!response.ok) {
-                throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
-            }
-            const json: any = await response.json();
+            const json = await fetchJson(url);
             return json
                 .chapter
                 .content
