@@ -37,6 +37,11 @@ import ThemeToggle from "@components/ThemeToggle.astro";
     }
     .nav-container {
         overflow-y: hidden;
+        /* clip, unlike hidden, doesn't make this a horizontal scroll container.
+           The list's negative margins stick out past it, and as a scroll
+           container, focusing the theme toggle at the edge (e.g. by tapping
+           it) scrolled the links sideways. */
+        overflow-y: clip;
         block-size: var(--nav-height);
         background-color: var(--gray-950);
         color: var(--gray-50);
