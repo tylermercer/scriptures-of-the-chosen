@@ -14,6 +14,15 @@ import { Icon } from "astro-icon/components";
         <h2 id="open-in-heading">Open in&hellip;</h2>
         <p id="open-in-passage" class="passage-name"></p>
         <ul id="open-in-links" class="site-list"></ul>
+        <label class="remember">
+            <input type="checkbox" id="open-in-remember" />
+            Remember my choice
+        </label>
+        <p class="remember-hint">
+            &ldquo;Open in&rdquo; buttons will go straight to the site you pick.
+            You can change it any time with the
+            <Icon name="fluent:more-horizontal-16-regular" aria-label="more" /> button.
+        </p>
     </div>
 </dialog>
 
@@ -85,6 +94,31 @@ import { Icon } from "astro-icon/components";
             }
         }
 
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            margin-top: var(--space-m);
+            cursor: pointer;
+            text-align: left;
+
+            input {
+                accent-color: var(--primary-600);
+                margin: 0;
+            }
+        }
+
+        .remember-hint {
+            margin: var(--space-3xs) 0 0;
+            font-size: var(--step--2);
+            color: var(--gray-400);
+            text-align: left;
+
+            :global(svg) {
+                vertical-align: middle;
+            }
+        }
+
         .close-button {
             position: absolute;
             top: 0.5rem;
@@ -104,6 +138,7 @@ import { Icon } from "astro-icon/components";
 </style>
 
 <script>
+    import { $openInSite } from "../stores/openInSite";
     import { $translation } from "../stores/translation";
     import { OPEN_IN_SITES, type PassageRange } from "../utils/openInSites";
 
@@ -111,10 +146,20 @@ import { Icon } from "astro-icon/components";
     const closeButton = document.getElementById("close-open-in");
     const passageName = document.getElementById("open-in-passage");
     const linkList = document.getElementById("open-in-links");
+    const rememberCheckbox = document.getElementById("open-in-remember") as HTMLInputElement | null;
 
-    function open(passage: string, range: PassageRange) {
-        if (!dialog || !linkList) return;
-        if (passageName) passageName.textContent = passage;
+    const containers = Array.from(document.querySelectorAll<HTMLElement>(".open-in"));
+
+    function getRange(container: HTMLElement): PassageRange | null {
+        const { range } = container.dataset;
+        return range ? (JSON.parse(range) as PassageRange) : null;
+    }
+
+    function open(container: HTMLElement) {
+        const range = getRange(container);
+        if (!dialog || !linkList || !range) return;
+        if (passageName) passageName.textContent = container.dataset.passage ?? "";
+        if (rememberCheckbox) rememberCheckbox.checked = $openInSite.get() !== "";
 
         const translation = $translation.get();
         linkList.replaceChildren(
@@ -132,7 +177,10 @@ import { Icon } from "astro-icon/components";
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
                 link.append(name, versionLabel);
-                link.addEventListener("click", () => dialog.close());
+                link.addEventListener("click", () => {
+                    if (rememberCheckbox?.checked) $openInSite.set(site.id);
+                    dialog.close();
+                });
 
                 const item = document.createElement("li");
                 item.append(link);
@@ -143,16 +191,46 @@ import { Icon } from "astro-icon/components";
         dialog.showModal();
     }
 
-    document.addEventListener("click", (e) => {
-        const button = (e.target as Element | null)?.closest<HTMLElement>(".open-in-button");
-        if (!button) return;
-        const { passage, range } = button.dataset;
-        if (!passage || !range) return;
-        open(passage, JSON.parse(range) as PassageRange);
+    // With a saved site, each "Open in" button links straight to it and the
+    // dialog button shrinks to a "choose another site" icon.
+    function updateButtons() {
+        const site = OPEN_IN_SITES.find((s) => s.id === $openInSite.get());
+        const translation = $translation.get();
+
+        for (const container of containers) {
+            const direct = container.querySelector<HTMLAnchorElement>(".open-in-direct");
+            const chooseLabel = container.querySelector<HTMLElement>(".open-in-choose-label");
+            const changeLabel = container.querySelector<HTMLElement>(".open-in-change-label");
+            const siteName = container.querySelector<HTMLElement>(".open-in-site-name");
+            const range = getRange(container);
+            if (!direct || !chooseLabel || !changeLabel || !range) continue;
+
+            if (site) {
+                direct.href = site.getLink(range, translation).url;
+                if (siteName) siteName.textContent = site.name;
+            }
+            direct.hidden = !site;
+            chooseLabel.hidden = !!site;
+            changeLabel.hidden = !site;
+        }
+    }
+
+    for (const container of containers) {
+        container
+            .querySelector(".open-in-button")
+            ?.addEventListener("click", () => open(container));
+    }
+
+    // Unchecking forgets the saved site right away
+    rememberCheckbox?.addEventListener("change", () => {
+        if (!rememberCheckbox.checked) $openInSite.set("");
     });
 
     closeButton?.addEventListener("click", () => dialog?.close());
     dialog?.addEventListener("click", (e) => {
         if (e.target === dialog) dialog.close();
     });
+
+    $openInSite.subscribe(updateButtons);
+    $translation.listen(updateButtons);
 </script>

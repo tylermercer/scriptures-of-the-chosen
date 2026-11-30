@@ -16,16 +16,21 @@ const range = getPassageRange(passage);
 
 {
     range && (
-        <div class="open-in">
-            <button
-                type="button"
-                class="open-in-button"
-                aria-haspopup="dialog"
-                data-passage={passage}
-                data-range={JSON.stringify(range)}
-            >
-                Open in&hellip;
+        <div class="open-in" data-passage={passage} data-range={JSON.stringify(range)}>
+            {/* Shown instead of the "Open in…" label when the user has saved a preferred site */}
+            <a class="open-in-direct" target="_blank" rel="noopener noreferrer" hidden>
+                Open in <span class="open-in-site-name" />
                 <Icon name="fluent:open-16-regular" aria-hidden="true" />
+            </a>
+            <button type="button" class="open-in-button" aria-haspopup="dialog">
+                <span class="open-in-choose-label">
+                    Open in&hellip;
+                    <Icon name="fluent:open-16-regular" aria-hidden="true" />
+                </span>
+                <span class="open-in-change-label" hidden>
+                    <span class="u-visually-hidden">Choose another site</span>
+                    <Icon name="fluent:more-horizontal-16-regular" aria-hidden="true" />
+                </span>
             </button>
         </div>
     )
@@ -38,6 +43,11 @@ const range = getPassageRange(passage);
         margin-top: var(--space-xs);
     }
 
+    .open-in {
+        gap: var(--space-3xs);
+    }
+
+    .open-in-direct,
     .open-in-button {
         display: inline-flex;
         align-items: center;
@@ -49,6 +59,7 @@ const range = getPassageRange(passage);
         color: var(--gray-300);
         cursor: pointer;
         font-size: var(--step--2);
+        text-decoration: none;
         transition:
             background-color 0.2s,
             color 0.2s;
@@ -58,5 +69,25 @@ const range = getPassageRange(passage);
             background-color: var(--gray-800);
             color: var(--gray-50);
         }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .open-in-choose-label,
+    .open-in-change-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .open-in-change-label {
+        // Match the height of the direct link's text
+        min-block-size: 1lh;
     }
 </style>
