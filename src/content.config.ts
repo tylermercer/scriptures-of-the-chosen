@@ -5,6 +5,42 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRegex, extractRangeFromMatch } from 'verse-reference-regex';
 import getReferenceId from "@utils/getReferenceId";
+import getScriptureText from "@utils/getScriptureText";
+import { TRANSLATIONS, TRANSLATION_IDS } from "@utils/translations";
+
+const translations = defineCollection({
+  type: 'content_layer',
+  loader: async () => {
+    const response = await fetch("https://bible.helloao.org/api/available_translations.json");
+    if (!response.ok) {
+      throw new Error(`Failed to fetch available translations: ${response.status} ${response.statusText}`);
+    }
+    const { translations: available } = await response.json() as {
+      translations: { id: string, englishName: string, licenseUrl: string }[],
+    };
+
+    return TRANSLATIONS.map(({ id, abbreviation }) => {
+      const t = available.find((a) => a.id === id);
+      if (!t) throw new Error(`Translation ${id} is not available from the API`);
+      return {
+        id,
+        name: t.englishName,
+        abbreviation,
+        licenseUrl: t.licenseUrl,
+      };
+    });
+  },
+  schema: z.object({
+    name: z.string(),
+    abbreviation: z.string(),
+    licenseUrl: z.url(),
+  }),
+});
+
+const verseSchema = z.object({
+  number: z.number(),
+  text: z.string(),
+});
 
 const seasons = defineCollection({
   type: 'content_layer',
@@ -63,7 +99,9 @@ const references = defineCollection({
   loader: async () => {
     const refDir = path.resolve("data/references");
     const files = fs.readdirSync(refDir).filter(f => f.endsWith(".csv"));
-    const allReferences = [];
+    // Each reference's text is fetched in parallel; getScriptureText caches
+    // chapters and limits concurrent requests.
+    const allReferences: Promise<{ id: string } & Record<string, unknown>>[] = [];
 
     for (const file of files) {
       const csvData = fs.readFileSync(path.join(refDir, file), "utf-8");
@@ -94,7 +132,7 @@ const references = defineCollection({
         const chapter = range ? range.start.chapter : null;
         const verse = range ? range.start.verse : null;
 
-        allReferences.push({
+        allReferences.push((async () => ({
           id,
           episode: episodeId,
           passage: r.passage,
@@ -104,11 +142,14 @@ const references = defineCollection({
           timeRange: r.timeRange || undefined,
           type: r.type as any,
           notes: r.notes,
-        });
+          text: Object.fromEntries(await Promise.all(
+            TRANSLATION_IDS.map(async (t) => [t, await getScriptureText(r.passage, t)] as const)
+          )),
+        }))());
       }
     }
 
-    return allReferences;
+    return Promise.all(allReferences);
   },
   schema: z.object({
     episode: reference('episodes'),
@@ -119,10 +160,13 @@ const references = defineCollection({
     timeRange: z.string().optional(),
     type: z.enum(["context", "depicted", "quoted"]),
     notes: z.string(),
+    /** The passage's verses, keyed by translation ID */
+    text: z.record(z.enum(TRANSLATION_IDS), z.array(verseSchema)),
   }),
 });
 
 export const collections = {
+  translations,
   episodes,
   seasons,
   references,
