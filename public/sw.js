@@ -1,16 +1,12 @@
-// Service worker: cache-first for static assets, network-first for pages.
-// Bump VERSION to invalidate all caches.
+// Service worker: network-first for pages and for files served as-is from
+// public/ (manifest, icons, favicon), cache-first only for Astro's
+// content-hashed build output under /_astro/, whose URLs change whenever their
+// bytes do. So updating the PWA assets doesn't need a VERSION bump: online
+// visitors always get the current files, and the cache is only an offline
+// fallback. Bump VERSION only to throw away every cache on the next activation.
 const VERSION = "v2";
 const ASSET_CACHE = `assets-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
-
-const ASSET_DESTINATIONS = new Set([
-	"style",
-	"script",
-	"font",
-	"image",
-	"manifest",
-]);
 
 // Same-origin paths that should never be served from the cache.
 const BYPASS_PATHS = ["/api/", "/beacon.min.js", "/sw.js"];
@@ -46,12 +42,12 @@ self.addEventListener("fetch", (event) => {
 		// Translation fragments, fetched by pages
 		url.pathname.startsWith("/fragments/")
 	) {
-		event.respondWith(networkFirst(event, request));
-	} else if (
-		ASSET_DESTINATIONS.has(request.destination) ||
-		url.pathname.startsWith("/_astro/")
-	) {
+		event.respondWith(networkFirst(event, request, PAGE_CACHE, { ignoreSearch: true }));
+	} else if (url.pathname.startsWith("/_astro/")) {
 		event.respondWith(cacheFirst(event, request));
+	} else {
+		// Unhashed files from public/: their URLs stay the same when they change.
+		event.respondWith(networkFirst(event, request, ASSET_CACHE));
 	}
 });
 
@@ -67,8 +63,8 @@ async function cacheFirst(event, request) {
 	return response;
 }
 
-async function networkFirst(event, request) {
-	const cache = await caches.open(PAGE_CACHE);
+async function networkFirst(event, request, cacheName, matchOptions) {
+	const cache = await caches.open(cacheName);
 	try {
 		const response = await fetch(request);
 		if (response.ok) {
@@ -76,7 +72,7 @@ async function networkFirst(event, request) {
 		}
 		return response;
 	} catch (err) {
-		const cached = await cache.match(request, { ignoreSearch: true });
+		const cached = await cache.match(request, matchOptions);
 		if (cached) return cached;
 		throw err;
 	}
