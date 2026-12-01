@@ -8,6 +8,7 @@ import "@styles/colorSchemes.scss";
 import "@styles/utilities.scss";
 import "modern-normalize/modern-normalize.css";
 import { DEFAULT_TRANSLATION } from "@utils/translations";
+import { INSTALLED_APP_CLASS, INSTALLED_APP_QUERY } from "@utils/installedApp";
 
 export type Props = {
 	title: string;
@@ -39,6 +40,28 @@ const themeColors = { light: "#fcfcfc", dark: "#1a1a1a" };
 					document.documentElement.setAttribute("data-translation-loading", "");
 				}
 			} catch {}
+		</script>
+		<script is:inline define:vars={{ installedAppClass: INSTALLED_APP_CLASS, installedAppQuery: INSTALLED_APP_QUERY }}>
+			// Runs before first paint. In the installed app, mark <html> so styles
+			// can change its look without a flash (isInstalledApp in src/utils,
+			// inlined). In a browser tab, keep the browser's install prompt for
+			// the install banner and footer link (src/utils/installPrompt.ts):
+			// it can fire before their scripts load, so it's caught here.
+			if (navigator.standalone === true || (window.matchMedia && matchMedia(installedAppQuery).matches)) {
+				document.documentElement.classList.add(installedAppClass);
+			}
+			window.addEventListener("beforeinstallprompt", function (event) {
+				// Keep Chrome's own mini-infobar from showing; the banner and
+				// footer link offer installing instead.
+				event.preventDefault();
+				window.__installPrompt = event;
+				window.dispatchEvent(new Event("installpromptchange"));
+			});
+			window.addEventListener("appinstalled", function () {
+				window.__installPrompt = null;
+				window.__appInstalled = true;
+				window.dispatchEvent(new Event("installpromptchange"));
+			});
 		</script>
 		<script
 			is:inline

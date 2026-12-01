@@ -13,7 +13,8 @@
 		"test": "vitest run",
 		"test:e2e": "playwright test",
 		"astro": "astro",
-		"generate-pwa-assets": "pwa-assets-generator"
+		"generate-pwa-assets": "pwa-assets-generator",
+		"screenshots": "node --experimental-strip-types scripts/manifest-screenshots.ts"
 	},
 	"dependencies": {
 		"@astrojs/check": "0.9.9",

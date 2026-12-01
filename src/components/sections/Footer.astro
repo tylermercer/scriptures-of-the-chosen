@@ -1,17 +1,72 @@
 ---
-
+import IosInstallSteps from "@components/IosInstallSteps.astro";
 ---
 
 <footer>
+    <!--
+        Shown whenever installing is possible, even after the install banner's
+        "Don't show again", so there's always a way back to it: opens the
+        browser's install prompt, or on iPhone and iPad shows the steps.
+    -->
+    <div id="footer-install" class="u-guttered footer-install" hidden>
+        <button type="button" class="footer-install-button">Install the app</button>
+        <p id="footer-install-ios" class="footer-install-ios" hidden>
+            <IosInstallSteps />
+        </p>
+    </div>
     <p class="u-guttered">
         <small>
-            This site is an unofficial resource created by
+            This site is an unofficial resource created by{" "}
             <a href="https://tylermercer.net">Tyler Mercer</a>, and is not in any
             way affiliated with <em>The Chosen</em>, Come and See Foundation, or
             Loaves and Fishes Productions.
         </small>
     </p>
 </footer>
+<script>
+    import { getInstallMethod, isIos } from "@utils/installBanner";
+    import { isInstalledApp } from "@utils/installedApp";
+    import { canPrompt, onInstallPromptChange, promptInstall, wasJustInstalled } from "@utils/installPrompt";
+
+    const container = document.getElementById("footer-install");
+    const button = container?.querySelector("button");
+    const steps = document.getElementById("footer-install-ios");
+
+    if (container && button && steps) {
+        const ios = isIos(navigator);
+        const getMethod = () =>
+            getInstallMethod({
+                installed: isInstalledApp() || wasJustInstalled(),
+                canPrompt: canPrompt(),
+                ios,
+            });
+
+        const update = () => {
+            const method = getMethod();
+            container.hidden = method === null;
+            if (method === "ios") {
+                button.setAttribute("aria-controls", steps.id);
+                button.setAttribute("aria-expanded", String(!steps.hidden));
+            } else {
+                button.removeAttribute("aria-controls");
+                button.removeAttribute("aria-expanded");
+                steps.hidden = true;
+            }
+        };
+
+        update();
+        onInstallPromptChange(update);
+
+        button.addEventListener("click", () => {
+            if (getMethod() === "prompt") {
+                void promptInstall();
+            } else {
+                steps.hidden = !steps.hidden;
+                update();
+            }
+        });
+    }
+</script>
 <style lang="scss">
     footer {
         background-color: var(--gray-800);
@@ -35,5 +90,43 @@
                 color: var(--primary-200);
             }
         }
+    }
+
+    .footer-install {
+        padding-block-end: var(--space-xs);
+        font-size: var(--step--1);
+
+        &[hidden] {
+            display: none;
+        }
+
+        :global(.installed-app) & {
+            display: none;
+        }
+
+        @media print {
+            display: none;
+        }
+    }
+
+    /* A link-looking button, like the footer's links. */
+    .footer-install-button {
+        padding: 0;
+        font: inherit;
+        font-weight: 600;
+        color: var(--primary-300);
+        background-color: transparent;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover,
+        &:focus {
+            color: var(--primary-200);
+            background-color: transparent;
+        }
+    }
+
+    footer .footer-install-ios {
+        padding-block: var(--space-3xs) 0;
     }
 </style>

@@ -30,5 +30,28 @@
             "type": "image/png",
             "purpose": "maskable"
         }
+    ],
+    "screenshots": [
+        {
+            "src": "/screenshots/home.png",
+            "sizes": "780x1688",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "Browse every season of The Chosen"
+        },
+        {
+            "src": "/screenshots/episode.png",
+            "sizes": "780x1688",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "Read the scriptures behind each episode"
+        },
+        {
+            "src": "/screenshots/episode-wide.png",
+            "sizes": "1280x800",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Read the scriptures behind each episode"
+        }
     ]
 }

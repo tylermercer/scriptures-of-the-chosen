@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import ThemeToggle from "@components/ThemeToggle.astro";
-import InstallAppButton from "@components/InstallAppButton.astro";
+import InstallBanner from "@components/InstallBanner.astro";
 ---
 
 <header class="u-text-on-dark">
@@ -16,7 +16,6 @@ import InstallAppButton from "@components/InstallAppButton.astro";
                         <Icon name="fluent:open-16-regular" />
                     </a>
                 </li>
-                <InstallAppButton />
                 <li class="theme-toggle-item">
                     <ThemeToggle />
                 </li>
@@ -24,6 +23,7 @@ import InstallAppButton from "@components/InstallAppButton.astro";
         </div>
     </nav>
 </header>
+<InstallBanner />
 <style lang="scss">
     header {
         block-size: var(--nav-height);
@@ -84,15 +84,6 @@ import InstallAppButton from "@components/InstallAppButton.astro";
         margin-inline-start: auto;
         padding-inline-end: max(0px, calc(var(--link-padding) - 11px));
     }
-    /* When the install item is showing, it takes the push to the end and the
-       toggle sits right after it. (~, not +: the install component's script
-       sits between the two items.) */
-    .nav-inner > :global(.install-app-item) {
-        margin-inline-start: auto;
-    }
-    .nav-inner > :global(.install-app-item:not([hidden])) ~ .theme-toggle-item {
-        margin-inline-start: 0;
-    }
     a {
         font-family: var(--accent);
         text-decoration: none;
@@ -127,13 +118,5 @@ import InstallAppButton from "@components/InstallAppButton.astro";
 <style is:global>
     :root {
         --nav-height: var(--space-2xl);
-    }
-    /* With the install item showing, a 320–400px row needs a little more
-       room still. Here rather than in the scoped styles above, since Astro
-       doesn't scope selectors inside :has(). */
-    @media (max-width: 400px) {
-        .nav-inner:has(> .install-app-item:not([hidden])) {
-            --link-padding: var(--space-3xs);
-        }
     }
 </style>
