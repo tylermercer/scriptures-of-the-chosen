@@ -1,0 +1,213 @@
+---
+// Banner under the navigation bar offering to install the site as an app. Shows from the second
+// visit on (src/utils/installBanner.ts), when installing is possible: the browser's own prompt
+// (Chrome and Edge, mostly Android) or, on iPhone and iPad, Share → Add to Home Screen steps.
+// "Don't show again" turns it off for good (the footer link still offers installing); × hides it
+// for the rest of the visit. Never shown in the installed app. Use it once per page (it has ids).
+import IosInstallSteps from "@components/IosInstallSteps.astro";
+---
+
+<aside id="install-banner" class="install-banner" aria-label="Install the app" hidden>
+	<div class="u-guttered install-banner-inner">
+		<p class="install-banner-text">
+			<strong>Get the app.</strong>{" "}
+			<span class="for-prompt">Install Scriptures of the Chosen to open it from your home screen.</span>
+			<span class="for-ios"><IosInstallSteps /></span>
+		</p>
+		<div class="install-banner-actions">
+			<button type="button" class="install-banner-install for-prompt" data-install>Install</button>
+			<button type="button" class="install-banner-dismiss" data-dismiss>Don't show again</button>
+		</div>
+		<button type="button" class="install-banner-close" data-close>
+			<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M6 6l12 12M18 6 6 18"/></svg>
+			<span class="u-visually-hidden">Close for now</span>
+		</button>
+	</div>
+</aside>
+
+<script>
+	import {
+		closeForThisVisit,
+		countVisit,
+		dismiss,
+		getInstallMethod,
+		isClosedThisVisit,
+		isDismissed,
+		isIos,
+		shouldShowBanner,
+	} from "@utils/installBanner";
+	import { isInstalledApp } from "@utils/installedApp";
+	import { canPrompt, onInstallPromptChange, promptInstall, wasJustInstalled } from "@utils/installPrompt";
+
+	function getStorage(kind: "localStorage" | "sessionStorage"): Storage | null {
+		try {
+			return window[kind];
+		} catch {
+			return null;
+		}
+	}
+
+	const local = getStorage("localStorage");
+	const session = getStorage("sessionStorage");
+	const visits = countVisit(local, session);
+	const banner = document.getElementById("install-banner");
+
+	if (banner) {
+		const ios = isIos(navigator);
+
+		const update = () => {
+			const method = getInstallMethod({
+				installed: isInstalledApp() || wasJustInstalled(),
+				canPrompt: canPrompt(),
+				ios,
+			});
+			if (method) banner.dataset.method = method;
+			banner.hidden = !shouldShowBanner({
+				method,
+				visits,
+				dismissed: isDismissed(local),
+				closedThisVisit: isClosedThisVisit(session),
+			});
+		};
+
+		update();
+		onInstallPromptChange(update);
+
+		banner.querySelector("[data-install]")?.addEventListener("click", () => {
+			// Whatever the answer, don't bring the banner back on the next page:
+			// if the prompt is dismissed, Chrome offers it again on later loads.
+			closeForThisVisit(session);
+			void promptInstall();
+		});
+
+		banner.querySelector("[data-dismiss]")?.addEventListener("click", () => {
+			dismiss(local);
+			update();
+		});
+
+		banner.querySelector("[data-close]")?.addEventListener("click", () => {
+			closeForThisVisit(session);
+			update();
+		});
+	}
+</script>
+
+<style lang="scss">
+	.install-banner {
+		/* The nav's links hang below the header box by the nav's own top
+		   padding (u-guttered's --space-m), on the same background as the
+		   page; start the banner below them. */
+		margin-block-start: var(--space-m);
+		/* Above the nav (z-index 10), whose theme toggle item reaches a few
+		   pixels lower than the visible strip and would otherwise take taps
+		   meant for the close button. */
+		position: relative;
+		z-index: 11;
+		background-color: var(--gray-800);
+		color: var(--gray-50);
+		border-block-end: 3px solid var(--primary-600);
+
+		/* Belt and braces: the script never shows it in the installed app. */
+		:global(.installed-app) & {
+			display: none;
+		}
+
+		@media print {
+			display: none;
+		}
+	}
+
+	.install-banner[hidden] {
+		display: none;
+	}
+
+	/* One of the two messages, by how installing works here. */
+	.install-banner:not([data-method="prompt"]) .for-prompt,
+	.install-banner:not([data-method="ios"]) .for-ios {
+		display: none;
+	}
+
+	.install-banner-inner {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--space-m);
+		row-gap: var(--space-xs);
+		padding-block: var(--space-s);
+		/* Room for the close button in the top corner. */
+		padding-inline-end: calc(44px + var(--space-2xs));
+	}
+
+	.install-banner-text {
+		flex: 1 1 20rem;
+		margin: 0;
+		font-size: var(--step--1);
+		line-height: var(--lh--1);
+	}
+
+	.install-banner-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2xs);
+	}
+
+	.install-banner-actions button {
+		font-size: var(--step--1);
+		padding: var(--space-2xs) var(--space-s);
+		min-block-size: 44px;
+	}
+
+	/* Install keeps the site's filled button style (base.scss). */
+
+	/* Alone (on iOS), line the link-style button's text up with the message. */
+	.install-banner[data-method="ios"] .install-banner-dismiss {
+		margin-inline-start: calc(-1 * var(--space-s));
+	}
+
+	.install-banner-dismiss {
+		color: var(--gray-50);
+		background-color: transparent;
+		font-weight: 400;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover,
+		&:focus {
+			background-color: var(--gray-700);
+		}
+
+		&:focus:not(:focus-visible) {
+			background-color: transparent;
+		}
+	}
+
+	.install-banner-close {
+		position: absolute;
+		inset-block-start: var(--space-3xs);
+		inset-inline-end: 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: 44px;
+		min-block-size: 44px;
+		padding: 0;
+		color: var(--gray-50);
+		background-color: transparent;
+
+		&:focus-visible {
+			background-color: var(--gray-700);
+		}
+
+		&:focus:not(:focus-visible) {
+			background-color: transparent;
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				background-color: var(--gray-700);
+			}
+		}
+	}
+</style>
