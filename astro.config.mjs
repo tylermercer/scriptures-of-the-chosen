@@ -53,6 +53,10 @@ export default defineConfig({
     ],
     define: {
       'import.meta.env.COMMIT_SHORT_HASH': JSON.stringify(commitShortHash),
+      // Set by the PR deploy workflow to the preview's own address, so link
+      // previews of a PR deploy load images that exist there (production may
+      // not have them yet). Empty for production and local builds.
+      'import.meta.env.PREVIEW_ORIGIN': JSON.stringify(process.env.PREVIEW_ORIGIN ?? ''),
     },
   }
 });
