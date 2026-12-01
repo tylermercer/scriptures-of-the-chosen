@@ -92,23 +92,6 @@ jobs:
       #     path: playwright-report/
       #     retention-days: 30
 
-      - name: Extract variables
-        id: extract_vars
-        run: | # slugified_branch is the branch slugified and truncated to 28 chars, which is the CF deploy preview subdomain length
-          branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}
-          # Slugify the branch name: replace non-alphanumeric with hyphens, convert to lowercase
-          slugified_branch=$(echo "$branch" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--\+/-/g' | sed 's/^-//;s/-$//')
-          # Truncate the slugified branch name to 28 characters for Cloudflare subdomain
-          truncated_slugified_branch=${slugified_branch:0:28}
-          # Remove trailing hyphen if truncation caused one
-          if [[ "${truncated_slugified_branch: -1}" == "-" ]]; then
-            truncated_slugified_branch=${truncated_slugified_branch::-1}
-          fi
-          echo "branch=${branch}" >> $GITHUB_OUTPUT
-          echo "slugified_branch=${truncated_slugified_branch}" >> $GITHUB_OUTPUT
-          echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
-          echo "datetime=$(date +'%Y-%m-%d %H:%M:%S')" >> $GITHUB_OUTPUT
-
       - name: Deploy to Cloudflare (main)
         id: deploy-main
         if: github.event_name != 'pull_request' # wrangler deploy only for main
