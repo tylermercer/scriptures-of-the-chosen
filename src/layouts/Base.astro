@@ -9,15 +9,26 @@ import "@styles/utilities.scss";
 import "modern-normalize/modern-normalize.css";
 import { DEFAULT_TRANSLATION } from "@utils/translations";
 import { INSTALLED_APP_CLASS, INSTALLED_APP_QUERY } from "@utils/installedApp";
+import { getWebSiteSchema, toJsonLd } from "@utils/schema";
+import type { Thing, WithContext } from "schema-dts";
 
 export type Props = {
 	title: string;
 	description?: string;
+	/** schema.org structured data for the page (see src/utils/schema.ts), rendered as JSON-LD. */
+	schemas?: WithContext<Thing>[] | undefined;
 };
 
 const SITE_NAME = "Scriptures of The Chosen";
+const SITE_DESCRIPTION = "A fan-made scripture reference for The Chosen";
 
-const { title, description = "A fan-made scripture reference for The Chosen" } = Astro.props;
+const { title, description = SITE_DESCRIPTION, schemas: pageSchemas = [] } = Astro.props;
+
+// The home page also describes the site as a whole.
+const isHomePage = Astro.url.pathname === "/";
+const schemas = isHomePage && Astro.site
+	? [getWebSiteSchema({ name: SITE_NAME, description: SITE_DESCRIPTION, site: Astro.site }), ...pageSchemas]
+	: pageSchemas;
 
 // Link previews (Slack, Discord, iMessage) show the site name separately, so
 // drop the " | Scriptures of The Chosen" suffix from their title.
@@ -136,6 +147,7 @@ const themeColors = { light: "#fcfcfc", dark: "#1a1a1a" };
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:site" content="@tylermercerdev" />
 		<meta name="twitter:creator" content="@tylermercerdev" />
+		{schemas.length > 0 && <script type="application/ld+json" set:html={toJsonLd(schemas)} />}
 	</head>
 	<body>
 		<slot />

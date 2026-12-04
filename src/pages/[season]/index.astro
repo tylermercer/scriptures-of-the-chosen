@@ -1,4 +1,5 @@
 ---
+import { getBreadcrumbSchema } from "@utils/schema";
 import fitHeading from "@utils/fitHeading";
 import type { GetStaticPaths } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
@@ -51,9 +52,14 @@ const referencesByEpisode = new Map<string, CollectionEntry<"references">[]>();
 for (const e of episodes) {
     referencesByEpisode.set(e.id, allReferences.filter(r => r.data.episode.id === e.id));
 }
+
+const breadcrumbs = Astro.site && [getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: entry.data.title, path: `/${entry.id}/` },
+], Astro.site)];
 ---
 
-<Base title={`${entry.data.title} | Scriptures of The Chosen`}>
+<Base title={`${entry.data.title} | Scriptures of The Chosen`} schemas={breadcrumbs}>
     <NavigationBar />
     <main class="u-guttered">
         <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Season" />

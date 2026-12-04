@@ -1,4 +1,5 @@
 ---
+import { getBreadcrumbSchema } from "@utils/schema";
 import fitHeading from "@utils/fitHeading";
 import type { GetStaticPaths } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
@@ -49,9 +50,16 @@ references.sort((a, b) => {
 const episodes = await getCollection("episodes");
 
 type Reference = CollectionEntry<"references">;
+
+const breadcrumbs = Astro.site && [getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "By Book", path: "/by-book/" },
+    { name: book, path: `/by-book/${slugify(book)}/` },
+    { name: `${book} ${chapter}`, path: `/by-book/${slugify(book)}/${chapter}/` },
+], Astro.site)];
 ---
 
-<Base title={`${book} ${chapter} | Scriptures of The Chosen`}>
+<Base title={`${book} ${chapter} | Scriptures of The Chosen`} schemas={breadcrumbs}>
     <NavigationBar />
     <main class="u-guttered">
         <nav aria-label="Breadcrumbs" class="breadcrumbs">

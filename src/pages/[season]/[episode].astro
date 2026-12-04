@@ -1,4 +1,6 @@
 ---
+import { getBreadcrumbSchema } from "@utils/schema";
+import { getEntry } from "astro:content";
 import fitHeading from "@utils/fitHeading";
 import DynamicPassage from "@components/DynamicPassage.astro";
 import OpenInButton from "@components/OpenInButton.astro";
@@ -69,9 +71,16 @@ const isPrimeVideo = (() => {
 })();
 
 type Reference = CollectionEntry<"references">;
+
+const season = await getEntry(entry.data.season);
+const breadcrumbs = Astro.site && [getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: season.data.title, path: `/${seasonId}/` },
+    { name: entry.data.title, path: `/${seasonId}/${entry.data.episode}/` },
+], Astro.site)];
 ---
 
-<Base title={`${entry.data.title} | Scriptures of The Chosen`}>
+<Base title={`${entry.data.title} | Scriptures of The Chosen`} schemas={breadcrumbs}>
     <NavigationBar />
     <main class="u-guttered" data-episode-id={entry.id}>
         <NextAndPrevLinks next={nextData} prev={prevData} itemLabel="Episode" />
