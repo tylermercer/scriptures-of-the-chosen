@@ -8,6 +8,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@utils': new URL('./src/utils', import.meta.url).pathname,
+      // Astro's virtual modules don't exist outside Astro; these stand in for them.
+      'astro:env/client': new URL('./tests/mocks/astro-env-client.ts', import.meta.url).pathname,
     },
   },
 });

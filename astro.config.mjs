@@ -2,7 +2,7 @@ import cloudflare from "@astrojs/cloudflare";
 import sitemap from "@astrojs/sitemap";
 import icon from 'astro-icon';
 import metaTags from "astro-meta-tags";
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import { FontaineTransform } from 'fontaine';
 import { execSync } from 'node:child_process';
 import rawFonts from './src/plugins/vite/rawFonts.js';
@@ -25,6 +25,14 @@ export default defineConfig({
     imageService: 'compile',
   }),
   site: "https://scripturesofthechosen.tylermercer.net",
+  env: {
+    schema: {
+      // Set by CI when building a pull request's preview deploy (see src/utils/env.ts).
+      IS_PR_DEPLOY: envField.boolean({ context: "client", access: "public", default: false }),
+      // Set when a coding agent builds the site to check its work.
+      CLAUDE_ENV: envField.boolean({ context: "client", access: "public", default: false }),
+    },
+  },
   integrations: [
     sitemap({
       // Translation fragments are fetched by pages, not visited directly
