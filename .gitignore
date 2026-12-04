@@ -29,6 +29,9 @@ pnpm-debug.log*
 # preliminary assets
 raw-assets/
 
+# build caches (such as rendered OG images), saved between CI runs
+assets-cache/
+
 # wrangler
 .wrangler/
 

@@ -123,7 +123,10 @@ jobs:
           # deploy reports it, so it's built from the Preview's name, in the format Workers
           # Previews use: <preview-name>-<worker-name>.<subdomain>.workers.dev.
           PREVIEW_ORIGIN: https://${{ steps.extract_vars.outputs.preview_name }}-scripturesofthechosen.tmercer.workers.dev
-        run: pnpm build
+        run: |
+          pnpm build
+          # Drop cache entries no build has used in 30 days, before the cache is saved.
+          pnpm prune-assets-cache || echo "::warning::Pruning assets-cache failed"
 
       - name: Deploy preview to Cloudflare
         id: deploy

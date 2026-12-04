@@ -76,7 +76,10 @@ jobs:
         env:
           COMMIT_HASH: ${{ github.sha }}
           GOOGLE_SHEET_APP_URL: ${{ secrets.GOOGLE_SHEET_APP_URL }}
-        run: pnpm build
+        run: |
+          pnpm build
+          # Drop cache entries no build has used in 30 days, before the cache is saved.
+          pnpm prune-assets-cache || echo "::warning::Pruning assets-cache failed"
 
       - name: Deploy to Cloudflare
         # --strict stops the deploy if it would delete or change resources configured in the
