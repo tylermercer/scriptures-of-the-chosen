@@ -1,12 +1,31 @@
 # Agent Instructions
 
+## Codebase Overview & Directories
+
+- **`src/`**: the Astro site: `components/`, `layouts/`, `pages/`, `styles/`, `utils/`, `stores/` (nanostores shared by client scripts), `content/` (the one-off Markdown pages) and `integrations/` (Astro integrations used by `astro.config.mjs`). `src/content.config.ts` loads the seasons, episodes and references from `data/`, and fetches the passages' text from the Bible API at build time. `src/site.ts` holds the site's name and description.
+- **`data/`**: the CSV files the site is built from: `seasons.csv`, `episodes.csv`, and one file of scripture references per episode in `references/`.
+- **`lib/`**: **git submodule** of utilities shared with other sites (file system caches, Vite and Sass plugins, small helpers). It follows `main`; update it with `git submodule update --remote lib`.
+- **`scripts/`**: development and CI scripts, such as `worktree.sh` and `prune-assets-cache.ts`.
+- **`tests/`**: Playwright end-to-end tests (`pnpm test:e2e`), and in `tests/mocks/` the mocks Vitest uses for `astro:*` modules. Unit tests sit next to the code they test, as `*.test.ts`.
+- **`DESIGN.md`**: the site's visual design: its look, colors, type and components. Read it before changing how the site looks, and update it when the design changes.
+
+## TypeScript and Code Conventions
+
+- **Use `undefined` instead of `null`** for optional or missing values in new types, interfaces, schemas and helper functions. Older code (such as the content schemas) still uses `null`; don't change it in passing.
+- **No `any`**: explicit `any` and `as any` are disallowed in new code. Use specific types, type-safe parsing, or `unknown` with narrowing.
+
+## Git
+
+- **Never create merge commits.** To bring a branch up to date with `main`, rebase it onto `main` (`git rebase origin/main`) and push with `git push --force-with-lease`. Don't use `git merge`, or `git pull` without `--rebase` or `--ff-only`.
+
+## Styles
+
+- **Naming:** styles live in `src/styles/`. Layout classes start with `l-` and utility classes with `u-`; reuse them before writing new CSS.
+- **Avoid `!important`**: override a rule with one that comes later in the source order and has at least the same specificity.
+
 ## Secrets
 
 - **Don't read env files**: `.env*` and `.dev.vars` hold secrets, and `.claude/settings.json` denies reading them. To find out which variables exist, read the code that uses them, not the files.
-
-## Codebase Overview & Directories
-
-- **`lib/`**: **git submodule** of utilities shared with other sites (file system caches, Vite and Sass plugins, small helpers). It follows `main`; update it with `git submodule update --remote lib`.
 
 ## Markdown
 
