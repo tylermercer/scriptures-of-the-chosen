@@ -8,6 +8,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { markdownOptions } from './src/markdownOptions.ts';
 import { execSync } from 'node:child_process';
 import rawFonts from './src/plugins/vite/rawFonts.js';
+import devHostname from './src/integrations/devHostname.ts';
 
 const getCommitHash = () => {
   if (process.env.COMMIT_HASH) return process.env.COMMIT_HASH;
@@ -42,6 +43,9 @@ export default defineConfig({
     }),
     icon(),
     metaTags(),
+    // Prints the dev server's address as sotc.localhost, so this site's cookies and storage
+    // don't mix with other projects'.
+    devHostname('sotc'),
   ],
   scopedStyleStrategy: 'class',
   markdown: {
@@ -55,9 +59,6 @@ export default defineConfig({
   // own KV namespace under `previews` in wrangler.jsonc.
   session: false,
   vite: {
-    server: {
-      hostname: 'sotc.localhost'
-    },
     plugins: [
       rawFonts(['.woff']),
       // Adds size-adjusted local fallbacks ("Inter Variable fallback" etc.) for
