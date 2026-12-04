@@ -7,7 +7,6 @@ import { FontaineTransform } from 'fontaine';
 import { satteri } from '@astrojs/markdown-satteri';
 import { markdownOptions } from './src/markdownOptions.ts';
 import { execSync } from 'node:child_process';
-import rawFonts from './src/plugins/vite/rawFonts.js';
 import devHostname from './src/integrations/devHostname.ts';
 import serviceWorker from './src/integrations/serviceWorker.ts';
 
@@ -27,6 +26,10 @@ export default defineConfig({
   output: "static",
   adapter: cloudflare({
     imageService: 'compile',
+    // Prerender static pages in Node rather than workerd, so build-time code can use Node: the
+    // Open Graph images (src/pages/og-images/) render with sharp and read their fonts from disk.
+    // Server-rendered routes still run in workerd.
+    prerenderEnvironment: 'node',
   }),
   site: "https://scripturesofthechosen.tylermercer.net",
   env: {
@@ -64,7 +67,6 @@ export default defineConfig({
   session: false,
   vite: {
     plugins: [
-      rawFonts(['.woff']),
       // Adds size-adjusted local fallbacks ("Inter Variable fallback" etc.) for
       // the Fontsource fonts, so text doesn't shift when the web fonts load.
       // The font stacks in theme.css name these fallbacks explicitly, since
@@ -76,6 +78,17 @@ export default defineConfig({
         },
       }),
     ],
+    ssr: {
+      // Node modules the build-time Open Graph image rendering uses, left for Node to load.
+      external: [
+        'astro/container',
+        'crypto',
+        'fs',
+        'path',
+        'sharp',
+        'esbuild',
+      ].flatMap(id => [id, `node:${id}`]),
+    },
     define: {
       'import.meta.env.COMMIT_SHORT_HASH': JSON.stringify(commitShortHash),
       // Set by the PR deploy workflow to the preview's own address, so link
