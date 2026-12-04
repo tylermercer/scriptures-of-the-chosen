@@ -77,7 +77,15 @@ Before opening a pull request, run `pnpm set-pr-demo-path <path>` and commit the
 
 ## Page Metadata
 
-`src/layouts/Base.astro` writes each page's `<title>`, description, canonical link, and Open Graph and Twitter tags for link previews. Pass `noindex` for pages that shouldn't be in search results, such as the 404 and offline pages, and add their paths to the sitemap `filter` in `astro.config.mjs`. The site's name and default description are in `src/site.ts`.
+`src/layouts/Base.astro` writes each page's `<title>`, description, canonical link, and Open Graph and Twitter tags for link previews. Pass `image` and `imageAlt` for a page with its own preview image (otherwise it gets a generated one: see below). Pass `noindex` for pages that shouldn't be in search results, such as the 404 and offline pages, and add their paths to the sitemap `filter` in `astro.config.mjs`. The site's name and default description are in `src/site.ts`.
+
+## Open Graph Images
+
+Every page that isn't `noindex` gets a generated 1200×630 link preview image, unless it passes its own `image`. `src/pages/og-images/[...page].png.ts` renders one at build time for each page in `ogImagePages()` (`src/pages/og-images/_og-utils/pages.ts`: the home, about and by-book pages, and every season, episode, book and chapter page), at `ogImagePath()` from `src/utils/ogImagePath.ts` (`/og-images/home.png`, `/og-images/s1/e1.png`). Other pages use the home page's. When adding a kind of page, add it to `ogImagePages()`, with the same path its route builds. On PR deploys, `Base.astro` links the images at the preview's own address (`PREVIEW_ORIGIN`).
+
+- **Design:** `_og-utils/OgImage.astro`, rendered to PNG by Satori with `lib/og-image/OgImageRenderer.ts`. Satori supports only some CSS (every element is a flexbox, no custom properties, no inline text flow), so `_og-utils/renderer.ts` passes in the theme's colors and the site's name, and the description is set word by word. It reads EB Garamond and Inter from Fontsource's static `.woff` files (`@fontsource/eb-garamond`, `@fontsource/inter`), since Satori can't read `.woff2`. Open `/og-images/home.png` in `astro dev` to see a change.
+- **Cache:** images are cached in `assets-cache/og-images`, keyed on their text, the template's source, the site's name and its colors, so changing any of them renders them again.
+- **Node at build time:** rendering needs `sharp` and `fs`, so `astro.config.mjs` sets the Cloudflare adapter's `prerenderEnvironment: 'node'`. Prerendered routes can use Node; server-rendered routes still run in workerd.
 
 ## Working in Git Worktrees
 

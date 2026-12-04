@@ -11,19 +11,29 @@ import { DEFAULT_TRANSLATION } from "@utils/translations";
 import { INSTALLED_APP_CLASS, INSTALLED_APP_QUERY } from "@utils/installedApp";
 import { getWebSiteSchema, toJsonLd } from "@utils/schema";
 import { isLocalDev } from "@utils/env";
+import { OG_IMAGE_DIMENSIONS, ogImagePath } from "@utils/ogImagePath";
+import { ogImagePages } from "../pages/og-images/_og-utils/pages";
 import { SITE_DESCRIPTION, SITE_NAME } from "../site";
 import type { Thing, WithContext } from "schema-dts";
 
 export type Props = {
 	title: string;
 	description?: string;
+	/**
+	 * An image for link previews: a path on the site or a full URL, ideally 1200×630. Defaults to
+	 * the page's generated image if it's in `ogImagePages()` (src/pages/og-images/), or else the home
+	 * page's.
+	 */
+	image?: string | undefined;
+	/** Describes `image`, for people who can't see it. */
+	imageAlt?: string | undefined;
 	/** schema.org structured data for the page (see src/utils/schema.ts), rendered as JSON-LD. */
 	schemas?: WithContext<Thing>[] | undefined;
 	/** Keeps the page out of search results (and the sitemap: see astro.config.mjs), such as the 404 page. */
 	noindex?: boolean | undefined;
 };
 
-const { title, description = SITE_DESCRIPTION, schemas: pageSchemas = [], noindex = false } = Astro.props;
+const { title, description = SITE_DESCRIPTION, image, imageAlt, schemas: pageSchemas = [], noindex = false } = Astro.props;
 
 // The home page also describes the site as a whole.
 const isHomePage = Astro.url.pathname === "/";
@@ -35,12 +45,20 @@ const schemas = isHomePage && Astro.site
 // drop the " | Scriptures of The Chosen" suffix from their title.
 const ogTitle = title.replace(/ \| Scriptures of The Chosen$/, "");
 
-// One static preview image for every page (public/og-image.png, 1200×630).
+// Pages kept out of search engines don't need link previews, so they get no generated image.
+// Other pages get their own generated image if they're in ogImagePages(), or else the home page's.
+const ogPages = await ogImagePages();
+const ogPage = image || noindex
+	? undefined
+	: (ogPages.find((page) => page.pathname === Astro.url.pathname) ?? ogPages.find((page) => page.pathname === "/"));
+const generatedImage = ogPage && ogImagePath(ogPage.pathname);
+const imageSrc = image ?? generatedImage;
+// The generated image shows its page's title and description.
+const imageAltText = imageAlt ?? (ogPage ? `${ogPage.title}: ${ogPage.description}` : description);
 // Crawlers need absolute URLs, built from `site` in astro.config.mjs, or on a
 // PR deploy from that deploy's address (PREVIEW_ORIGIN), since the image may
 // not be in production yet.
-const ogImage = new URL("/og-image.png", import.meta.env.PREVIEW_ORIGIN || Astro.site);
-const ogImageAlt = "Scriptures of The Chosen: an unofficial scripture reference guide for The Chosen";
+const imageUrl = imageSrc ? new URL(imageSrc, import.meta.env.PREVIEW_ORIGIN || Astro.site) : undefined;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 
 const commitShortHash = import.meta.env.COMMIT_SHORT_HASH;
@@ -136,16 +154,25 @@ const themeColors = { light: "#fcfcfc", dark: "#1a1a1a" };
 		<meta name="twitter:title" content={ogTitle} />
 		<meta name="twitter:description" content={description} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={ogImage} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta name="twitter:image" content={ogImage} />
-		<meta property="og:image:alt" content={ogImageAlt} />
-		<meta name="twitter:image:alt" content={ogImageAlt} />
+		{imageUrl && (
+			<>
+				<meta property="og:image" content={imageUrl} />
+				{generatedImage && (
+					<>
+						<meta property="og:image:type" content="image/png" />
+						<meta property="og:image:width" content={String(OG_IMAGE_DIMENSIONS.width)} />
+						<meta property="og:image:height" content={String(OG_IMAGE_DIMENSIONS.height)} />
+					</>
+				)}
+				<meta name="twitter:image" content={imageUrl} />
+				<meta property="og:image:alt" content={imageAltText} />
+				<meta name="twitter:image:alt" content={imageAltText} />
+			</>
+		)}
 		<meta property="og:url" content={pageUrl} />
 		<meta property="og:locale" content="en_US" />
 		<meta property="og:site_name" content={SITE_NAME} />
-		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
 		<meta name="twitter:site" content="@tylermercerdev" />
 		<meta name="twitter:creator" content="@tylermercerdev" />
 		{schemas.length > 0 && <script type="application/ld+json" set:html={toJsonLd(schemas)} />}

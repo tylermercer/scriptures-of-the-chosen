@@ -1,0 +1,149 @@
+---
+// The Open Graph image every page shares the design of, in the site's dark theme: the page's title
+// (uppercase EB Garamond, in teal) and description under the SC wordmark. The home page's shows
+// the large SC monogram beside the site's name instead, since its title is the site's name.
+// Rendered to PNG by Satori (see renderer.ts), which supports a subset of CSS: every element is a
+// flexbox, and there are no custom properties, so the colors come in as props. See DESIGN.md,
+// "Open Graph images".
+import type { OG_IMAGE_COLORS } from './renderer';
+
+export interface Props {
+	title: string;
+	description: string;
+	siteName: string;
+	colors: typeof OG_IMAGE_COLORS;
+}
+
+export const partial = true;
+
+const { title, description, siteName, colors } = Astro.props;
+
+const isHome = title === siteName;
+const titleSize = title.length > 40 ? 64 : title.length > 22 ? 80 : 96;
+
+// "of" in the site's name is set small and lowercase, as on the home page.
+const nameParts = siteName.split(/\b(of)\b/i);
+// Satori lays out each element as a flex box, not inline text, so the description is set word by
+// word, letting the words wrap like text while "The Chosen" is in italics, as a title of a work.
+// Long descriptions are cut at a word to fit two lines.
+const MAX_DESCRIPTION_LENGTH = 100;
+const shortDescription = description.length > MAX_DESCRIPTION_LENGTH
+	? `${description.slice(0, MAX_DESCRIPTION_LENGTH).replace(/[\s,;:.]+\S*$/, '')}…`
+	: description;
+const descriptionWords = shortDescription
+	.split(/(The Chosen)/)
+	.flatMap((part) => part === 'The Chosen'
+		? [{ text: part, work: true }]
+		: part.split(/\s+/).filter(Boolean).map((text) => ({ text, work: false })));
+---
+
+<div class="root" style={`background-color: ${colors.gray950}; color: ${colors.gray100};`}>
+	{
+		isHome ? (
+			<div class="home">
+				<div class="monogram" style={`color: ${colors.primary400};`}>SC</div>
+				<div class="home-text">
+					<div class="name" style={`color: ${colors.primary400};`}>
+						{nameParts.map((part) =>
+							/^of$/i.test(part) ? <span class="of">of</span> : <span>{part.toUpperCase()}</span>,
+						)}
+					</div>
+					<div class="description">
+						{descriptionWords.map(({ text, work }) => <span class={work ? 'work' : undefined}>{text}</span>)}
+					</div>
+				</div>
+			</div>
+		) : (
+			<>
+				<div class="wordmark" style={`color: ${colors.gray300}; border-bottom: 2px solid ${colors.gray800};`}>
+					<span class="wordmark-sc" style={`color: ${colors.primary400};`}>SC</span>
+					{nameParts.map((part) =>
+						/^of$/i.test(part) ? <span class="of">of</span> : <span>{part.toUpperCase()}</span>,
+					)}
+				</div>
+				<div class="text">
+					<div class="title" style={`color: ${colors.primary400}; font-size: ${titleSize}px;`}>{title.toUpperCase()}</div>
+					<div class="description">
+						{descriptionWords.map(({ text, work }) => <span class={work ? 'work' : undefined}>{text}</span>)}
+					</div>
+				</div>
+			</>
+		)
+	}
+</div>
+
+<style is:inline>
+	div {
+		display: flex;
+	}
+	.root {
+		width: 100%;
+		height: 100%;
+		flex-direction: column;
+		padding: 64px 80px 72px;
+		font-family: 'Inter';
+	}
+	.home {
+		flex: 1;
+		align-items: center;
+	}
+	.monogram {
+		font-family: 'EB Garamond';
+		font-size: 260px;
+		line-height: 1;
+		margin-right: 72px;
+		padding-bottom: 24px;
+	}
+	.home-text {
+		flex-direction: column;
+		flex: 1;
+	}
+	.name {
+		flex-wrap: wrap;
+		font-family: 'EB Garamond';
+		font-size: 84px;
+		line-height: 1.05;
+	}
+	.name span {
+		margin-right: 20px;
+	}
+	.name .of {
+		font-size: 56px;
+		align-self: flex-start;
+		margin-top: 18px;
+	}
+	.wordmark {
+		align-items: baseline;
+		padding-bottom: 20px;
+		font-family: 'EB Garamond';
+		font-size: 36px;
+	}
+	.wordmark .of {
+		margin: 0 10px;
+		font-size: 28px;
+	}
+	.wordmark-sc {
+		margin-right: 20px;
+		font-size: 44px;
+	}
+	.text {
+		flex-direction: column;
+		margin-top: auto;
+	}
+	.title {
+		font-family: 'EB Garamond';
+		line-height: 1.05;
+	}
+	.description {
+		flex-wrap: wrap;
+		margin-top: 28px;
+		font-size: 36px;
+		line-height: 1.35;
+	}
+	.description span {
+		margin-right: 0.27em;
+	}
+	.description .work {
+		font-style: italic;
+	}
+</style>

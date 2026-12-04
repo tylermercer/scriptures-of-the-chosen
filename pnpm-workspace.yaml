@@ -2,4 +2,6 @@ allowBuilds:
   # sass's file watcher; the site doesn't need its native build.
   '@parcel/watcher': false
   esbuild: true
+  # Fetches sharp's native image library, which the Open Graph images render with.
+  sharp: true
   workerd: true
