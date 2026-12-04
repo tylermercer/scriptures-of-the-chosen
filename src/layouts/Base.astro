@@ -10,6 +10,8 @@ import "modern-normalize/modern-normalize.css";
 import { DEFAULT_TRANSLATION } from "@utils/translations";
 import { INSTALLED_APP_CLASS, INSTALLED_APP_QUERY } from "@utils/installedApp";
 import { getWebSiteSchema, toJsonLd } from "@utils/schema";
+import { isLocalDev } from "@utils/env";
+import { SITE_DESCRIPTION, SITE_NAME } from "../site";
 import type { Thing, WithContext } from "schema-dts";
 
 export type Props = {
@@ -17,12 +19,11 @@ export type Props = {
 	description?: string;
 	/** schema.org structured data for the page (see src/utils/schema.ts), rendered as JSON-LD. */
 	schemas?: WithContext<Thing>[] | undefined;
+	/** Keeps the page out of search results (and the sitemap: see astro.config.mjs), such as the 404 page. */
+	noindex?: boolean | undefined;
 };
 
-const SITE_NAME = "Scriptures of The Chosen";
-const SITE_DESCRIPTION = "A fan-made scripture reference for The Chosen";
-
-const { title, description = SITE_DESCRIPTION, schemas: pageSchemas = [] } = Astro.props;
+const { title, description = SITE_DESCRIPTION, schemas: pageSchemas = [], noindex = false } = Astro.props;
 
 // The home page also describes the site as a whole.
 const isHomePage = Astro.url.pathname === "/";
@@ -127,7 +128,7 @@ const themeColors = { light: "#fcfcfc", dark: "#1a1a1a" };
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={pageUrl} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
 
 		<!-- Link previews (Slack, Discord, iMessage) read these. -->
 		<meta property="og:type" content="website" />
@@ -160,14 +161,34 @@ const themeColors = { light: "#fcfcfc", dark: "#1a1a1a" };
 		<script is:inline define:vars={{ commitShortHash }}>
 			console.log(`Scriptures of The Chosen, build ${commitShortHash}`);
 		</script>
-		<script is:inline>
-			if ("serviceWorker" in navigator) {
-				window.addEventListener("load", () => {
-					navigator.serviceWorker.register("/sw.js").catch((err) => {
-						console.error("Service worker registration failed", err);
-					});
-				});
-			}
-		</script>
+		{
+			isLocalDev ? (
+				// The dev server has no service worker (it would serve stale Vite bundles), but one
+				// registered by a production build at this address would still control these pages.
+				// Remove it and its caches.
+				<script is:inline>
+					if ("serviceWorker" in navigator) {
+						navigator.serviceWorker.getRegistrations().then(function (registrations) {
+							registrations.forEach(function (registration) { registration.unregister(); });
+						});
+						if ("caches" in window) {
+							caches.keys().then(function (keys) { keys.forEach(function (key) { caches.delete(key); }); });
+						}
+					}
+				</script>
+			) : (
+				// Offline reading (src/service-worker.ts). Pages are network first, so a new worker
+				// taking over doesn't need a reload.
+				<script is:inline>
+					if ("serviceWorker" in navigator) {
+						window.addEventListener("load", function () {
+							navigator.serviceWorker.register("/sw.js").catch(function (err) {
+								console.error("Service worker registration failed", err);
+							});
+						});
+					}
+				</script>
+			)
+		}
 	</body>
 </html>

@@ -9,6 +9,7 @@ import { markdownOptions } from './src/markdownOptions.ts';
 import { execSync } from 'node:child_process';
 import rawFonts from './src/plugins/vite/rawFonts.js';
 import devHostname from './src/integrations/devHostname.ts';
+import serviceWorker from './src/integrations/serviceWorker.ts';
 
 const getCommitHash = () => {
   if (process.env.COMMIT_HASH) return process.env.COMMIT_HASH;
@@ -38,14 +39,17 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // Translation fragments are fetched by pages, not visited directly
-      filter: (page) => !new URL(page).pathname.startsWith('/fragments/'),
+      // Translation fragments are fetched by pages, not visited directly, and the 404 and offline
+      // pages are noindex.
+      filter: (page) => !['/fragments/', '/404', '/offline'].some((path) => new URL(page).pathname.startsWith(path)),
     }),
     icon(),
     metaTags(),
     // Prints the dev server's address as sotc.localhost, so this site's cookies and storage
     // don't mix with other projects'.
     devHostname('sotc'),
+    // Builds the service worker (src/service-worker.ts), which keeps pages for offline reading.
+    serviceWorker({ src: './src/service-worker.ts' }),
   ],
   scopedStyleStrategy: 'class',
   markdown: {
