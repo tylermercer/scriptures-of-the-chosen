@@ -6,14 +6,10 @@ interface ImportMetaEnv {
     readonly COMMIT_SHORT_HASH: string;
 }
 
-interface Env {
-    SENDGRID_API_KEY: string;
-    SENDGRID_LIST_ID: string;
-    SENDGRID_WELCOME_TEMPLATE_ID: string;
-    SENDGRID_UNSUBSCRIBE_GROUP_ID: `${number}`;
-    TURNSTILE_SECRET_KEY: string;
-}
-
+// `Env` is generated from wrangler.jsonc and example.dev.vars by `pnpm types`
+// (worker-configuration.d.ts). It's generated without the Workers runtime types,
+// whose globals clash with the DOM's, so this declares the one runtime module the
+// site imports.
 declare module "cloudflare:workers" {
     export const env: Env;
 }

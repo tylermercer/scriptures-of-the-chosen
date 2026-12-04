@@ -12,6 +12,16 @@
 
 - **Astro sessions are off** (`session: false` in `astro.config.mjs`), because the Cloudflare adapter's `SESSION` KV binding stops Workers Previews from deploying. To use sessions, turn them back on and give previews their own KV namespace under `previews` in `wrangler.jsonc`.
 
+## Verifying Work
+
+Before finishing a change, run:
+
+1. `pnpm check`: generates the Worker types (`pnpm types`) and type checks the project with `astro check`.
+2. `pnpm test`: the unit tests.
+3. `pnpm build`: then look at the built HTML in `dist/` for pages the change affects.
+
+Secrets the Worker reads are listed, with placeholder values, in `example.dev.vars`; add new ones there, since `pnpm types` generates the `Env` type from it.
+
 ## Astroflare
 
 This site was made from the [Astroflare](https://github.com/tylermercer/astro-cloudflare-starter) template. `astroflare.json` records which of the template's upgrade recipes the site has.
