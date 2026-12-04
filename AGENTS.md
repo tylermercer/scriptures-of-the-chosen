@@ -60,6 +60,15 @@ Before opening a pull request, run `pnpm set-pr-demo-path <path>` and commit the
 
 `src/layouts/Base.astro` writes each page's `<title>`, description, canonical link, and Open Graph and Twitter tags for link previews. Pass `noindex` for pages that shouldn't be in search results, such as the 404 and offline pages, and add their paths to the sitemap `filter` in `astro.config.mjs`. The site's name and default description are in `src/site.ts`.
 
+## Working in Git Worktrees
+
+A fresh worktree can't build without setup: it lacks the untracked `.env*` and `.dev.vars` files, the `lib` submodule and `node_modules`. It also starts without `assets-cache/`, so its first build regenerates every cached asset.
+
+- **New worktree:** `pnpm worktree new <path> <branch> [<base>]` adds the worktree, creating `<branch>` from `<base>` (default `origin/main`) unless it exists, and then sets it up.
+- **Worktree made another way** (for example by an agent tool): run `pnpm worktree setup` inside it.
+
+Setup symlinks the main checkout's untracked `.env*` and `.dev.vars*` files, checks out `lib`, runs `pnpm install --frozen-lockfile`, and copies the main checkout's `assets-cache/`. The cache is copied, not shared, so parallel builds never write the same file.
+
 ## Astroflare
 
 This site was made from the [Astroflare](https://github.com/tylermercer/astro-cloudflare-starter) template. `astroflare.json` records which of the template's upgrade recipes the site has.

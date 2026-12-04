@@ -16,6 +16,7 @@
 		"astro": "astro",
 		"set-pr-demo-path": "bash scripts/set-pr-demo-path.sh",
 		"prune-assets-cache": "tsx scripts/prune-assets-cache.ts",
+		"worktree": "bash scripts/worktree.sh",
 		"generate-pwa-assets": "pwa-assets-generator",
 		"screenshots": "node --experimental-strip-types scripts/manifest-screenshots.ts"
 	},
