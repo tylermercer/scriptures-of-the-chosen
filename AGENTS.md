@@ -52,6 +52,14 @@ Before opening a pull request, run `pnpm set-pr-demo-path <path>` and commit the
 
 `src/utils/schema.ts` builds schema.org JSON-LD, typed with `schema-dts`. Pass a page's schemas to `Base.astro` through its `schemas` prop; it renders them in one `<script type="application/ld+json">` and adds the `WebSite` schema on the home page. The season, episode and by-book pages pass breadcrumbs (`getBreadcrumbSchema`). The helpers take the site's URL (`Astro.site`) and make every URL absolute; serialize with `toJsonLd`, which escapes `<`.
 
+## Offline Reading (Service Worker)
+
+`src/service-worker.ts` is bundled to `/sw.js` by `src/integrations/serviceWorker.ts` after each build, and registered by `Base.astro` everywhere except local development (where it would serve stale Vite bundles). Pages are network first and kept for offline reading; `/_astro/` files are cache first; anything else on the site (including the translation fragments) is network first. Its routing decisions are in `src/utils/serviceWorkerRouting.ts`, with tests: change them there. When the network is down, a page that isn't cached gets `src/pages/offline.astro`, which lists the cached pages. To throw away every cache, bump the versions in `CACHE_NAMES`. Server-rendered routes under `/api/` and the analytics beacon are never cached; add other live routes to `cacheStrategyFor`.
+
+## Page Metadata
+
+`src/layouts/Base.astro` writes each page's `<title>`, description, canonical link, and Open Graph and Twitter tags for link previews. Pass `noindex` for pages that shouldn't be in search results, such as the 404 and offline pages, and add their paths to the sitemap `filter` in `astro.config.mjs`. The site's name and default description are in `src/site.ts`.
+
 ## Astroflare
 
 This site was made from the [Astroflare](https://github.com/tylermercer/astro-cloudflare-starter) template. `astroflare.json` records which of the template's upgrade recipes the site has.
