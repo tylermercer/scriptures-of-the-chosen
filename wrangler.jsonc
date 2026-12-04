@@ -8,7 +8,7 @@
     "not_found_handling": "404-page",
     "binding": "ASSETS",
   },
-  "compatibility_date": "2026-06-30",
+  "compatibility_date": "2026-08-20",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
