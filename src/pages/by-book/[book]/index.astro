@@ -1,4 +1,5 @@
 ---
+import { getBreadcrumbSchema } from "@utils/schema";
 import fitHeading from "@utils/fitHeading";
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
@@ -35,9 +36,15 @@ allReferences.forEach(ref => {
         refCountByChapter.set(ref.data.chapter, (refCountByChapter.get(ref.data.chapter) || 0) + 1);
     }
 });
+
+const breadcrumbs = Astro.site && [getBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "By Book", path: "/by-book/" },
+    { name: book, path: `/by-book/${bookSlug}/` },
+], Astro.site)];
 ---
 
-<Base title={`${book} | Scriptures of The Chosen`}>
+<Base title={`${book} | Scriptures of The Chosen`} schemas={breadcrumbs}>
     <NavigationBar />
     <main class="u-guttered">
         <nav aria-label="Breadcrumbs" class="breadcrumbs">
