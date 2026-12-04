@@ -4,6 +4,8 @@ import icon from 'astro-icon';
 import metaTags from "astro-meta-tags";
 import { defineConfig, envField } from 'astro/config';
 import { FontaineTransform } from 'fontaine';
+import { satteri } from '@astrojs/markdown-satteri';
+import { markdownOptions } from './src/markdownOptions.ts';
 import { execSync } from 'node:child_process';
 import rawFonts from './src/plugins/vite/rawFonts.js';
 
@@ -42,6 +44,11 @@ export default defineConfig({
     metaTags(),
   ],
   scopedStyleStrategy: 'class',
+  markdown: {
+    // Sätteri, a fast Markdown processor written in Rust. Its options (and any plugins) are in
+    // src/markdownOptions.ts.
+    processor: satteri(markdownOptions),
+  },
   // The site doesn't use Astro sessions. Without this, the Cloudflare adapter adds a SESSION KV
   // binding, which Workers Previews (`wrangler preview`) can't deploy because previews don't
   // inherit production bindings. Remove it if you start using sessions, and give previews their
