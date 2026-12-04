@@ -14,6 +14,7 @@
 		"test": "vitest run",
 		"test:e2e": "playwright test",
 		"astro": "astro",
+		"set-pr-demo-path": "bash scripts/set-pr-demo-path.sh",
 		"generate-pwa-assets": "pwa-assets-generator",
 		"screenshots": "node --experimental-strip-types scripts/manifest-screenshots.ts"
 	},
