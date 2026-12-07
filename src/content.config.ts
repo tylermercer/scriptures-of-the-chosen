@@ -87,6 +87,11 @@ const episodes = defineCollection({
       .string()
       .optional()
       .transform((text) => text || undefined),
+    // A YouTube video ID, embedded on the episode's page (such as a trailer)
+    trailerYouTubeId: z
+      .string()
+      .optional()
+      .transform((id) => id || undefined),
   }),
 });
 

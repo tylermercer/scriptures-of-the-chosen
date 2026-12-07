@@ -19,6 +19,7 @@ import toWithNextAndPrev, {
 } from "@utils/toWithNextAndPrev";
 import type { GetStaticPaths } from "astro";
 import { Icon } from "astro-icon/components";
+import { YouTube } from "@astro-community/astro-embed-youtube";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export const getStaticPaths = (async () => {
@@ -108,6 +109,16 @@ const breadcrumbs = Astro.site && [getBreadcrumbSchema([
             )}
             <Icon name="fluent:open-16-regular" />
         </a>
+        {
+            entry.data.trailerYouTubeId && (
+                <YouTube
+                    id={entry.data.trailerYouTubeId}
+                    title="Trailer"
+                    playlabel="Play the trailer"
+                    class="trailer"
+                />
+            )
+        }
         <div class="scriptures-header">
             <h2>Scriptures</h2>
             <div class="header-actions">
@@ -280,6 +291,12 @@ const breadcrumbs = Astro.site && [getBreadcrumbSchema([
             box-shadow: 0px 6px 6px var(--shadow-color);
             background-color: var(--primary-600);
         }
+    }
+
+    .trailer {
+        margin-top: var(--space-m);
+        border-radius: 0.4em;
+        overflow: hidden;
     }
 
     .scriptures-header {
