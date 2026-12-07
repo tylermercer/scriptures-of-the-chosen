@@ -96,13 +96,14 @@ const breadcrumbs = Astro.site && [getBreadcrumbSchema([
             )
         }
         <a class="watch" href={entry.data.watchUrl} target="_blank">
-            Watch{" "}
-            {isPrimeVideo ? (
-                <span>on Prime Video</span>
+            {entry.data.watchLinkText ? (
+                <span>{entry.data.watchLinkText}</span>
+            ) : isPrimeVideo ? (
+                <span>Watch on Prime Video</span>
             ) : (
                 <>
-                    <span class="u-desktop-only">on TheChosen.tv</span>
-                    <span class="u-mobile-only">in the Chosen app</span>
+                    <span class="u-desktop-only">Watch on TheChosen.tv</span>
+                    <span class="u-mobile-only">Watch in the Chosen app</span>
                 </>
             )}
             <Icon name="fluent:open-16-regular" />

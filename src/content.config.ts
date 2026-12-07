@@ -82,6 +82,11 @@ const episodes = defineCollection({
     season: reference('seasons'),
     episode: z.string(),
     watchUrl: z.url(),
+    // Replaces the "Watch on…" text, for episodes that can't be watched yet
+    watchLinkText: z
+      .string()
+      .optional()
+      .transform((text) => text || undefined),
   }),
 });
 
