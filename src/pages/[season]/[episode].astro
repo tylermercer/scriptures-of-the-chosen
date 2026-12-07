@@ -52,6 +52,9 @@ const timedReferences = references
     .sort((a, b) => parseTime(a.data.timeRange) - parseTime(b.data.timeRange));
 const contextReferences = references.filter((ref) => !ref.data.timeRange);
 
+// An episode with no references yet shows its trailer in their place
+const trailerYouTubeId = references.length === 0 ? entry.data.trailerYouTubeId : undefined;
+
 const prevData = prev && {
     label: prev.data.title,
     url: `/${prev.data.season.id}/${prev.data.episode}`,
@@ -109,78 +112,79 @@ const breadcrumbs = Astro.site && [getBreadcrumbSchema([
             )}
             <Icon name="fluent:open-16-regular" />
         </a>
-        {
-            entry.data.trailerYouTubeId && (
-                <YouTube
-                    id={entry.data.trailerYouTubeId}
-                    title="Trailer"
-                    playlabel="Play the trailer"
-                    class="trailer"
-                />
-            )
-        }
-        <div class="scriptures-header">
-            <h2>Scriptures</h2>
-            <div class="header-actions">
-                <TranslationSwitcher />
-                <ReferenceFilters />
-                <button id="start-reveal-mode" class="reveal-button">
-                    <Icon name="fluent:eye-tracking-16-filled" class="reveal-icon" />
-                    <Icon name="fluent:arrow-reset-20-filled" class="reset-icon" style="display: none;" />
-                    <span class="button-label">Reveal at time</span>
-                </button>
-            </div>
-        </div>
-        <p>
-            <ReferencesSummary references={references} />
-        </p>
-        <ol class="references-list">
-            {
-                timedReferences.map((ref: Reference) => (
-                    <li
-                        class="reference-item"
-                        data-time-range={ref.data.timeRange}
-                        data-type={ref.data.type}
-                        id={ref.id}
-                    >
-                        <div class="reveal-overlay" hidden>
-                            Coming up in <span class="reveal-countdown"></span>
-                        </div>
-                        <div class="reference-content">
-                            <h3>{standardizeScripture(ref.data.passage)}</h3>
-                            <div class="reference-subheader">
-                                {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
-                                {ref.data.timeRange && <> &bull; {ref.data.timeRange}</>}
-                            </div>
-                            <p>{ref.data.notes}</p>
-                            <DynamicPassage reference={ref} />
-                            <OpenInButton passage={standardizeScripture(ref.data.passage)} />
-                        </div>
-                    </li>
-                ))
-            }
-        </ol>
-
-        {
-            contextReferences.length > 0 && (
-                <div class="context-section" id="context-section">
-                    <h2>Episode-wide context</h2>
-                    <ol>
-                        {contextReferences.map((ref: Reference) => (
-                            <li id={ref.id} data-type={ref.data.type}>
-                                <h3>{standardizeScripture(ref.data.passage)}</h3>
-                                <div class="reference-subheader">
-                                    {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
-                                </div>
-                                <p>{ref.data.notes}</p>
-                                <DynamicPassage reference={ref} />
-                                <OpenInButton passage={standardizeScripture(ref.data.passage)} />
-                            </li>
-                        ))}
-                    </ol>
+        {trailerYouTubeId ? (
+            <YouTube
+                id={trailerYouTubeId}
+                title="Trailer"
+                playlabel="Play the trailer"
+                class="trailer"
+            />
+        ) : (
+            <>
+                <div class="scriptures-header">
+                    <h2>Scriptures</h2>
+                    <div class="header-actions">
+                        <TranslationSwitcher />
+                        <ReferenceFilters />
+                        <button id="start-reveal-mode" class="reveal-button">
+                            <Icon name="fluent:eye-tracking-16-filled" class="reveal-icon" />
+                            <Icon name="fluent:arrow-reset-20-filled" class="reset-icon" style="display: none;" />
+                            <span class="button-label">Reveal at time</span>
+                        </button>
+                    </div>
                 </div>
-            )
-        }
+                <p>
+                    <ReferencesSummary references={references} />
+                </p>
+                <ol class="references-list">
+                    {
+                        timedReferences.map((ref: Reference) => (
+                            <li
+                                class="reference-item"
+                                data-time-range={ref.data.timeRange}
+                                data-type={ref.data.type}
+                                id={ref.id}
+                            >
+                                <div class="reveal-overlay" hidden>
+                                    Coming up in <span class="reveal-countdown"></span>
+                                </div>
+                                <div class="reference-content">
+                                    <h3>{standardizeScripture(ref.data.passage)}</h3>
+                                    <div class="reference-subheader">
+                                        {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
+                                        {ref.data.timeRange && <> &bull; {ref.data.timeRange}</>}
+                                    </div>
+                                    <p>{ref.data.notes}</p>
+                                    <DynamicPassage reference={ref} />
+                                    <OpenInButton passage={standardizeScripture(ref.data.passage)} />
+                                </div>
+                            </li>
+                        ))
+                    }
+                </ol>
+
+                {
+                    contextReferences.length > 0 && (
+                        <div class="context-section" id="context-section">
+                            <h2>Episode-wide context</h2>
+                            <ol>
+                                {contextReferences.map((ref: Reference) => (
+                                    <li id={ref.id} data-type={ref.data.type}>
+                                        <h3>{standardizeScripture(ref.data.passage)}</h3>
+                                        <div class="reference-subheader">
+                                            {ref.data.type === "context" ? "REFERENCED" : ref.data.type.toUpperCase()}
+                                        </div>
+                                        <p>{ref.data.notes}</p>
+                                        <DynamicPassage reference={ref} />
+                                        <OpenInButton passage={standardizeScripture(ref.data.passage)} />
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    )
+                }
+            </>
+        )}
 
     </main>
     <Footer />
