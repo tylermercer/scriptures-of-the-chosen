@@ -110,7 +110,8 @@ const descriptionWords = shortDescription
 	.name .of {
 		font-size: 56px;
 		align-self: flex-start;
-		margin-top: 18px;
+		/* Not margin-top, which Satori ignores on an align-self: flex-start item in a wrapping row. */
+		padding-top: 18px;
 	}
 	.wordmark {
 		align-items: baseline;
