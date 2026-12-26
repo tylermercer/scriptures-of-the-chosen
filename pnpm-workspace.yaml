@@ -5,3 +5,11 @@ allowBuilds:
   # Fetches sharp's native image library, which the Open Graph images render with.
   sharp: true
   workerd: true
+overrides:
+  # Security fixes that these packages' latest releases don't pull in themselves. Remove each one
+  # when `pnpm audit` stays clean without it.
+  'css-select@6>css-what': ^8.1.0
+  'css-select@6>domutils': ^4.1.0
+  'svgo@4>css-what': ^8.1.0
+  'sharp-ico>sharp': ^0.35.6
+  'rollup@3': ^3.30.0
