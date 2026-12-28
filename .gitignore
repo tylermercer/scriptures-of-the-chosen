@@ -4,6 +4,8 @@ functions/
 # generated types
 .astro/
 worker-configuration.d.ts
+# Varlock's types for the variables in .env.schema, written whenever it loads them
+/env.d.ts
 
 # dependencies
 node_modules/
@@ -39,6 +41,7 @@ assets-cache/
 playwright-report/
 test-results/
 # local secrets
+.env.*.local
 .dev.vars
 
 # Claude-created worktrees
