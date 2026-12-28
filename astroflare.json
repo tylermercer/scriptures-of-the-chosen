@@ -27,6 +27,7 @@
     "0024-service-worker-offline": "applied",
     "0025-worktree-script": "applied",
     "0026-agents-md-conventions": "applied",
-    "0027-og-images": "applied"
+    "0027-og-images": "applied",
+    "0028-cloudflare-workers-types": { "status": "applied", "revision": 1 }
   }
 }
