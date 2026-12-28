@@ -8,8 +8,9 @@ export default defineConfig({
   resolve: {
     alias: {
       '@utils': new URL('./src/utils', import.meta.url).pathname,
-      // Astro's virtual modules don't exist outside Astro; these stand in for them.
-      'astro:env/client': new URL('./tests/mocks/astro-env-client.ts', import.meta.url).pathname,
+      // Varlock's `ENV` is filled in by its Astro integration, which tests don't run; this stands
+      // in for it, so tests don't depend on anyone's .env files.
+      'varlock/env': new URL('./tests/mocks/varlock-env.ts', import.meta.url).pathname,
     },
   },
 });

@@ -1,8 +1,9 @@
 import cloudflare from "@astrojs/cloudflare";
+import varlock from '@varlock/astro-integration';
 import sitemap from "@astrojs/sitemap";
 import icon from 'astro-icon';
 import metaTags from "astro-meta-tags";
-import { defineConfig, envField } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import { FontaineTransform } from 'fontaine';
 import { satteri } from '@astrojs/markdown-satteri';
 import { markdownOptions } from './src/markdownOptions.ts';
@@ -34,15 +35,11 @@ export default defineConfig({
     prerenderEnvironment: 'node',
   }),
   site: "https://scripturesofthechosen.tylermercer.net",
-  env: {
-    schema: {
-      // Set by CI when building a pull request's preview deploy (see src/utils/env.ts).
-      IS_PR_DEPLOY: envField.boolean({ context: "client", access: "public", default: false }),
-      // Set when a coding agent builds the site to check its work.
-      CLAUDE_ENV: envField.boolean({ context: "client", access: "public", default: false }),
-    },
-  },
   integrations: [
+    // Loads and checks the environment variables declared in .env.schema, and gives code typed
+    // access to them with `import { ENV } from 'varlock/env'`. On Cloudflare, the built Worker
+    // gets them from deploys made with `varlock-wrangler` (see the workflows).
+    varlock(),
     sitemap({
       // Translation fragments are fetched by pages, not visited directly, and the 404 and offline
       // pages are noindex.
