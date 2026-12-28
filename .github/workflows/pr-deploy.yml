@@ -128,6 +128,10 @@ jobs:
           # Previews use: <preview-name>-<worker-name>.<subdomain>.workers.dev.
           PREVIEW_ORIGIN: https://${{ steps.extract_vars.outputs.preview_name }}-scripturesofthechosen.tmercer.workers.dev
           PR_ENV_FILE: ${{ steps.extract_vars.outputs.env_file }}
+          # Set the repository variable ANTI_LINKROT_STRICT to "false" (Settings > Secrets and
+          # variables > Actions > Variables) to let builds through while production's sitemap can't
+          # be read, such as during an outage. Delete it afterwards. See src/utils/buildEnv.ts.
+          ANTI_LINKROT_STRICT: ${{ vars.ANTI_LINKROT_STRICT }}
         run: |
           # The variables this branch sets for its own preview, over the ones CI sets.
           if [[ -n "$PR_ENV_FILE" ]]; then

@@ -9,6 +9,8 @@ import { markdownOptions } from './src/markdownOptions.ts';
 import { execSync } from 'node:child_process';
 import devHostname from './src/integrations/devHostname.ts';
 import serviceWorker from './src/integrations/serviceWorker.ts';
+import antiLinkrot from './src/integrations/antiLinkrot.ts';
+import { isStrictLinkCheckBuild } from './src/utils/buildEnv.ts';
 
 const getCommitHash = () => {
   if (process.env.COMMIT_HASH) return process.env.COMMIT_HASH;
@@ -46,6 +48,10 @@ export default defineConfig({
       // pages are noindex.
       filter: (page) => !['/fragments/', '/404', '/offline'].some((path) => new URL(page).pathname.startsWith(path)),
     }),
+    // Fails the build if a page in production's sitemap (fetched from `site`) is now neither in the
+    // sitemap nor redirected, so links to it don't break. Must come after sitemap(). CI builds are
+    // strict: they fail if production's sitemap can't be read, where local builds only warn.
+    antiLinkrot({ strict: isStrictLinkCheckBuild() }),
     icon(),
     metaTags(),
     // Prints the dev server's address as sotc.localhost, so this site's cookies and storage
