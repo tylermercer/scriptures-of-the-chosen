@@ -29,6 +29,7 @@
     "0025-worktree-script": "applied",
     "0026-agents-md-conventions": "applied",
     "0027-og-images": "applied",
-    "0028-cloudflare-workers-types": { "status": "applied", "revision": 1 }
+    "0028-cloudflare-workers-types": { "status": "applied", "revision": 1 },
+    "0029-anti-linkrot": { "status": "applied", "revision": 1 }
   }
 }
