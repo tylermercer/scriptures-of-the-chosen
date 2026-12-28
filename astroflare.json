@@ -31,6 +31,7 @@
     "0027-og-images": { "status": "applied", "revision": 2 },
     "0028-cloudflare-workers-types": { "status": "applied", "revision": 1 },
     "0029-anti-linkrot": { "status": "applied", "revision": 1 },
-    "0030-varlock": { "status": "applied", "revision": 1 }
+    "0030-varlock": { "status": "applied", "revision": 1 },
+    "0031-user-accounts": { "status": "declined" }
   }
 }
